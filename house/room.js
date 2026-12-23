@@ -64,7 +64,11 @@ const room = {
   clear() { $('work').classList.remove('on'); $('sheet').replaceChildren(); this.past = [] },
 }
 /** Which of the makers here someone means, from plain words. */
-function meant(t) { t = t.toLowerCase(); return /pot|cera|clay|bowl|mug|cup/.test(t) ? 'clay' : /candle|wax|scent/.test(t) ? 'wax' : /flower|floris|stem|plant|branch|wedding|bouquet/.test(t) ? 'stem' : /game|quest|steam|dungeon/.test(t) ? 'game' : /consult|advis|account|agency|proposal|pitch|firm|company|startup|business/.test(t) ? 'firm' : null }
+function meant(t) {
+  t = t.toLowerCase()
+  return /game|quest|steam|dungeon|puzzle/.test(t) ? 'game' : /launch|market|campaign|advert|\bads?\b|email|newsletter|social|\bposts?\b/.test(t) ? 'launch' : /pot|cera|clay|bowl|mug|cup/.test(t) ? 'clay' : /candle|wax|scent/.test(t) ? 'wax' : /flower|floris|stem|plant|branch|wedding|bouquet/.test(t) ? 'stem'
+    : /saas|subscription|dashboard|cash|invoice|software|platform|startup/.test(t) ? 'saas' : /tool|track|inventory|stock|schedul|repair|jobs|boat|crm|booking|spreadsheet/.test(t) ? 'tool' : /\bapp\b|\bapps\b|phone|mobile|\brun|fitness/.test(t) ? 'app' : /website|\bsite\b|shop|store|page|studio|portfolio/.test(t) ? 'clay' : /consult|advis|account|agency|firm|company|business/.test(t) ? 'saas' : null
+}
 function asked(t) {
   const n = /(?:call it|name it|name is|called)\s+(.{2,26})/i.exec(t); if (n) return [{ name: n[1].replace(/\b\w/g, (c) => c.toUpperCase()).replace(/[.!]$/, '') }, 'That is its name now.']
   t = t.toLowerCase()

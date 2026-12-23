@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LATYS: tell Vicky what you want, and she makes it with you</title>
-  <meta name="description" content="Vicky asks what she needs to know, then makes it: a website, a print, a week of posts, a game’s first page. You say what to change. LATYS is an app for Windows." />
+  <meta name="description" content="Vicky makes apps, software, games, websites and launches with you. You talk or type; she does the making. No experience with AI needed." />
   <meta name="theme-color" content="#12100e" />
-  <meta property="og:title" content="LATYS: tell Vicky what you want, and she makes it with you" /><meta property="og:description" content="Vicky asks what she needs to know, then makes it: a website, a print, a week of posts, a game’s first page. You say what to change. LATYS is an app for Windows." /><meta property="og:type" content="website" /><meta property="og:url" content="https://latys.app" /><meta property="og:image" content="https://latys.app/media/og-house.jpg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
+  <meta property="og:title" content="LATYS: tell Vicky what you want, and she makes it with you" /><meta property="og:description" content="Vicky makes apps, software, games, websites and launches with you. You talk or type; she does the making. No experience with AI needed." /><meta property="og:type" content="website" /><meta property="og:url" content="https://latys.app" /><meta property="og:image" content="https://latys.app/media/og-house.jpg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
   <link rel="icon" type="image/png" href="icon.png?v=5" /><link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=2" />
   <script src="release.js?v=2"></script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-latin-standard-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="house/room.css?v=2" />
-  <link rel="stylesheet" href="house/made.css?v=2" />
-  <link rel="stylesheet" href="house/home.css?v=2" />
+  <link rel="stylesheet" href="house/room.css?v=3" />
+  <link rel="stylesheet" href="house/made.css?v=3" />
+  <link rel="stylesheet" href="house/home.css?v=3" />
   <script>
     // Old single-page anchors (shared links, the app) land on their new pages.
     (function () {
@@ -33,25 +33,26 @@
     <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
     <div class="fit">
       <h1 class="lettering"><span>Tell Vicky what you want. </span><span>She makes it with you.</span></h1>
+      <p class="under">Apps, software, games, websites, and the marketing that launches them.</p>
       <div class="work" id="work"><div class="turned"><div class="sheet" id="sheet"></div><i class="ray" id="ray"></i></div></div>
       <div class="hang" id="hang"></div>
       <i class="foot-shade"></i><i class="foot-shade two"></i><canvas id="her" role="img" aria-label="Vicky, standing in her house above the water"></canvas>
       <p class="says" id="says" aria-live="polite"></p>
-      <form class="talk" id="talk" autocomplete="off"><input id="ask" aria-label="Tell Vicky what you want" placeholder="A website for my pottery studio" /><button>Show me</button></form>
+      <form class="talk" id="talk" autocomplete="off"><input id="ask" aria-label="Tell Vicky what you want" placeholder="An app for runners" /><button>Show me</button></form>
       <nav class="tries" id="tries" aria-label="Ideas"></nav>
     </div>
     <nav class="year" aria-label="Where she lives"></nav>
   </section>
 
-  <section class="made-wall" id="made">
-    <h2>An idea on Friday, a real thing on Saturday.</h2>
-    <p class="lede">You don’t need to know design, or code, or anything about AI. Vicky asks what she needs to know, and does the making.</p>
-    <div class="frames" id="frames"></div>
-    <p class="note">These five businesses are invented. Every piece, photograph and place here was made for this page.</p>
+  <section class="show" id="made">
+    <h2>What will you make?</h2>
+    <div class="kinds" id="kinds" role="tablist" aria-label="Kinds of things she makes"></div>
+    <div class="stand" id="stand" role="tabpanel"></div>
+    <p class="note">These six are invented, to show what’s possible. You don’t need to know design, code or anything about AI.</p>
   </section>
 
   <section class="places" id="places">
-    <div class="head"><h2>Her house. Your view.</h2><p class="lede">It can follow the seasons outside your own window, or stay where you like it best. The keep is for people who make games. The city is for people who run things.</p></div>
+    <div class="head"><h2>Her house. Your view.</h2><p class="lede">Work by the lake and let it follow the seasons. Make games from the keep, or run a company from the city.</p></div>
     <div class="panes" id="panes"></div>
   </section>
 
@@ -60,8 +61,8 @@
     <dl>
       <div><dt>Nothing goes online without you.</dt><dd>Publishing, sending and paying each wait for your own click. She can’t press it for you.</dd></div>
       <div><dt>Changed your mind?</dt><dd>Ask her to put it back. The version you liked is still there.</dd></div>
-      <div><dt>Your work stays on your computer.</dt><dd>What Vicky needs to think about goes to the AI that powers her. The files themselves are yours, in a folder you can open.</dd></div>
-      <div><dt>She’ll tell you when she can’t.</dt><dd>She isn’t a lawyer, an accountant or a doctor, and a shop with thousands of products still needs a person to build it.</dd></div>
+      <div><dt>Your work stays on your computer.</dt><dd>The files are yours, in a folder you can open. Only what she needs to think about goes to the AI that powers her.</dd></div>
+      <div><dt>She’ll tell you when she can’t.</dt><dd>She isn’t a lawyer, an accountant or a doctor. When something needs a person, she says so.</dd></div>
     </dl>
   </section>
 
@@ -79,6 +80,6 @@
   </footer>
   <script src="site.js"></script>
   <script>const calm = matchMedia('(prefers-reduced-motion: reduce)').matches</script>
-<script src="house/place.js?v=2"></script><script src="house/lake.js?v=2"></script><script src="house/air.js?v=2"></script><script src="house/her.js?v=2"></script><script src="house/made.js?v=2"></script><script src="house/room.js?v=2"></script><script src="house/home.js?v=2"></script>
+<script src="house/place.js?v=3"></script><script src="house/lake.js?v=3"></script><script src="house/air.js?v=3"></script><script src="house/her.js?v=3"></script><script src="house/made.js?v=3"></script><script src="house/room.js?v=3"></script><script src="house/home.js?v=3"></script>
 </body>
 </html>
