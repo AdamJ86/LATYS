@@ -1,4 +1,4 @@
-// Vicky, in the light of the place she stands in. Her clips carry colour above and outline below, so any browser and any phone can play them; the graphics card puts the two together.
+// Vicky, in the light of the place she stands in, with a soft lamp of her own on her face and shoulders. Her clips carry colour above and outline below, so any browser and any phone can play them; the graphics card puts the two together.
 const S = 0.76, FEET = 712, BODY = 75, BELOW = 340
 const CLIPS = { ibreath_1: 201, ibreath_2: 201, istill_1: 201, iglance: 193, tshort_1: 185, tshort_2: 201, tshort_3: 169, tshort_5: 204, tshort_10: 201, nod: 161, present_left_high: 169, hold_left: 217 }
 const her = {
@@ -35,7 +35,7 @@ const her = {
     sh(g.FRAGMENT_SHADER, `precision highp float; varying vec2 u; uniform sampler2D V; uniform vec3 f,tint,rim; uniform vec4 side; uniform float power;
       float A(vec2 p){ p=clamp(p,vec2(1.),vec2(879.,906.)); return clamp((texture2D(V,vec2(p.x/880.,.5+p.y/1816.)).r-.03)/.94,0.,1.); }
       vec4 at(vec2 p){ float a=A(p); if(a<=0.) return vec4(0.); vec3 c=texture2D(V,vec2(p.x/880.,min(p.y,906.)/1816.)).rgb;
-        c=clamp((clamp(c*f.x,0.,1.)-.5)*f.y+.5,0.,1.); c=clamp(mix(vec3(dot(c,vec3(.213,.715,.072))),c,f.z),0.,1.)*tint; c=1.-(1.-c)*(1.-side.rgb*side.a*2.*smoothstep(300.,640.,p.x));
+        vec2 k=(p-vec2(470.,190.))/vec2(330.,430.); float o=smoothstep(.25,.75,dot(c,vec3(.213,.715,.072))); c=pow(c,vec3(mix(.80,.98,o)))*f.x*(1.+.05*exp(-dot(k,k))); c=clamp((clamp(c,0.,1.)-.5)*f.y+.5,0.,1.); c=clamp(mix(vec3(dot(c,vec3(.213,.715,.072))),c,f.z),0.,1.)*tint; c=1.-(1.-c)*(1.-side.rgb*side.a*2.*smoothstep(300.,640.,p.x));
         vec2 q=p-vec2(0.,5.); float b=A(q)*.16; for(int i=0;i<8;i++){ float t=float(i)*.7854; b+=A(q+vec2(cos(t),sin(t))*(mod(float(i),2.)<.5?3.2:5.4))*.105; }
         return vec4(mix(c,rim,clamp(1.-b,0.,1.)*power*.8),1.)*a; }
       void main(){ vec4 c=u.y<908.?at(u):vec4(0.); if(u.y>894.){ vec4 r=at(vec2(u.x,1803.-u.y))*.20*clamp(1.-(u.y-901.)/${BELOW}.,0.,1.); c+=r*(1.-c.a); } gl_FragColor=c; }`)
