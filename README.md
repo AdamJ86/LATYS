@@ -25,7 +25,8 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
 - `changelog.html`: release notes read live from GitHub, falling back to `latys-latest.json`.
 - `pricing.html`: the licence, the live seat counter, questions.
 - `site.css` / `site.js`: every page but the front one: colours, type, version feed, seat counter, copy buttons. Bump
-  the `?v=` on every page when you change them.
+  the `?v=` on every page when you change them. The same goes for `release.js` and everything in
+  `house/`: saved copies live for four hours.
 - `privacy.html` / `terms.html`, and `remote.html` (the phone remote, `latys.app/remote`).
 - `latys-latest.json`: the update feed the app reads (`https://latys.app/latys-latest.json`). Never move it.
 - `media/`: film, feature loops, tour chapters with captions, icons, the share picture (`og-house.jpg`).
