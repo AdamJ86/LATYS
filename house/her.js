@@ -26,7 +26,7 @@ const her = {
   },
   open() {
     const g = (this.g = this.c.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true })); if (!g) return
-    this.make(); this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; document.body.classList.remove('here') }); this.c.addEventListener('webglcontextrestored', () => { this.make(); this.gone = false; document.body.classList.add('here') })
+    this.make(); this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; this.c.style.visibility = 'hidden'; document.body.classList.remove('here'); clearTimeout(this.lost); this.lost = setTimeout(() => this.gone && this.stand(), 1200) }); this.c.addEventListener('webglcontextrestored', () => { clearTimeout(this.lost); this.c.style.visibility = ''; if (this.stood) { this.stood.remove(); this.stood = null } this.make(); this.gone = false; document.body.classList.add('here') })
   },
   make() {
     const g = this.g
@@ -69,14 +69,14 @@ const her = {
         if (this.cur !== v && (this.old !== v || this.live !== v)) return
         if (v.readyState < 2) return each(v, tick)
         const f = Math.round(m.mediaTime * 50); this.live = v; this.paint(v)
-        if (first) { first = false; document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.idle()) }
+        if (first) { first = false; if (!this.gone) document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.idle()) }
         while (job.cues.length && job.cues[0][0] <= f) job.cues.shift()[1]()
         if (f >= n - 3) end()
         if (f < n - 1) each(v, tick)
       }
       each(v, tick)
       // (a phone saving its battery refuses to play until it is touched: she stands there, still, until then)
-      v.play().catch(() => { v.addEventListener('loadeddata', () => { this.paint(v); document.body.classList.add('here') }, { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
+      v.play().catch(() => { v.addEventListener('loadeddata', () => { this.paint(v); if (!this.gone) document.body.classList.add('here') }, { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
     }
     for (let i = 0; i < 3; i++) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; this.vids.push(v) }
     go()
