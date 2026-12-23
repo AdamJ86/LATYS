@@ -1,0 +1,19 @@
+// What Vicky makes on this website, laid around photographs. One small record (name, kind, look) makes every piece.
+const KIND = {
+  clay: { ask: 'my pottery studio', a: 'A pottery studio', name: 'Low Tide', trade: 'Ceramics', head: 'Made slowly, used every day.', sub: 'Stoneware, thrown and fired in small batches.', list: [['Everyday bowl', '$38'], ['Pair of cups', '$54'], ['Tall bottle', '$120']], posts: ['The kiln opens on Saturday.', 'Four bowls, one table.', 'Glazed in ash and iron.'], do: 'Visit the studio', at: ['28% 50%', '50% 50%'] },
+  wax: { ask: 'my candle business', a: 'A candle business', name: 'Ember Row', trade: 'Candles', head: 'For the last hour of the day.', sub: 'Beeswax, poured by hand and slow to burn.', list: [['Low candle', '$16'], ['Tall pillar', '$24'], ['An evening of six', '$88']], posts: ['Dusk comes at five now.', 'One candle, one long bath.', 'Poured on Tuesday.'], do: 'Shop the evening', at: ['50% 50%', '30% 50%'] },
+  stem: { ask: 'my flower shop', a: 'A flower shop', name: 'Long Stem', trade: 'Flowers', head: 'Cut this morning.', sub: 'Branches and seasonal flowers, brought to your door.', list: [['A branch a week', '$45'], ['One tall vase, filled', '$70'], ['A table for twelve', '$190']], posts: ['First blossom of the year.', 'White branches, one vase.', 'Weddings from April.'], do: 'Order for Friday', at: ['64% 50%', '45% 50%'] },
+  game: { ask: 'my video game', a: 'A video game', name: 'Saltkeep', trade: 'A game for one long night', shop: 'Play', place: 'keep', head: 'Cross before the tide turns.', sub: 'A quiet adventure about a castle, a boat and the sea between.', list: [['The game', '$18'],  ['With the music', '$24'], ['The art book', '$30']], posts: ['The first hour is free.', 'Someone left a lamp on.', 'High tide is at nine.'], do: 'Watch the trailer', at: ['40% 50%', '50% 60%'] },
+  firm: { ask: 'my consulting firm', a: 'A consulting firm', name: 'North Quay', trade: 'Advisers', shop: 'Services', place: 'city', head: 'Your numbers, made plain.', sub: 'Steady advice for family firms, from people who have run one.', list: [['A first conversation', 'Free'], ['A plan for the year', '$2,400'], ['One day a month', '$900']], posts: ['Three numbers to know by heart.', 'Your year, on a single page.', 'Ask us the awkward question.'], do: 'Book a conversation', at: ['50% 50%', '50% 50%'] },
+}
+const LOOKS = { quiet: 'Quiet', open: 'Open', night: 'Night' }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const photo = (m, second) => { const b = !!m.swap !== !!second; return `<div class="ph" style="background-image:url(house/photos/photo-${m.kind}${b ? 2 : ''}.webp);background-position:${KIND[m.kind].at[b ? 1 : 0]}"></div>` }
+/** One made thing. `what`: site | print | posts | card */
+function made(m, what = 'site') {
+  const k = KIND[m.kind], name = esc(m.name || k.name), cls = `mk ${what} ${m.look}${m.big ? ' big' : ''}${m.warm ? ' warm' : ''}`
+  if (what === 'site') return `<div class="${cls}">${photo(m)}<header class="p"><strong>${name}</strong><span>${m.prices === false ? '' : k.shop ?? 'Shop'}</span><span>About</span></header><div class="p say"><h3>${k.head}</h3><p>${k.sub}</p></div>${m.prices === false ? '' : `<ul class="p">${k.list.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>`}<em class="p">${k.do}</em></div>`
+  if (what === 'print') return `<div class="${cls}">${photo(m)}<div class="p foot"><h3>${k.head}</h3><strong>${name}</strong><span>${k.trade}</span></div></div>`
+  if (what === 'posts') return `<div class="${cls}">${k.posts.map((t, i) => `<div class="p post">${photo(m, i === 1)}<p>${t}</p></div>`).join('')}</div>`
+  return `<div class="${cls}">${photo(m, true)}<strong>${name}</strong><span>${k.trade}</span></div>`
+}

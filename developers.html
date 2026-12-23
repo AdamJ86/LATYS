@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATYS for developers: every coding agent in one window</title>
+  <meta name="description" content="LATYS is a Windows app that runs Claude Code, Codex, Gemini, Grok, OpenCode and more side by side, on your own AI accounts. Voice control, workflows, diffs and tests in one place." />
+  <meta name="theme-color" content="#12100e" />
+  <meta property="og:title" content="LATYS" />
+  <meta property="og:description" content="Run every coding agent from one window." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://latys.app/developers.html" />
+  <meta property="og:image" content="https://latys.app/media/og-house.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
+  <link rel="icon" type="image/png" href="./icon.png?v=5" />
+  <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
+  <link rel="stylesheet" href="./house/room.css" />
+  <script src="./release.js"></script>
+  <link rel="stylesheet" href="./site.css?v=7" />
+  <style>
+    /* The film */
+    .reel { padding-top: clamp(80px, 11vw, 140px); }
+    .reel .frame { width: min(100%, 1080px); margin: 0 auto; }
+    .reel-note { text-align: center; color: var(--bark); font-size: 15px; margin: 16px auto 0; }
+    .film video { object-fit: contain; background: #000; }
+    .film .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; background: rgba(0, 0, 0, 0.3); }
+    .film .play span { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--parchment); color: #000; font-weight: 600; font-size: 15px; transition: transform 160ms var(--ease), background 100ms; }
+    .film .play:hover span { background: #fff; transform: scale(1.04); }
+    .film.on .play { display: none; }
+
+    section.band { padding-top: clamp(80px, 11vw, 140px); }
+    .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 56px; align-items: start; }
+    .split > header p { margin-top: 14px; color: var(--bark); }
+
+    /* What you do in it: the screen holds still while each feature scrolls past */
+    .story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 56px; align-items: start; }
+    .beats { padding: 12vh 0 26vh; }
+    .beat { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.26; transition: opacity 500ms var(--ease); }
+    .beat.on { opacity: 1; }
+    .beat h3 { font-size: clamp(28px, 2.7vw, 38px); }
+    .beat p { color: var(--bark); margin-top: 10px; font-size: 18px; max-width: 32ch; }
+    .screen { position: sticky; top: calc(var(--bar) + 16vh); }
+    .screen .frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms ease; }
+    .screen .frame video.on { opacity: 1; }
+    .screen .note { position: absolute; left: 12px; bottom: 12px; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; color: var(--parchment); background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 300ms; }
+    .screen .note.on { opacity: 1; }
+    .ticks { display: flex; gap: 6px; margin-top: 14px; }
+    .ticks i { flex: 1; height: 2px; border-radius: 1px; background: var(--rule-strong); transition: background 400ms; }
+    .ticks i.on { background: var(--gold); }
+
+    .say { font: 300 clamp(32px, 4.6vw, 68px)/1.12 var(--serif); letter-spacing: -0.02em; color: var(--parchment); max-width: 24ch; }
+
+    /* Roster */
+    .roster { width: 100%; border-collapse: collapse; font-size: 16px; }
+    .roster th { text-align: left; font-weight: 500; font-size: 14px; color: var(--bark); padding: 0 0 10px; border-bottom: 1px solid var(--rule-strong); }
+    .roster td { padding: 13px 0; border-bottom: 1px solid var(--rule); color: var(--bark); }
+    .roster td:first-child { color: var(--parchment); font-weight: 600; }
+    .roster i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 12px; background: var(--c); }
+    .roster td:last-child { text-align: right; }
+    .facts { display: grid; gap: 18px; margin-top: 20px; }
+    .facts p { color: var(--bark); font-size: 16px; }
+    .facts strong { color: var(--parchment); font-weight: 600; }
+
+    /* Close */
+    .close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--rule); }
+    .close > div { padding: clamp(24px, 4vw, 44px); }
+    .close > div + div { border-left: 1px solid var(--rule); }
+    .close h2 { font-size: clamp(26px, 2.6vw, 34px); }
+    .close p { color: var(--bark); margin: 12px 0 24px; }
+    .price { font: 500 64px/1 var(--sans); letter-spacing: -0.02em; color: var(--parchment); }
+    .price small { font: 500 16px var(--sans); color: var(--bark); margin-left: 8px; }
+    .seatline { font-size: 14.5px; color: var(--parchment); }
+
+    @media (max-width: 900px) {
+      .split, .story, .close { grid-template-columns: minmax(0, 1fr); }
+      .close > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+      .screen { order: -1; top: 96px; z-index: 2; background: var(--ground); padding: 8px 0 12px; }
+      .beats { padding: 6vh 0 18vh; }
+      .beat { min-height: 42vh; }
+    }
+    @media (max-width: 520px) {
+      .roster td:nth-child(2) { display: none; }
+      .roster th:nth-child(2) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beat { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="inner" data-place="city">
+  <div class="sill" aria-hidden="true"><img src="./house/places/still-city.webp" alt="" /></div>
+  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a aria-current="page" href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
+
+  <main>
+    <div class="page">
+      <header class="masthead">
+        <h1>Run every coding agent from one window.</h1>
+        <p class="lede">For the AI coding tools you already use. Open them side by side, talk to them by voice, and check what they changed before it ships.</p>
+        <div class="actions"><a class="btn btn-gold" href="./download.html">Download for Windows <span class="v" data-version></span></a><a class="link" href="./pricing.html">See the price</a></div>
+      </header>
+    </div>
+    <section class="reel" id="film"><div class="page"><div class="frame film" id="filmBox">
+              <video id="filmVideo" src="./media/trailer.mp4?v=7" poster="./media/trailer-poster.jpg?v=7" preload="none" playsinline aria-label="The LATYS film">
+                <track kind="captions" src="./media/trailer.vtt?v=7" srclang="en" label="English" />
+              </video>
+              <button class="play" type="button" id="filmPlay"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the film, 1:24</span></button>
+            </div><p class="reel-note">Filmed in the real app. Turn your sound on.</p></div></section>
+
+    <section class="band" id="features" aria-labelledby="features-h">
+      <div class="page">
+        <h2 id="features-h">What you do in it</h2>
+        <div class="story">
+          <div class="beats" id="beats"></div>
+          <div class="screen" aria-hidden="true">
+            <div class="frame" id="screen">
+              <span class="note" id="screenNote">Sample conversation</span>
+            </div>
+            <div class="ticks" id="ticks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="How LATYS uses AI">
+      <div class="page">
+        <p class="say" data-say>LATYS doesn't resell AI. It runs the official tools you already pay for, on your own machine, signed in as you.</p>
+      </div>
+    </section>
+
+    <section class="band" id="agents" aria-labelledby="agents-h">
+      <div class="page split">
+        <header>
+          <h2 id="agents-h">Nine agents, one window</h2>
+          <div class="facts">
+            <p><strong>Your code stays local.</strong> Projects, prompts and keys stay on your machine. Keys are encrypted with Windows' own secure storage.</p>
+            <p><strong>Each provider bills you directly,</strong> under their own plans and terms.</p>
+          </div>
+        </header>
+        <table class="roster">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Made by</th><th scope="col"><span class="sr">Setup</span></th></tr></thead>
+          <tbody id="roster"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Get LATYS">
+      <div class="page">
+        <div class="close">
+          <div>
+            <h2>LATYS license</h2>
+            <div class="price" style="margin-top:18px"><span data-price>$79</span><small>once, no subscription</small></div>
+            <div class="step" data-step>
+              <div class="now"><span data-sold-text="Sold out">First 20 licenses</span><b>$79</b></div>
+              <svg viewBox="0 0 40 14" aria-hidden="true"><path d="M2 7h34m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div class="next"><span data-sold-text="Now">After that</span><b>$109</b></div>
+            </div>
+            <div class="leaves" data-leaves></div>
+            <div class="seatline" data-seats-text>20 licenses at $79</div>
+            <p data-sold-text="Pay once and keep every future update.">Only 20 licenses sell at $79. Then the price goes up to $109. Pay once and keep every future update.</p>
+            <a class="btn btn-line" href="./pricing.html">See what's included</a>
+          </div>
+          <div>
+            <h2>Up and running in minutes</h2>
+            <p>Download the installer, add one agent with a single PowerShell command, and you're working. The guide walks through the rest in eleven short videos.</p>
+            <div class="actions">
+              <a class="btn btn-gold" href="./download.html">Download for Windows <span class="v" data-version></span></a>
+              <a class="link" href="./guide.html">Open the guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <a class="mark" href="index.html">LATYS</a>
+    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="remote.html">Phone remote</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
+    <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
+  </footer>
+
+  <script src="./site.js?v=6"></script>
+  <script>
+    const AGENTS = [
+      // name, maker, colour
+      ['Claude Code', 'Anthropic', '#d97757'],
+      ['Antigravity', 'Google', '#5b8def'],
+      ['Gemini', 'Google', '#4c8df6'],
+      ['Hermes', 'Nous Research', '#dfa843'],
+      ['OpenCode', 'Open source', '#f0883e'],
+      ['Kimi', 'Moonshot AI', '#25c8a8'],
+      ['Codex', 'OpenAI', '#10a37f'],
+      ['Grok', 'xAI', '#cfd4dc'],
+      ['Cursor', 'Anysphere', '#00b4d8']
+    ];
+    const SETUP = { 'Claude Code': 1, Codex: 1, OpenCode: 1, Grok: 1 };
+    AGENTS.forEach(([name, maker, color]) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><i></i></td><td></td><td></td>';
+      tr.querySelector('i').style.setProperty('--c', color);
+      tr.cells[0].append(name);
+      tr.cells[1].textContent = maker;
+      if (SETUP[name]) tr.cells[2].innerHTML = '<a class="link" href="./download.html#agents">Setup</a>';
+      document.getElementById('roster').append(tr);
+    });
+
+    // The film plays with sound only when asked.
+    const filmBox = document.getElementById('filmBox'), film = document.getElementById('filmVideo');
+    document.getElementById('filmPlay').addEventListener('click', () => {
+      filmBox.classList.add('on'); film.controls = true; film.play().catch(() => {});
+    });
+
+    // What you do in it: the feature crossing the middle of the screen owns the video.
+    const FEATURES = [
+      ['Agents', 'Launch Claude Code, Codex, Gemini and the rest, each in its own live terminal panel.', 'loop-agents', 3],
+      ['Voice', 'Hold Ctrl+Shift+V and say what you want. Local voice mode keeps your speech on your computer.', 'loop-voice', 3],
+      ['Workflows', 'Wire your agents into a team: who plans, who builds, who tests. A failed check sends the work back until it passes, and a one-click practice run proves the team first.', 'loop-workflows', 1],
+      ['Agent Forge', 'Build specialist agents with your team’s know-how. They study your documents and past projects on your machine, ask when the documents disagree, then train themselves: a learning path, web research, and exams they write and pass before you rely on them.', 'loop-forge', 2],
+      ['Review', 'Diffs, test results and a live preview of your app sit next to the agents that made them.', 'loop-review', 3],
+      ['Universe', 'Chat, react and pair up by voice with other builders, and see who is working right now on a live globe.', 'community', 4],
+      ['Themes', 'Switch themes and cinematic backdrops in one click.', 'loop-themes', 3]
+    ];
+    const beats = document.getElementById('beats'), screen = document.getElementById('screen');
+    const ticks = document.getElementById('ticks'), note = document.getElementById('screenNote');
+    const clips = FEATURES.map(([title, text, file, v], i) => {
+      const beat = document.createElement('article');
+      beat.className = 'beat';
+      beat.innerHTML = '<h3></h3><p></p>';
+      beat.querySelector('h3').textContent = title;
+      beat.querySelector('p').textContent = text;
+      beat.dataset.i = i;
+      beats.append(beat);
+      const v2 = document.createElement('video');
+      v2.muted = true; v2.loop = true; v2.playsInline = true; v2.preload = 'none';
+      v2.poster = './media/' + file + '.jpg?v=' + v;
+      v2.dataset.src = './media/' + file + '.mp4?v=' + v;
+      screen.insertBefore(v2, note);
+      ticks.append(document.createElement('i'));
+      return { beat, video: v2, file };
+    });
+    let active = -1, storyVisible = false;
+    const load = (c) => { if (c && !c.video.src) c.video.src = c.video.dataset.src; };
+    function activate(i) {
+      if (i === active) return;
+      active = i;
+      clips.forEach((c, j) => {
+        const on = j === i;
+        c.beat.classList.toggle('on', on);
+        c.video.classList.toggle('on', on);
+        ticks.children[j].classList.toggle('on', on);
+        if (on) { load(c); if (storyVisible) c.video.play().catch(() => {}); }
+        else c.video.pause();
+      });
+      load(clips[i + 1]);
+      note.classList.toggle('on', clips[i].file === 'community');
+    }
+    const beatIo = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) activate(Number(e.target.dataset.i));
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    clips.forEach((c) => beatIo.observe(c.beat));
+    new IntersectionObserver(([e]) => {
+      storyVisible = e.isIntersecting;
+      const c = clips[active];
+      if (c) storyVisible ? c.video.play().catch(() => {}) : c.video.pause();
+    }, { threshold: 0.2 }).observe(screen);
+    activate(0);
+  </script>
+</body>
+</html>

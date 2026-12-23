@@ -1,0 +1,30 @@
+/* Below the house: a dim gallery, one lamp to each piece. */
+.home .lettering { width: 900px; font-size: 80px; line-height: 1.06; } .home .lettering span { display: block; }
+html { scroll-behavior: smooth; background: var(--night); }
+.home section:not(.room) { padding-inline: clamp(24px, 6.7vw, 150px); }
+.home h2 { margin: 0; font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(40px, 5.2vw, 92px); line-height: 1.02; letter-spacing: -.026em; text-wrap: balance; }
+.lede { margin: 28px 0 0; max-width: 34em; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.6; color: var(--dim); }
+.made-wall { padding-block: clamp(110px, 12vw, 210px) clamp(80px, 9vw, 150px); background: radial-gradient(70% 34% at 30% 34%, rgb(255 226 188 / .10), transparent), radial-gradient(60% 30% at 78% 62%, rgb(255 226 188 / .09), transparent), linear-gradient(#0d0b0a, #1b1714 16%, #1a1613 86%, #12100e); }
+.made-wall h2 { max-width: 12em; }
+.frames { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(40px, 5.4vw, 100px) clamp(30px, 4vw, 76px); align-items: center; margin-top: clamp(70px, 8vw, 140px); }
+.frame { box-shadow: 0 50px 90px rgb(0 0 0 / .6), 0 -40px 120px rgb(255 224 184 / .07); } .frame > div { position: relative; overflow: hidden; } .frame .in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.f0 { grid-column: 1 / 9; } .f1 { grid-column: 9 / 13; } .f2 { grid-column: 1 / 5; } .f3 { grid-column: 5 / 13; } .f4 { grid-column: 1 / 13; } .f5 { grid-column: 1 / 9; } .f6 { grid-column: 9 / 13; } .f7 { grid-column: 5 / 13; grid-row: 5; } .f8 { grid-column: 1 / 5; grid-row: 5; } .frame.loose { box-shadow: none; }
+.note { margin: 70px 0 0; font-size: 15px; color: var(--dim); }
+.promise { padding-block: clamp(90px, 10vw, 180px); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 130px); }
+.promise dl { margin: 0; } .promise dl > div { padding: 26px 0 28px; border-top: 1px solid var(--line); } .promise dt { font-family: 'Newsreader', serif; font-weight: 360; font-size: clamp(23px, 1.9vw, 32px); letter-spacing: -.01em; } .promise dd { margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: var(--dim); max-width: 36em; }
+.price { padding-block: clamp(90px, 10vw, 180px); display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(50px, 8vw, 150px); align-items: end; background: linear-gradient(90deg, rgb(18 16 14 / .92) 20%, rgb(18 16 14 / .74) 50%, rgb(18 16 14 / .86) 78%), url(photos/photo-wax.webp) 60% 62% / cover; }
+.buy { display: inline-block; text-decoration: none; margin-top: 40px; padding: 18px 30px; background: var(--ink); color: var(--night); font-size: 18px; transition: background-color .4s; } .buy:hover { background: var(--glow); } .price small { display: block; margin-top: 18px; font-size: 15px; color: var(--dim); }
+.pro { border-top: 1px solid var(--line); padding-top: 28px; } .pro h3 { margin: 0; font-family: 'Newsreader', serif; font-weight: 340; font-size: 31px; line-height: 1.12; } .pro p { font-size: 17px; line-height: 1.6; color: var(--dim); max-width: 30em; }
+@media (max-width: 860px) {
+  .home .room .lettering { width: calc(var(--vw) - 70px); font-size: 80px; line-height: 1.02; } .home .lettering span { display: inline; }
+  .promise, .price { grid-template-columns: 1fr; } .frames > * { grid-column: 1 / 13; } .f1, .f2, .f6, .f8 { grid-column: 3 / 11; } .f7, .f8 { grid-row: auto; }
+}
+.pro a { display: inline-block; margin-top: 8px; color: var(--ink); font-size: 17px; text-underline-offset: 7px; text-decoration-thickness: 1px; text-decoration-color: var(--line); transition: text-decoration-color .3s; } .pro a:hover { text-decoration-color: var(--glow); }
+/* six panes of her glass wall, and each one a different day */
+.home section.places { padding: clamp(60px, 7vw, 120px) 0 clamp(80px, 9vw, 160px); background: linear-gradient(#12100e, #0d0b0a); }
+.places .head { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 7vw, 130px); align-items: end; padding-inline: clamp(24px, 6.7vw, 150px); } .places .lede { margin: 0; }
+.panes { display: flex; gap: 9px; height: clamp(420px, 44vw, 760px); margin-top: clamp(50px, 6vw, 100px); padding: 9px 0; background: #1d1611; box-shadow: 0 50px 100px rgb(0 0 0 / .6); }
+.pane { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow 1.1s var(--glide); } .panes:hover .pane:hover, .pane:focus-visible { flex-grow: 2.6; }
+.pane img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); } .pane::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 62%, rgb(10 8 7 / .72)); }
+.pane span { position: absolute; left: 22px; bottom: 20px; z-index: 1; font-family: 'Newsreader', serif; font-weight: 340; font-size: clamp(21px, 1.8vw, 31px); white-space: nowrap; }
+@media (max-width: 860px) { .places .head { grid-template-columns: 1fr; } .panes { overflow-x: auto; scroll-snap-type: x mandatory; height: 440px; scrollbar-width: none; } .pane { flex: 0 0 62vw; scroll-snap-align: center; } .panes:hover .pane:hover { flex-grow: 0; } }

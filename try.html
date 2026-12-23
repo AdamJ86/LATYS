@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LATYS: step into the house</title>
+  <meta name="description" content="Try it here: tell Vicky what you’re making, pick a look, and change it in plain words." />
+  <meta name="theme-color" content="#12100e" />
+  <meta property="og:title" content="LATYS: step into the house" /><meta property="og:description" content="Try it here: tell Vicky what you’re making, pick a look, and change it in plain words." /><meta property="og:type" content="website" /><meta property="og:url" content="https://latys.app" /><meta property="og:image" content="https://latys.app/media/og-house.jpg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
+  <link rel="icon" type="image/png" href="icon.png?v=5" /><link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=2" />
+  <script src="release.js"></script>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-latin-standard-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="house/room.css" />
+  <link rel="stylesheet" href="house/made.css" />
+  <meta name="robots" content="noindex" />
+</head>
+<body>
+  <main class="room">
+    <div class="set back"><canvas id="lake"></canvas></div>
+    <canvas id="air-far"></canvas>
+    <div class="set">
+      <img class="house" data-place="spring" data-src="house/places/house-spring.webp" alt="" /><img class="house" data-place="summer" data-src="house/places/house-summer.webp" alt="" /><img class="house" data-place="autumn" data-src="house/places/house-autumn.webp" alt="" /><img class="house" data-place="winter" data-src="house/places/house-winter.webp" alt="" /><img class="house" data-place="keep" data-src="house/places/house-keep.webp" alt="" /><img class="house" data-place="city" data-src="house/places/house-city.webp" alt="" />
+      <i class="glow fire" style="left:-290px;top:270px;width:520px;height:420px;z-index:2"></i><i class="glow fire" style="left:1390px;top:330px;width:560px;height:460px;z-index:2;animation-delay:-2.1s"></i>
+    </div>
+    <i class="haze spring"></i><i class="haze summer"></i><i class="haze autumn"></i><canvas id="air-near"></canvas><i class="lens"></i>
+    <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html">Back to the website</a></header>
+    <div class="fit">
+      <h1 class="lettering ask-big" id="big">What are we making today?</h1>
+      <div class="answers" id="answers"></div>
+      <div class="work" id="work"><div class="turned"><div class="sheet" id="sheet"></div><i class="ray" id="ray"></i></div></div>
+      <div class="hang" id="hang"></div>
+      <i class="foot-shade"></i><i class="foot-shade two"></i><canvas id="her" role="img" aria-label="Vicky, standing in her house above the water"></canvas>
+      <p class="says" id="says" aria-live="polite"></p>
+      <form class="talk" id="talk" autocomplete="off"><input id="ask" aria-label="Tell Vicky" /><button id="go">Begin</button></form>
+      <nav class="tries" id="tries" aria-label="Ideas"></nav>
+      <section class="yes" id="yes" role="dialog" aria-labelledby="yes-h" hidden><h2 id="yes-h"></h2><p id="yes-p"></p><div><button id="yes-go" type="button"></button><button id="yes-no" type="button">Not yet</button></div></section>
+    </div>
+    <nav class="year" aria-label="Where she lives"></nav>
+  </main>
+  <script>const calm = matchMedia('(prefers-reduced-motion: reduce)').matches</script>
+<script src="house/place.js"></script><script src="house/lake.js"></script><script src="house/air.js"></script><script src="house/her.js"></script><script src="house/made.js"></script><script src="house/room.js"></script><script src="house/try.js"></script>
+</body>
+</html>

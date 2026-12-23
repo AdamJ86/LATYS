@@ -2,39 +2,34 @@
 
 Static site for **latys.app**. No build step — plain HTML/CSS/JS.
 
+## Is Vicky out yet?
+`release.js` holds one word: `soon` or `out`. It decides what every page says about her (elements with the class
+`soon` or `out`). While it says `soon`, the site sells and downloads LATYS as it is today and only announces Vicky.
+
 ## Files
-- `index.html` — overview: the labelled tree plate, the film, the feature
-  viewer, supported agents, founder license.
-- `download.html` — installer, SmartScreen steps, agent install commands
-  (`latys.app/download` resolves here on GitHub Pages).
-- `guide.html` — the ten tour chapters with clickable transcripts built from
-  `media/tour/*.vtt`. Keep `CHAPTERS` in step with
-  `src/components/onboarding/tourChapters.ts`.
-- `changelog.html` — release notes read live from the GitHub releases API,
-  falling back to `latys-latest.json`.
-- `pricing.html` — founder license, live seat counter, questions.
-- `site.css` / `site.js` — shared tokens, title bar + status strip chrome,
-  version feed, founder seats, copy buttons. Bump the `?v=` query on every page
-  when you change them.
-- `smooth.js` — Lenis smooth scrolling on every page (off for reduced motion).
-- `scenes.js` — the overview's scroll scenes (GSAP ScrollTrigger): the pinned
-  opening where the film grows out of the tree, and the statement that lights
-  up word by word. Wide screens only for the pinned scene. Animate transform
-  and opacity only; never scale a playing `<video>` (it drops frames), which is
-  why the tree is swapped for a canvas still while the scene moves.
-- `vendor/` — self-hosted GSAP 3.15.0 + ScrollTrigger (GSAP standard no-charge
-  license) and Lenis 1.3.27 (MIT), copied from their npm packages.
-- `privacy.html` / `terms.html` — legal pages linked from the footer.
-- `remote.html` — the phone remote (`latys.app/remote`).
-- `icon.png` — favicon (the app icon).
-- `media/` — trailer, hero backdrop, feature loops, narrated tour chapters
-  (+ captions), icons and the share image. Regenerate from the app repo:
-  `python scripts/landing/clean_icon.py`, `node scripts/landing/community-clip.mjs`
-  (with the demo app served), `python scripts/landing/trailer.py .artifacts/landing/out/trailer.mp4 --poster .artifacts/landing/out/trailer-poster.jpg`
-  then `python scripts/landing/media.py landing`.
-- `latys-latest.json` — the update feed the app polls (`UPDATE_FEED_URL` in
-  `shared/constants/index.ts` points at `https://latys.app/latys-latest.json`).
-  The page also reads it to show the current version on the download buttons.
+- `index.html`: the front page. It opens in Vicky's house, live: moving water, six places, and five invented
+  businesses she makes things for. `try.html` is the same house with the whole question-and-answer flow.
+- `house/`: everything the house is made of.
+  - `place.js`: one record for each place (light, mist, air, her words). Add a place here, plus `house-`, `view-`,
+    `water-`, `still-` and `pane-` pictures in `house/places/`.
+  - `lake.js` (the water), `air.js` (petals, dust, leaves, snow), `her.js` (Vicky), `made.js` and `made.css` (what she
+    makes), `room.js` and `room.css` (the room, the bar, the end of every page), `home.js`, `home.css`, `try.js`.
+  - `vicky/*.mp4`: her clips, colour above and outline below, so every browser can play them. `still.webp` stands in
+    where a film cannot be drawn.
+  - The pictures are rendered from the app repository: `v2/planning/design/seasons/` (`house.py`, `world.py`, `still.py`).
+- `developers.html`: LATYS as it is today: the film, the features, the nine agents. Old `#film`, `#features`,
+  `#agents`, `#pricing`, `#download` and `#tour` addresses on the front page lead to the right page.
+- `download.html`: installer, SmartScreen steps, agent install commands.
+- `guide.html`: the eleven tour chapters with clickable transcripts built from `media/tour/*.vtt`. Keep `CHAPTERS` in
+  step with `src/components/onboarding/tourChapters.ts`.
+- `changelog.html`: release notes read live from GitHub, falling back to `latys-latest.json`.
+- `pricing.html`: the licence, the live seat counter, questions.
+- `site.css` / `site.js`: every page but the front one: colours, type, version feed, seat counter, copy buttons. Bump
+  the `?v=` on every page when you change them.
+- `privacy.html` / `terms.html`, and `remote.html` (the phone remote, `latys.app/remote`).
+- `latys-latest.json`: the update feed the app reads (`https://latys.app/latys-latest.json`). Never move it.
+- `media/`: film, feature loops, tour chapters with captions, icons, the share picture (`og-house.jpg`).
+- `fonts/`: Newsreader and Instrument Sans (both under the Open Font License), served from here, not from Google.
 
 ## Deploy
 Drop this folder on any static host (Netlify, Vercel, Cloudflare Pages, GitHub

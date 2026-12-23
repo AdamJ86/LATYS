@@ -21,7 +21,7 @@
   const SEATS_TOTAL = 20;
   const NEXT_PRICE = 109;
   const NEXT_LINK = 'https://buy.stripe.com/4gMdR9enpaPHbAgdiIaIM03';
-  const LEAF_COLORS = ['#e8b662', '#e2703a', '#d98aa8', '#b9c47c', '#9fb3d1', '#c4452c', '#e08f73', '#8b6dff', '#25c8a8', '#dfa843'];
+  const LEAF_COLORS = ['#c9843a', '#a5552a', '#d8a15a', '#8f8a4a', '#b8703a', '#7d3f22', '#cf9a6a', '#99763a', '#b4532c', '#d2b06c'];
   const LEAF_TILT = [-8, 5, -3, 7, -6, 4, -5, 8, -4, 6];
   let leavesPainted = false;
   function paintLeaves(total, taken, animate) {

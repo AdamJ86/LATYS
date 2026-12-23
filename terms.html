@@ -5,27 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LATYS Terms of Service</title>
   <meta name="description" content="The terms for using LATYS and the founder license." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#12100e" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./site.css?v=6" />
-  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
+  <link rel="stylesheet" href="./house/room.css" />
+  <script src="./release.js"></script>
+  <link rel="stylesheet" href="./site.css?v=7" />
 </head>
-<body>
-  <header class="titlebar">
-    <div class="page">
-      <a class="brand" href="./index.html" aria-label="LATYS home"><img src="./media/latys-icon.png?v=2" alt="" width="26" height="26" /><span>LATYS</span></a>
-      <nav class="nav" aria-label="Site">
-        <a href="./index.html">Overview</a>
-        <a href="./guide.html">Guide</a>
-        <a href="./changelog.html">Changelog</a>
-        <a href="./pricing.html">Pricing</a>
-      </nav>
-      <a class="btn btn-gold btn-sm" href="./download.html">Download</a>
-    </div>
-  </header>
+<body class="inner" data-place="keep">
+  <div class="sill" aria-hidden="true"><img src="./house/places/still-keep.webp" alt="" /></div>
+  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
 
   <main>
     <div class="page">
@@ -70,25 +58,13 @@
     </div>
   </main>
 
-  <footer>
-    <div class="strip">
-      <div class="page">
-        <span class="cell"><span class="mono" data-version>v0.1</span></span>
-        <span class="cell">Windows 10 and 11</span>
-        <a class="cell" href="./pricing.html">$79, paid once</a>
-        <span class="cell grow"></span>
-        <a class="cell" href="./privacy.html">Privacy</a>
-        <a class="cell" href="./terms.html">Terms</a>
-        <a class="cell" href="mailto:ajamespt86@gmail.com">Contact</a>
-        <a class="cell" href="./remote.html">Phone remote</a>
-      </div>
-    </div>
-    <div class="member"><div class="page"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="./media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy"></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div></div>
-    <div class="fineprint"><div class="page">&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</div></div>
+  <footer class="end">
+    <a class="mark" href="index.html">LATYS</a>
+    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="remote.html">Phone remote</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
+    <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
   </footer>
 
-  <script src="./site.js?v=5"></script>
-  <script src="./vendor/lenis.min.js?v=1.3.27"></script>
-  <script src="./smooth.js?v=1"></script>
+  <script src="./site.js?v=6"></script>
 </body>
 </html>

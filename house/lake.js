@@ -1,0 +1,55 @@
+// The water outside: it moves, the mist drifts, and one place gives way to the next through the mist.
+const lake = {
+  c: document.getElementById('lake'), tex: {}, from: '', to: '', at: 0, dur: 1,
+  open() {
+    this.g = this.c.getContext('webgl', { alpha: false, antialias: false }); if (!this.g) return
+    this.make()
+    // (a phone or a busy PC may take the graphics card away and hand it back later: the still view shows meanwhile, and the water starts again)
+    this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; this.c.classList.remove('on') })
+    this.c.addEventListener('webglcontextrestored', async () => { const p = this.to; this.gone = false; this.tex = {}; this.from = this.to = ''; this.at = 0; this.make(); await this.need(p); this.turn(p, 1) })
+  },
+  make() {
+    const g = this.g
+    const p = g.createProgram(), sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(o)); g.attachShader(p, o) }
+    sh(g.VERTEX_SHADER, 'attribute vec2 a; varying vec2 u; void main(){ u = vec2(a.x*.5+.5, .5-a.y*.5); gl_Position = vec4(a,0.,1.); }')
+    sh(g.FRAGMENT_SHADER, `precision highp float; varying vec2 u; uniform sampler2D A,B,WA,WB; uniform float t,k,ha,hb; uniform vec4 MA,MB;
+      float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+      float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+      float fb(vec2 p){ return n(p)*.5+n(p*2.03+7.1)*.27+n(p*4.1+3.7)*.15+n(p*8.3)*.08; }
+      vec3 see(sampler2D T, sampler2D W, vec4 M, float my){
+        float w=texture2D(W,u).r, d=clamp((u.y-my-.02)*2.2,.12,1.);
+        float r=n(vec2(u.x*26.,u.y*190.-t*.55))+n(vec2(u.x*41.+t*.18,u.y*330.-t*.9))-1.;
+        vec2 o=vec2(r*.0021,r*.0042)*d*w; vec3 c=texture2D(T,u+o).rgb;
+        c+=w*pow(max(0.,n(vec2(u.x*70.+t*.2,u.y*420.-t*1.1))-.55),2.)*.55*smoothstep(.25,.75,dot(c,vec3(.33)));
+        float f=fb(vec2(u.x*3.2-t*.012,u.y*7.+t*.006))*exp(-pow((u.y-my)/.13,2.)); return mix(c,M.rgb*(.55+.45*dot(c,vec3(.33))),clamp(f*M.a*1.5,0.,.8)); }
+      void main(){ vec3 a=see(A,WA,MA,ha); if(k>0.){ float e=smoothstep(0.,.55,k*1.55-fb(u*vec2(4.,3.)+t*.02)); a=mix(a,see(B,WB,MB,hb),e); a+=.10*k*(1.-k)*4.*vec3(1.,.96,.9)*fb(u*3.+t*.05); }
+        a+=(h(u*vec2(1931.,877.)+fract(t))-.5)*.012; gl_FragColor=vec4(a,1.); }`)
+    g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); g.useProgram(p)
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.viewport(0, 0, this.c.width, this.c.height)
+    this.u = Object.fromEntries(['A', 'B', 'WA', 'WB', 't', 'k', 'ha', 'hb', 'MA', 'MB'].map((n) => [n, g.getUniformLocation(p, n)])); ['A', 'B', 'WA', 'WB'].forEach((n, i) => g.uniform1i(this.u[n], i))
+  },
+  /** The view and its water, fetched the first time that place is asked for. */
+  need(place) { return (this.tex[place] ??= Promise.all([this.load(`house/places/view-${place}.webp`), this.load(`house/places/water-${place}.webp`)]).then((t) => (this.tex[place].got = t))) },
+  async load(src) {
+    const b = await (await fetch(src)).blob(), g = this.g; if (!g) return null
+    const i = await createImageBitmap(b)
+    const x = g.createTexture(); g.activeTexture(g.TEXTURE4); g.bindTexture(g.TEXTURE_2D, x); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, i); i.close()
+    for (const [a, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, v)
+    return x
+  },
+  bind() {
+    const g = this.g, [a, b] = [this.tex[this.from].got, this.tex[this.to].got]; [a[0], b[0], a[1], b[1]].forEach((x, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, x) })
+    for (const [n, m, h] of [[this.from, 'MA', 'ha'], [this.to, 'MB', 'hb']]) { g.uniform4fv(this.u[m], PLACE[n].mist.slice(0, 4)); g.uniform1f(this.u[h], PLACE[n].mist[4]) }
+  },
+  turn(place, ms) {
+    this.c.parentElement.style.backgroundImage = `url(house/places/view-${place}.webp)`; if (!this.g) return
+    if (this.gone) { this.to = place; return }
+    if (!this.to) { this.from = this.to = place; this.bind(); this.frame(performance.now()); this.c.classList.add('on'); return }
+    this.from = this.to; this.to = place; this.at = performance.now(); this.dur = ms; this.bind()
+  },
+  frame(now) {
+    if (!this.g || this.gone || !this.to) return
+    let k = this.at ? Math.min(1, Math.max(0, (now - this.at) / this.dur)) : 0; if (k === 1) { this.from = this.to; this.at = 0; this.bind(); k = 0 }
+    this.g.uniform1f(this.u.t, calm ? 0 : (now / 1000) % 3600); this.g.uniform1f(this.u.k, k * k * (3 - 2 * k)); this.g.drawArrays(this.g.TRIANGLES, 0, 3)
+  },
+}
