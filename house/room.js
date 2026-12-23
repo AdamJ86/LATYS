@@ -5,7 +5,7 @@ const room = {
   el: document.querySelector('.room'), model: null, what: 'site', past: [], hung: [], run: 0, place: '', wanted: '',
   fit() {
     const w = this.el.clientWidth, h = this.el.clientHeight, phone = w <= 860
-    const s = phone ? .56 : Math.max(Math.min(h / 900, w / 1240), h / 900 > w / 1240 ? w / 1240 : 0), dx = phone ? (720 - 1128) * s : 0, dy = phone ? 268 + 450 * s - h / 2 : 0, set = (k, v) => this.el.style.setProperty(k, v)
+    const s = phone ? .56 : Math.max(Math.min(h / 900, w / 1240), h / 900 > w / 1240 ? w / 1240 : 0), dx = phone ? (720 - 1128) * s : Math.max(0, w * .0345 - w / 2 + 624 * s) /* (a narrow window: the words start under the name, never outside) */, dy = phone ? 268 + 450 * s - h / 2 : 0, set = (k, v) => this.el.style.setProperty(k, v)
     set('--s', s); set('--dx', dx + 'px'); set('--dy', dy + 'px'); set('--x0', 1128 - w / 2 / s + 'px'); set('--vw', w / s + 'px')
     // (a taller window than the stage: the picture grows about her feet until it covers it)
     const feet = h / 2 + dy + 262 * s, k = Math.max(1, feet / (712 * s), phone ? 0 : (h - feet) / (188 * s), w / (3200 * s)) // (on a phone the floor runs out below, into the dark)
