@@ -29,7 +29,7 @@ const lake = {
     this.u = Object.fromEntries(['A', 'B', 'WA', 'WB', 't', 'k', 'ha', 'hb', 'MA', 'MB'].map((n) => [n, g.getUniformLocation(p, n)])); ['A', 'B', 'WA', 'WB'].forEach((n, i) => g.uniform1i(this.u[n], i))
   },
   /** The view and its water, fetched the first time that place is asked for. */
-  need(place) { return (this.tex[place] ??= Promise.all([this.load(`house/places/view-${place}.webp`), this.load(`house/places/water-${place}.webp`)]).then((t) => (this.tex[place].got = t))) },
+  need(place) { return (this.tex[place] ??= Promise.all([this.load(`house/rooms/view-${place}.webp`), this.load(`house/rooms/water-${place}.webp`)]).then((t) => (this.tex[place].got = t))) },
   async load(src) {
     const b = await (await fetch(src)).blob(), g = this.g; if (!g) return null
     const i = await createImageBitmap(b)
@@ -42,7 +42,7 @@ const lake = {
     for (const [n, m, h] of [[this.from, 'MA', 'ha'], [this.to, 'MB', 'hb']]) { g.uniform4fv(this.u[m], PLACE[n].mist.slice(0, 4)); g.uniform1f(this.u[h], PLACE[n].mist[4]) }
   },
   turn(place, ms) {
-    this.c.parentElement.style.backgroundImage = `url(house/places/view-${place}.webp)`; if (!this.g) return
+    this.c.parentElement.style.backgroundImage = `url(house/rooms/view-${place}.webp)`; if (!this.g) return
     if (this.gone) { this.to = place; return }
     if (!this.to) { this.from = this.to = place; this.bind(); this.frame(performance.now()); this.c.classList.add('on'); return }
     this.from = this.to; this.to = place; this.at = performance.now(); this.dur = ms; this.bind()
