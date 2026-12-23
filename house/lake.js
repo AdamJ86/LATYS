@@ -1,12 +1,12 @@
 // The water outside: it moves, the mist drifts, and one place gives way to the next through the mist.
 const lake = {
-  c: document.getElementById('lake'), tex: {}, from: '', to: '', at: 0, dur: 1,
+  c: document.getElementById('lake'), tex: {}, from: '', to: '', at: 0, dur: 1, every: 1, turnOf: 0,
   open() {
     this.g = this.c.getContext('webgl', { alpha: false, antialias: false }); if (!this.g) return
-    this.make()
+    this.make(); this.see(this.c.closest('.room').clientWidth, this.c.closest('.room').clientHeight)
     // (a phone or a busy PC may take the graphics card away and hand it back later: the still view shows meanwhile, and the water starts again)
     this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; this.c.classList.remove('on') })
-    this.c.addEventListener('webglcontextrestored', async () => { const p = this.to; this.gone = false; this.tex = {}; this.from = this.to = ''; this.at = 0; this.make(); await this.need(p); this.turn(p, 1) })
+    this.c.addEventListener('webglcontextrestored', async () => { const p = this.to; this.gone = false; this.tex = {}; this.from = this.to = ''; this.at = 0; this.make(); this.see(this.c.closest('.room').clientWidth, this.c.closest('.room').clientHeight); await this.need(p); this.turn(p, 1) })
   },
   make() {
     const g = this.g
@@ -20,7 +20,7 @@ const lake = {
         float w=texture2D(W,u).r, d=clamp((u.y-my-.02)*2.2,.12,1.);
         float r=n(vec2(u.x*26.,u.y*190.-t*.55))+n(vec2(u.x*41.+t*.18,u.y*330.-t*.9))-1.;
         vec2 o=vec2(r*.0021,r*.0042)*d*w; vec3 c=texture2D(T,u+o).rgb;
-        c+=w*pow(max(0.,n(vec2(u.x*70.+t*.2,u.y*420.-t*1.1))-.55),2.)*.55*smoothstep(.25,.75,dot(c,vec3(.33)));
+        c+=w*pow(max(0.,n(vec2(u.x*70.+t*.2,u.y*420.-t*1.1))-.55),2.)*.22*smoothstep(.25,.75,dot(c,vec3(.33)));
         float f=fb(vec2(u.x*3.2-t*.012,u.y*7.+t*.006))*exp(-pow((u.y-my)/.13,2.)); return mix(c,M.rgb*(.55+.45*dot(c,vec3(.33))),clamp(f*M.a*1.5,0.,.8)); }
       void main(){ vec3 a=see(A,WA,MA,ha); if(k>0.){ float e=smoothstep(0.,.55,k*1.55-fb(u*vec2(4.,3.)+t*.02)); a=mix(a,see(B,WB,MB,hb),e); a+=.10*k*(1.-k)*4.*vec3(1.,.96,.9)*fb(u*3.+t*.05); }
         a+=(h(u*vec2(1931.,877.)+fract(t))-.5)*.012; gl_FragColor=vec4(a,1.); }`)
@@ -28,8 +28,15 @@ const lake = {
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); g.viewport(0, 0, this.c.width, this.c.height)
     this.u = Object.fromEntries(['A', 'B', 'WA', 'WB', 't', 'k', 'ha', 'hb', 'MA', 'MB'].map((n) => [n, g.getUniformLocation(p, n)])); ['A', 'B', 'WA', 'WB'].forEach((n, i) => g.uniform1i(this.u[n], i))
   },
-  /** The view and its water, fetched the first time that place is asked for. */
-  need(place) { return (this.tex[place] ??= Promise.all([this.load(`house/rooms/view-${place}.webp`), this.load(`house/rooms/water-${place}.webp`)]).then((t) => (this.tex[place].got = t))) },
+  /** The size of picture this window needs: never drawn larger than it is, never heavier than it must be. */
+  size() { const w = this.c.width; return w <= 1920 ? '-s' : w <= 3072 ? '' : '-l' },
+  /** The view and its water, fetched the first time that place is asked for; `size`: a light one first, the sharp one after. */
+  async need(place, size = this.size()) {
+    const t = (this.tex[place] ??= { got: [null, null], size: '' })
+    if (t.size && !(size === '-l' && t.size !== '-l') && !(size === '' && t.size === '-s')) return t
+    const [v, w] = await Promise.all([this.load(`house/rooms/view-${place}${size}.webp`), t.got[1] ?? this.load(`house/rooms/water-${place}.webp`)]); if (!v) return t
+    const old = t.got[0]; t.got = [v, w]; t.size = size || 'm'; if (this.to && !this.gone) this.bind(); if (old) this.g.deleteTexture(old); return t
+  },
   async load(src) {
     const b = await (await fetch(src)).blob(), g = this.g; if (!g) return null
     const i = await createImageBitmap(b)
@@ -42,13 +49,18 @@ const lake = {
     for (const [n, m, h] of [[this.from, 'MA', 'ha'], [this.to, 'MB', 'hb']]) { g.uniform4fv(this.u[m], PLACE[n].mist.slice(0, 4)); g.uniform1f(this.u[h], PLACE[n].mist[4]) }
   },
   turn(place, ms) {
-    this.c.parentElement.style.backgroundImage = `url(house/rooms/view-${place}.webp)`; if (!this.g) return
+    this.c.parentElement.style.backgroundImage = `url(house/rooms/view-${place}-s.webp)`; if (!this.g) return
     if (this.gone) { this.to = place; return }
     if (!this.to) { this.from = this.to = place; this.bind(); this.frame(performance.now()); this.c.classList.add('on'); return }
     this.from = this.to; this.to = place; this.at = performance.now(); this.dur = ms; this.bind()
   },
+  /** Only what the window shows is drawn (the view reaches well past it). */
+  see(w, h) {
+    const g = this.g, r = this.c.getBoundingClientRect(), o = this.c.closest('.room').getBoundingClientRect(), k = this.c.width / r.width; if (!g || !r.width) return
+    const x = Math.max(0, o.left - r.left - 40) * k, y = Math.max(0, r.bottom - o.top - h - 24) * k; g.enable(g.SCISSOR_TEST); g.scissor(x, y, Math.min(this.c.width - x, (w + 80) * k), Math.min(this.c.height - y, (h + 48) * k))
+  },
   frame(now) {
-    if (!this.g || this.gone || !this.to) return
+    if (!this.g || this.gone || !this.to || (++this.turnOf % this.every && !this.at)) return
     let k = this.at ? Math.min(1, Math.max(0, (now - this.at) / this.dur)) : 0; if (k === 1) { this.from = this.to; this.at = 0; this.bind(); k = 0 }
     this.g.uniform1f(this.u.t, calm ? 0 : (now / 1000) % 3600); this.g.uniform1f(this.u.k, k * k * (3 - 2 * k)); this.g.drawArrays(this.g.TRIANGLES, 0, 3)
   },

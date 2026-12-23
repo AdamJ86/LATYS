@@ -2,28 +2,42 @@
 const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms)), EASE = 'cubic-bezier(.2,.8,.2,1)'
 const SIZE = { site: [770, 512], print: [360, 512], posts: [770, 512], card: [360, 226] }
 const room = {
-  el: document.querySelector('.room'), model: null, what: 'site', past: [], hung: [], run: 0, place: '', wanted: '',
+  el: document.querySelector('.room'), model: null, what: 'site', past: [], hung: [], run: 0, place: '', wanted: '', ease: 1,
   fit() {
     const w = this.el.clientWidth, h = this.el.clientHeight, phone = w <= 860
-    const s = phone ? .56 : Math.max(Math.min(h / 900, w / 1240), h / 900 > w / 1240 ? w / 1240 : 0), dx = phone ? (720 - 1128) * s : 0, dy = phone ? 268 + 450 * s - h / 2 : 0, set = (k, v) => this.el.style.setProperty(k, v)
+    const s = phone ? .56 : Math.max(Math.min(h / 900, w / 1240), h / 900 > w / 1240 ? w / 1240 : 0), dx = phone ? (720 - 1128) * s : Math.max(0, w * .0345 - w / 2 + 624 * s) /* (a narrow window: the words start under the name, never outside) */, dy = phone ? 268 + 450 * s - h / 2 : 0, set = (k, v) => this.el.style.setProperty(k, v)
     set('--s', s); set('--dx', dx + 'px'); set('--dy', dy + 'px'); set('--x0', 1128 - w / 2 / s + 'px'); set('--vw', w / s + 'px')
     // (a taller window than the stage: the picture grows about her feet until it covers it)
     const feet = h / 2 + dy + 262 * s, k = Math.max(1, feet / (712 * s), phone ? 0 : (h - feet) / (188 * s), w / (3200 * s)) // (on a phone the floor runs out below, into the dark)
     document.querySelectorAll('.set').forEach((e) => { e.style.setProperty('--s', s * k); e.style.setProperty('--dy', feet - h / 2 - 262 * s * k + 'px') })
     air.fit(w, h)
-    const c = $('lake'), W = Math.min(2560, Math.round(2664 * s * k * Math.min(devicePixelRatio, 1.5))); if (c.width !== W) { c.width = W; c.height = Math.round(W * 1135 / 2664); lake.g?.viewport(0, 0, c.width, c.height) }
+    const c = $('lake'), W = Math.round(Math.min(phone ? 3072 : 5760, 2664 * s * k * Math.min(devicePixelRatio, 2)) * this.ease); if (c.width !== W) { c.width = W; c.height = Math.round(W * 1135 / 2664); lake.g?.viewport(0, 0, c.width, c.height) }
+    lake.see(w, h)
   },
   /** One place gives way to another, outside first and then over everything in the room. */
   async turn(place, ms = 4200) {
     if (place === this.wanted) return
     if (calm) ms = 1
     this.wanted = place; document.querySelectorAll('.year button').forEach((b) => { const on = b.dataset.place === place; b.setAttribute('aria-pressed', on); if (on) b.parentElement.scrollTo({ left: b.offsetLeft - 60, behavior: calm || !this.place ? 'auto' : 'smooth' }) })
-    const pic = document.querySelector(`.house[data-place='${place}']`); if (!pic.getAttribute('src')) pic.src = pic.dataset.src
-    await Promise.all([lake.need(place), pic.decode()]).catch(() => {}); if (place !== this.wanted) return
-    const first = !this.place; this.place = place; document.body.dataset.place = place
-    document.querySelectorAll('.house').forEach((h) => { h.style.zIndex = h === pic ? 1 : 0 }); pic.classList.add('on')
-    clearTimeout(this.after); this.after = setTimeout(() => document.querySelectorAll('.house').forEach((h) => h.classList.toggle('on', h === pic)), first ? 0 : 3300)
-    lake.turn(place, ms); air.turn(place); her.light(place, first ? 1 : ms * .8)
+    const first = !this.place, pic = document.querySelector(`.house[data-place='${place}']`); if (!pic.getAttribute('src')) this.wear(pic, first ? '-s' : this.size())
+    await Promise.all([lake.need(place, first ? '-s' : undefined), pic.decode()]).catch(() => {}); if (place !== this.wanted) return
+    if (first) { pic.style.transitionDuration = '.9s'; setTimeout(() => (pic.style.transitionDuration = ''), 1500) }
+    this.place = place; document.body.dataset.place = place
+    document.querySelectorAll('.house').forEach((h) => { h.style.zIndex = h.dataset.place === place ? 1 : 0 }); pic.classList.add('on')
+    clearTimeout(this.after); this.after = setTimeout(() => document.querySelectorAll('.house').forEach((h) => h.classList.toggle('on', h.dataset.place === place)), first ? 0 : 3300)
+    lake.turn(place, ms); air.turn(place); her.light(place, first ? 1 : ms * .8); this.sharpen()
+  },
+  size() { const w = 3200 * parseFloat(document.querySelector('.set').style.getPropertyValue('--s')) * Math.min(devicePixelRatio, 2); return w <= 2560 ? '-s' : w <= 4096 || this.el.clientWidth <= 860 ? '' : '-l' },
+  wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', size + '.webp') },
+  /** The pictures this window needs, fetched behind the light ones and put in their place when they are ready. */
+  async sharpen() {
+    const place = this.place, pic = document.querySelector(`.house[data-place='${place}']`), size = this.size(), rank = { '-s': 0, m: 1, '-l': 2 }; if (!pic) return
+    if (rank[size || 'm'] > rank[pic.dataset.size]) {
+      // (it takes the light one's place only when it is drawn: never an empty room between them)
+      const i = pic.cloneNode(); this.wear(i, size)
+      i.decode().then(() => { if (!pic.isConnected || rank[i.dataset.size] <= rank[pic.dataset.size]) return; i.className = pic.className; i.style.cssText = pic.style.cssText; pic.after(i); setTimeout(() => pic.remove(), 120) }).catch(() => {})
+    }
+    lake.need(place).catch(() => {})
   },
   async say(text) {
     const n = ++this.run, el = $('says'); if (!text) { el.textContent = ''; her.talking = false; return }
@@ -83,7 +97,7 @@ function asked(t) {
   if (/quiet|light|calm|simple/.test(t)) return [{ look: 'quiet' }, 'Quieter, with room to breathe.']
   return null
 }
-addEventListener('resize', () => room.fit())
+addEventListener('resize', () => { room.fit(); clearTimeout(room.grown); room.grown = setTimeout(() => room.place && room.sharpen(), 400) })
 let mx = 0, my = 0, px = 0, py = 0, seen = true
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 })
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; her.rest(!seen) }).observe(room.el)
@@ -92,7 +106,16 @@ const back_ = document.querySelector('.set.back'), beat = (now) => {
   // the water lies further away than the room: move, and it moves a little less
   const t = now / 1000; px += ((calm ? 0 : mx * -22 + Math.sin(t * .11) * 5) - px) * .035; py += ((calm ? 0 : my * -8) - py) * .035
   back_.style.setProperty('--px', px.toFixed(2) + 'px'); back_.style.setProperty('--py', py.toFixed(2) + 'px'); lake.frame(now); air.frame(now)
+  // (a computer that cannot keep up: the water moves in every second picture, and after that is drawn a little smaller; each only stays if it helped)
+  if (last_ && now - last_ < 400) {
+    slow_ = slow_ * .97 + (now - last_) * .03; late_ = slow_ > 26 || was_ ? late_ + 1 : Math.max(0, late_ - 2)
+    if (late_ > 150 && step_ < 2) {
+      late_ = 0; const set = (on) => { if (step_ === 0) lake.every = on ? 2 : 1; else { room.ease = on ? .7 : 1; room.fit() } }
+      if (!was_) { was_ = slow_; set(true) } else { if (slow_ > was_ * .85) { set(false); step_ = 2 } else step_++; was_ = 0 }
+    }
+  } last_ = now
 }
+let last_ = 0, slow_ = 16, late_ = 0, was_ = 0, step_ = 0
 function open_(place) {
   const m = new Date().getMonth(), mine = place in PLACE ? place : m < 2 || m === 11 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn'
   document.querySelector('.year').replaceChildren(...Object.entries(PLACE).map(([k, p]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.place = k; b.textContent = p.name; b.onclick = () => room.turn(k); return b }))
