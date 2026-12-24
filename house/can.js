@@ -11,7 +11,7 @@ const PARTS = [
 ]
 const idea = {
   el: document.getElementById('can'), at: -1,
-  size: () => { const w = Math.max(innerWidth, innerHeight * 2.35) * Math.min(devicePixelRatio, 2); return w <= 1920 ? '-s' : w <= 3072 ? '' : '-l' },
+  size: (wide = Math.max(innerWidth, innerHeight * 2.35), small = 1920) => { const w = wide * Math.min(devicePixelRatio, 2); return w <= small ? '-s' : w <= 3072 ? '' : '-l' },
   open() {
     const s = this.el.querySelector('.stage'), steps = this.el.querySelector('.steps')
     PARTS.forEach((p, i) => {
@@ -58,12 +58,12 @@ const shore = {
     new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) { this.fetch(); this.next = performance.now() + 5200; requestAnimationFrame((t) => this.frame(t)) } }, { rootMargin: '300px' }).observe(this.el)
     this.fit(); this.choose(this.on)
   },
-  fetch() { if (!this.pic.getAttribute('src')) this.pic.src = `house/rooms/view-night${idea.size()}.webp` },
+  fetch() { if (!this.pic.getAttribute('src')) this.pic.src = `house/rooms/view-night${idea.size(this.wide, 1600)}.webp` },
   fit() {
     const w = (this.w = this.el.clientWidth), h = (this.h = this.el.clientHeight), phone = (this.phone = w <= 860), k = Math.min(devicePixelRatio, phone ? 2 : 1.5)
     this.c.width = w * k; this.c.height = h * k; this.g.setTransform(k, 0, 0, k, 0, 0)
     // the far shore stands at the same height in every window, and the view always covers it
-    const edge = phone ? 330 : h * .43, iw = Math.max(w, 2.3467 * edge / this.EDGE, 2.3467 * (h - edge) / (1 - this.EDGE)), ih = iw / 2.3467
+    const edge = phone ? 330 : h * .43, iw = Math.max(w, 2.3467 * edge / this.EDGE, 2.3467 * (h - edge) / (1 - this.EDGE)), ih = iw / 2.3467; this.wide = iw
     Object.assign(this.pic.style, { width: iw + 'px', height: ih + 'px', left: (w - iw) * .46 + 'px', top: edge - ih * this.EDGE + 'px' }); this.edge = edge
     const tall = Math.min(h * .148, 230); this.at = LAMPS.map((l) => [w * (phone ? .03 + l[1] * .0094 : .02 + l[1] * .0096), edge - 10 - (phone ? 62 : tall) * (1 - l[2])])
     this.tags.forEach((b, i) => { b.style.left = this.at[i][0] + 'px'; b.style.top = this.at[i][1] + 'px' }); this.draw(performance.now())
