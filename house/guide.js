@@ -3,16 +3,16 @@
   // id, title, place, one line. The files: media/films/<id>.mp4, .vtt, .jpg
   const FILMS = [
     ['install', 'Come in', 'winter', 'Getting LATYS, and what to press when Windows asks.'],
-    ['setup', 'Set up once', 'spring', 'Your Claude plan, your microphone, one folder.'],
+    ['setup', 'Set up once', 'spring', 'Who she thinks with, your microphone, one folder.'],
     ['hello', 'Meet Vicky', 'winter', 'Say hello. She’ll take it from there.'],
     ['first', 'Make your first thing', 'summer', 'From one sentence to three looks to choose from.'],
-    ['watch', 'Watch it come together', 'summer', 'Who’s building it, who tries it out, and when it’s ready.'],
+    ['watch', 'Watch it come together', 'summer', 'Who’s building it, who tries it out, and how it looks on a phone.'],
     ['change', 'Change it by asking', 'autumn', 'Bigger. Warmer. Put it back.'],
     ['talk', 'Just talk', 'autumn', 'A real conversation. You can interrupt her.'],
-    ['yours', 'You make the calls', 'keep', 'Anything that costs money or goes online waits for you.'],
-    ['house', 'Make the house yours', 'winter', 'Four seasons, a keep on the water, a city at night.'],
+    ['yours', 'You make the calls', 'keep', 'A plan, a team, a monthly cost: it all waits for your yes.'],
+    ['house', 'Make the house yours', 'winter', 'Four seasons, a keep, a city. Or a place of your own, just by asking.'],
     ['connect', 'Say it, see it, send it', 'spring', 'Connect what you use, and tell people about what you made.'],
-    ['bigger', 'Bigger things', 'city', 'A launch week, a small game, a whole team.'],
+    ['bigger', 'Bigger things', 'city', 'A launch week, and a short film in your own voice.'],
     ['closer', 'When you want to look closer', 'city', 'The files, the changes, the plan. Only if you’re curious.']
   ]
   const $ = (id) => document.getElementById(id), film = $('film'), says = $('says'), show = $('showing'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches
