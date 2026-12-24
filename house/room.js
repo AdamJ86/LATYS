@@ -66,7 +66,7 @@ const room = {
     if (calm || !old) return sheet.replaceChildren(fresh)
     sheet.append(fresh); this.reveal(fresh, 1500).then(() => old.remove())
   },
-  gesture(fn) { her.talking = false; return new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; fn(); r() } }; her.play('present_left_high', { 25: go }); setTimeout(go, 5000) }) },
+  gesture(fn) { her.talking = false; return new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; fn(); r() } }; her.play('show_right', { 45: go }); setTimeout(go, 7000) /* (her hand is there at picture 45) */ }) },
   back() { const p = this.past.pop(); if (p) { for (const k of Object.keys(this.model)) if (!(k in p)) delete this.model[k]; this.change(p, false) } return !!p },
   async hang() {
     const [w, h] = SIZE[this.what], tall = this.what === 'print', b = document.createElement('button'), m = { ...this.model }, what = this.what
