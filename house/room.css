@@ -19,7 +19,7 @@ body[data-place='autumn'] .glow.fire, body[data-place='winter'] .glow.fire, body
 body[data-place='summer'] .haze.summer, body[data-place='spring'] .haze.spring, body[data-place='autumn'] .haze.autumn { opacity: 1; }
 .lens { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 105% at 56% 42%, transparent 52%, rgb(6 5 4 / .55)), linear-gradient(90deg, rgb(10 8 7 / .62), rgb(10 8 7 / .44) 32%, transparent 60%), linear-gradient(rgb(10 8 7 / .62), transparent 17%); }
 #her { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; transition: opacity .9s; } .still { position: absolute; left: 0; top: 0; transform-origin: 0 0; filter: brightness(1.12) saturate(.92); } .here #her, .here .foot-shade { opacity: 1; }
-.foot-shade { position: absolute; left: 992px; top: 703px; width: 118px; height: 22px; background: radial-gradient(closest-side, rgb(0 0 0 / .78), transparent); filter: blur(4px); opacity: 0; transition: opacity .9s; } .foot-shade.two { left: 1098px; top: 700px; width: 100px; }
+.foot-shade { position: absolute; left: 988px; top: 704px; width: 124px; height: 34px; background: radial-gradient(closest-side, rgb(0 0 0 / .78), transparent); filter: blur(4px); opacity: 0; transition: opacity .9s; } .foot-shade.two { left: 1098px; top: 702px; width: 100px; height: 24px; }
 /* words */
 .lettering { position: absolute; left: 96px; top: 124px; width: 800px; margin: 0; font-family: 'Newsreader', serif; font-size: 86px; line-height: 1.0; font-weight: 300; letter-spacing: -.026em; text-wrap: balance; text-shadow: 0 0 70px rgb(10 8 7 / .6); transition: opacity .8s, transform 1s var(--glide); }
 .busy .lettering { opacity: 0; transform: translateY(-10px); pointer-events: none; }

@@ -14,8 +14,11 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
     `water-`, `still-` and `pane-` pictures in `house/places/`.
   - `lake.js` (the water), `air.js` (petals, dust, leaves, snow), `her.js` (Vicky), `made.js` and `made.css` (what she
     makes), `room.js` and `room.css` (the room, the bar, the end of every page), `home.js`, `home.css`, `try.js`.
-  - `vicky/*.mp4`: her clips, colour above and outline below, so every browser can play them. `still.webp` stands in
-    where a film cannot be drawn.
+  - `her/*.mp4`: her twelve films, colour above and outline below, so every browser can play them; `-l` is the larger size for
+    large windows. Every film begins and ends on the same picture, `first.webp`, which stands there until the first film has come.
+    `still.webp` stands in where a film cannot be drawn. They are one library: replace all twelve or none.
+  - `vicky/`: her earlier films. No page asks for them any more, but saved copies of the old `her.js` do for four hours: take the
+    folder out in a later push.
   - The pictures are rendered from the app repository: `v2/planning/design/seasons/` (`house.py`, `world.py`, `still.py`).
 - `developers.html`: LATYS as it is today: the film, the features, the nine agents. Old `#film`, `#features`,
   `#agents`, `#pricing`, `#download` and `#tour` addresses on the front page lead to the right page.
