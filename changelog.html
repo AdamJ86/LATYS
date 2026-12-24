@@ -34,7 +34,8 @@
     <div class="page">
       <header class="masthead">
         <h1>What’s new</h1>
-        <p class="lede">LATYS updates often. The app checks for new versions on its own and shows a banner when one is ready.</p>
+        <p class="lede soon">LATYS updates often. The app checks for new versions on its own and shows a banner when one is ready.</p>
+        <p class="lede out">LATYS 2 is Vicky and her house. LATYS is the one for developers. Each tells you by itself when a new version is ready.</p>
       </header>
       <ol class="log" id="log" aria-live="polite"><li class="state">Loading releases from GitHub.</li></ol>
       <div class="more">
@@ -51,12 +52,21 @@
     <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
   </footer>
 
+  <script src="./house/latys2.js?v=1"></script>
   <script src="./site.js?v=6"></script>
   <script>
     // Release notes are the GitHub release bodies the release script publishes.
     const log = document.getElementById('log'), more = document.getElementById('more');
     const fmt = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     let page = 1;
+    // Two apps share the releases: v0.1.80 is LATYS, latys2-2.0.0 is LATYS 2. Anything else there (her voice) is a part, not a version.
+    const newest = new Set();
+    let two = null;
+    function which(tag) {
+      const m = /^(v|latys2-)(\d+\.\d+\.\d+)$/.exec(tag);
+      if (!m || (m[1] !== 'v' && !two)) return null;
+      return { app: m[1] === 'v' ? 'LATYS' : 'LATYS 2', name: m[1] === 'v' ? (two ? 'LATYS ' : 'v') + m[2] : 'LATYS 2, version ' + m[2] };
+    }
 
     function entry(version, date, body, latest) {
       const li = document.createElement('li');
@@ -77,11 +87,18 @@
     async function loadPage() {
       more.disabled = true;
       try {
+        two = await window.latys2;
         const r = await fetch('https://api.github.com/repos/adamj86/LATYS/releases?per_page=15&page=' + page, { headers: { Accept: 'application/vnd.github+json' } });
         if (!r.ok) throw new Error(r.status);
         const list = (await r.json()).filter((x) => !x.draft);
         if (page === 1) log.textContent = '';
-        list.forEach((x, i) => log.append(entry(x.tag_name.replace(/^v/, 'v'), x.published_at, x.body, page === 1 && i === 0 && !x.prerelease)));
+        for (const x of list) {
+          const v = which(x.tag_name);
+          if (!v) continue;
+          const latest = !x.prerelease && !newest.has(v.app);
+          if (latest) newest.add(v.app);
+          log.append(entry(v.name, x.published_at, x.body, latest));
+        }
         more.hidden = list.length < 15;
         page++;
       } catch {
@@ -89,7 +106,8 @@
         if (page !== 1) { more.hidden = true; return; }
         const d = await window.latysFeed;
         log.textContent = '';
-        if (d && d.version) log.append(entry('v' + d.version, null, d.notes, true));
+        if (two) log.append(entry('LATYS 2, version ' + two.version, two.date, two.notes, true));
+        if (d && d.version) log.append(entry((two ? 'LATYS ' : 'v') + d.version, null, d.notes, true));
         const li = document.createElement('li');
         li.className = 'state';
         li.textContent = 'Older releases could not load right now. They are all listed on GitHub.';
