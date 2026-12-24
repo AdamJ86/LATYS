@@ -10,12 +10,15 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
 The app's repository makes the installer and `release/public-<version>/` (`v2/scripts/public/release.mjs`). Then, in this order:
 1. The installer goes to GitHub under its own tag, `latys2-<version>`, and is never marked as the latest release: LATYS 1 fetches
    its updates from the latest one.
-2. `node tools/latys2-day.mjs pages <that folder>` writes `latys2-terms.html` and `latys2-privacy.html`. Commit, push.
+2. `node tools/latys2-day.mjs pages <that folder>` writes `latys2-terms.html` and `latys2-privacy.html`, word for word.
+   In the app's repository `node scripts/public/site-words.mjs --ready <that folder> --site <this folder>` holds them against the
+   app's. Commit, push.
 3. Last: `node tools/latys2-day.mjs feed <that folder>` checks everything, puts `latys2-latest.json` here and sets `release.js`
    to `out`. Commit, push. From then on every LATYS 2 offers this version.
 
 `latys2-latest.json` is LATYS 2's own feed; the script writes it, nobody by hand. `oauth/client.json` says who LATYS 2 is when
-somebody signs in to a service with it: it must stay at that address, unchanged.
+somebody signs in to a service with it: it must stay at that address, unchanged. LATYS 2 opens `code.html` for a lost key: it must
+be online together with 2.0.0.
 
 ## Files
 - `index.html`: the front page. It opens in Vicky's house, live: moving water, six places, and five invented
