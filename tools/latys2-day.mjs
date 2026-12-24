@@ -67,7 +67,7 @@ function pages() {
   const room = /^- (\d+ GB) free if you want her voice/m.exec(text(join(from, 'website', 'words.md')))?.[1] ?? stop('words.md does not say how much room her voice needs.')
   make('latys2-terms.html', 'The terms of LATYS 2', 'The terms for buying and using LATYS 2.', terms)
   make('latys2-privacy.html', 'LATYS 2 and your privacy', 'What stays on your PC with LATYS 2, and what leaves it.', text(join(from, 'website', 'privacy.md')))
-  const page = text(site('download.html')).replace(/<li data-space[^>]*>.*?<\/li>/, `<li data-space>${room} free, if you want her voice</li>`)
+  const page = text(site('download.html')).replace(/<li data-space[^>]*>.*?<\/li>/, `<li data-space>${room} free, if you want her voice.</li>`)
   if (!page.includes(`<li data-space>${room}`)) stop('the download page has no place for the room her voice needs.')
   writeFileSync(site('download.html'), page)
   console.log(`download.html: ${room}`)
