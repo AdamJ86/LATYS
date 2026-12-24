@@ -11,7 +11,7 @@ const PARTS = [
 ]
 const idea = {
   el: document.getElementById('can'), at: -1,
-  size: (wide = Math.max(innerWidth, innerHeight * 2.35), small = 1920) => { const w = wide * Math.min(devicePixelRatio, 2); return w <= small ? '-s' : w <= 3072 ? '' : '-l' },
+  size: (wide = Math.max(innerWidth, innerHeight * 2.35), small = 1920) => { const w = wide * Math.min(devicePixelRatio, 2); return w <= small ? '-s' : w <= 3072 ? '' : innerWidth * Math.min(devicePixelRatio, 2) > 4608 ? '-xl' : '-l' },
   open() {
     const s = this.el.querySelector('.stage'), steps = this.el.querySelector('.steps')
     PARTS.forEach((p, i) => {
