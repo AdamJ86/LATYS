@@ -22,7 +22,13 @@ const her = {
   word() { if (calm) setTimeout(() => { if (this.may && this.still && !this.queue.length) this.play(TALK[this.turn++ % TALK.length]) }, 800) },
   again() { if (this.still && this.last && !this.gone) this.paint(this.last) },
   /** The film this window needs: never drawn larger than it is, and the light one on a slow line. */
-  size() { const l = navigator.connection ?? {}, w = 880 * S * (parseFloat(this.c.closest('.room').style.getPropertyValue('--s')) || 1) * Math.min(devicePixelRatio, 2); return w <= 920 || l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 2 ? '' : '-l' },
+  size() { const l = navigator.connection ?? {}, w = 880 * S * (parseFloat(this.c.closest('.room').style.getPropertyValue('--s')) || 1) * Math.min(devicePixelRatio, 2); return w <= 920 || l.saveData || /[23]g/.test(l.effectiveType ?? '') || !this.fast() ? '' : '-l' },
+  /** Is the line good for the large films (6 Mbit a second)? The room's pictures, which came before her, say so: what a browser guesses is one low number until it has loaded something. */
+  fast() {
+    if (this.quick) return true
+    const got = performance.getEntriesByType('resource').filter((e) => e.transferSize > 1e5 && e.responseEnd > e.responseStart), rate = (n, from, to) => n * 8 / 1000 / (to - from); if (!got.length) return true /* (all of it kept from the last visit) */
+    return (this.quick = Math.max(rate(got.reduce((n, e) => n + e.transferSize, 0), Math.min(...got.map((e) => e.responseStart)), Math.max(...got.map((e) => e.responseEnd))), ...got.map((e) => rate(e.transferSize, e.responseStart, e.responseEnd))) > 8)
+  },
   load(job) {
     if (calm && this.next?.job.name === job.name) { this.next.job = job; return }
     const v = this.next?.v ?? this.vids.find((x) => x !== this.cur && x !== this.old); if (!v) return
