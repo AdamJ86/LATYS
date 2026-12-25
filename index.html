@@ -16,7 +16,7 @@
   <script>
     // Old single-page anchors (shared links, the app) land on their new pages.
     (function () {
-      var map = { '#pricing': './pricing.html', '#download': './download.html', '#start': './download.html#agents', '#tour': './guide.html', '#community': './developers.html#features', '#byo': './developers.html#agents', '#film': './developers.html#film', '#features': './developers.html#features', '#agents': './developers.html#agents' };
+      var map = { '#pricing': './pricing.html', '#download': './download.html', '#start': './download.html#agents', '#tour': './guide.html', '#community': './developers.html#features', '#byo': './developers.html#agents', '#film': './guide.html', '#features': './developers.html#features', '#agents': './developers.html#agents' };
       var to = map[location.hash];
       if (to && to.charAt(0) === '.') location.replace(to);
     })();
