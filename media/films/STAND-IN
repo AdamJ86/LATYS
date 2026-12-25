@@ -1,2 +1,3 @@
 The pictures in this folder stand in for the guide films. The page must not go live while this file is here.
 scripts/walkthrough/to-site.mjs takes it away when all twelve films are in.
+The part "Going back" in guide.html is true once fix/undo-keep is in join/all: not live before that.
