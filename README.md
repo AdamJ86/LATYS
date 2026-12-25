@@ -44,7 +44,7 @@ be online together with 2.0.0.
 - `site.css` / `site.js`: every page but the front one: colours, type, version feed, seat counter, copy buttons. Bump
   the `?v=` on every page when you change them. The same goes for `release.js` and everything in
   `house/`: saved copies live for four hours.
-- `privacy.html` / `terms.html`, and `remote.html` (the phone remote, `latys.app/remote`).
+- `privacy.html` / `terms.html`, and `remote.html` (the phone remote of LATYS 1, `latys.app/remote`; since LATYS 2 no page links to it, and it stays reachable).
 - `latys-latest.json`: the update feed the app reads (`https://latys.app/latys-latest.json`). Never move it.
 - `media/`: film, feature loops, tour chapters with captions, icons, the share picture (`og-house.jpg`).
 - `fonts/`: Newsreader and Instrument Sans (both under the Open Font License), served from here, not from Google.
