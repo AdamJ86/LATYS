@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://latys.app/media/og-house.jpg" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
   <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="./house/room.css?v=6" />
+  <link rel="stylesheet" href="./house/room.css?v=7" />
   <script src="./release.js?v=2"></script>
   <link rel="stylesheet" href="./site.css?v=7" />
   <style>
@@ -46,6 +46,7 @@
     .minds { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; color: var(--bark); }
     .minds b { color: var(--parchment); font-weight: 600; }
     .print { display: block; margin-top: 8px; font: 14px/1.5 var(--mono); color: var(--parchment); overflow-wrap: anywhere; }
+    .two .step:last-child { border-bottom: 0; }
     .older { padding: clamp(48px, 7vw, 80px) 0 28px; border-top: 1px solid var(--rule); }
     .older .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 
@@ -69,7 +70,8 @@
             <p class="lede">Vicky and her house, for Windows 10 and 11.</p>
             <div class="actions">
               <a class="btn btn-gold" data-v2-get href="#latys2">Download LATYS 2</a>
-              <a class="link" href="pricing.html">You need a code. See the price</a>
+              <a class="link desk-off" href="pricing.html">You need a key. See the price</a>
+              <a class="link desk-on" href="pricing.html">You need a code. See the price</a>
             </div>
           </div>
           <div class="file">
@@ -114,7 +116,8 @@
       <div id="latys1">
       <header class="out older">
         <h2>LATYS for developers</h2>
-        <p class="lede">The first LATYS: your AI agents side by side in one window. A key that begins with BS1 opens it. If you have a code for LATYS 2, this one is yours too: <a href="mailto:ajamespt86@gmail.com">write to me</a> and I send you its key.</p>
+        <p class="lede desk-off">The first LATYS: your AI agents side by side in one window. The same key opens it.</p>
+        <p class="lede desk-on">The first LATYS: your AI agents side by side in one window. A key that begins with BS1 opens it. If you have a code for LATYS 2, <a href="mailto:ajamespt86@gmail.com?subject=A%20key%20for%20LATYS%201">write to me</a> and you’ll get a key for it.</p>
         <div class="actions"><a class="btn btn-line" data-latys1 href="https://github.com/adamj86/LATYS/releases/download/v0.1.80/LATYS-setup.exe">Download LATYS-setup.exe <span class="v" data-version></span></a></div>
       </header>
       <header class="masthead get soon">
