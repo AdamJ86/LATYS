@@ -13,7 +13,9 @@ const room = {
     air.fit(w, h)
     const cut = !phone ? '' : w <= 480 ? '-p' : '-t', [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
     const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
-    lake.see(w, h)
+    // (where the view lies in the room, from the same numbers: measured on the screen it could still be the size before)
+    const S = s * k, [cl, ct] = cut ? [PHONE[cut][0], -10] : [-612, -135]; lake.box = [w / 2 + dx + (cl - 720) * S, feet - 262 * S + (ct + ch - 450) * S, cw * S]
+    this.at = [w, h]; lake.see(w, h)
   },
   /** One place gives way to another, outside first and then over everything in the room. */
   async turn(place, ms = 4200) {
@@ -98,7 +100,8 @@ function asked(t) {
   if (/quiet|light|calm|simple/.test(t)) return [{ look: 'quiet' }, 'Quieter, with room to breathe.']
   return null
 }
-addEventListener('resize', () => { room.fit(); clearTimeout(room.grown); room.grown = setTimeout(() => room.place && room.sharpen(), 400) })
+const grow = () => { room.fit(); clearTimeout(room.grown); room.grown = setTimeout(() => room.place && room.sharpen(), 400) }; addEventListener('resize', grow)
+new ResizeObserver(() => { if (room.at && (room.at[0] !== room.el.clientWidth || room.at[1] !== room.el.clientHeight)) grow() }).observe(room.el) // (the room can change its size when the window does not)
 let mx = 0, my = 0, px = 0, py = 0, seen = true
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 })
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; her.rest(!seen) }).observe(room.el)
