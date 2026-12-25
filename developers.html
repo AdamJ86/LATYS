@@ -22,7 +22,7 @@
     /* The film */
     .reel { padding-top: clamp(5rem, 11vw, 8.75rem); }
     .reel .frame { width: min(100%, 67.5rem); margin: 0 auto; }
-    .reel-note { text-align: center; color: var(--bark); font-size: max(.9375rem, var(--small)); margin: 1rem auto 0; }
+    .reel-note { text-align: center; text-wrap: balance; max-width: 68ch; color: var(--bark); font-size: max(.9375rem, var(--small)); margin: 1rem auto 0; }
     .film video { object-fit: contain; background: #000; }
     .film .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; background: rgba(0, 0, 0, 0.3); }
     .film .play span { display: inline-flex; align-items: center; gap: .75rem; min-height: 3rem; padding: 0 1.25rem 0 1rem; border-radius: 999px; background: var(--parchment); color: #000; font-weight: 600; font-size: max(.9375rem, var(--small)); transition: transform 160ms var(--ease), background 100ms; }
@@ -105,7 +105,7 @@
                 <track kind="captions" src="./media/trailer.vtt?v=7" srclang="en" label="English" />
               </video>
               <button class="play" type="button" id="filmPlay"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>Play the film, 1:24</span></button>
-            </div><p class="reel-note">Filmed in the real app. Turn your sound on.</p></div></section>
+            </div><p class="reel-note">Filmed in the real app. Turn your sound on.</p><p class="reel-note">One correction to this film: your voice stays on your computer with a local engine, such as Whisper or Parakeet. With Web Speech or OpenAI Realtime, the sound goes to that service. You choose in Settings, under Voice.</p></div></section>
 
     <section class="band" id="features" aria-labelledby="features-h">
       <div class="page">

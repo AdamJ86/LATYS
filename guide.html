@@ -30,7 +30,8 @@
     .player .frame video { object-fit: contain; background: #000; }
     .chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.625rem; }
     .chapter-head h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
-    .chapter-head p { color: var(--bark); margin-top: .375rem; }
+    .chapter-head p { color: var(--bark); margin-top: .375rem; max-width: 68ch; }
+    .chapter-head > div:first-child { flex: 1 1 20rem; }
     .pager { display: flex; gap: .625rem; }
 
     .transcript { margin-top: 1.875rem; border-top: 1px solid var(--rule); padding-top: 1.375rem; }
@@ -68,6 +69,7 @@
           <div>
             <h2 id="title">Install your AI agents</h2>
             <p id="blurb"></p>
+            <p id="correction" hidden>One correction to this film: your voice stays on your computer with a local engine, such as Whisper or Parakeet. With Web Speech or OpenAI Realtime, the sound goes to that service. You choose in Settings, under Voice.</p>
           </div>
           <div class="pager">
             <button class="btn btn-line btn-sm" type="button" id="prev">Previous</button>
@@ -98,7 +100,7 @@
       ['agents', 'Launch your agents', 'Start Claude, Codex and more, then hand them work.', '0:42'],
       ['command', 'The command bar', 'Ctrl+K for everything, and one message for every agent.', '0:29'],
       ['panels', 'Arrange your space', 'Move, maximize, tuck away and inspect panels.', '0:34'],
-      ['voice', 'Voice commands', 'Hold Ctrl+Shift+V and just say it. Your speech stays on your computer unless you pick a cloud voice engine in Settings.', '0:30'],
+      ['voice', 'Voice commands', 'Hold Ctrl+Shift+V and just say it.', '0:30'],
       ['workflows', 'Build with a team', 'Wire your agents into a team that plans, builds, tests and fixes.', '0:41'],
       ['forge', 'The Agent Forge', 'Build specialists that study your work, then train and test themselves.', '1:05'],
       ['changes', 'Changes, tests and previews', 'Review diffs, run tests and preview your app live.', '0:36'],
@@ -159,6 +161,7 @@
       player.setAttribute('aria-label', title);
       document.getElementById('title').textContent = title;
       document.getElementById('blurb').textContent = blurb;
+      document.getElementById('correction').hidden = id !== 'voice';
       document.title = title + ' | LATYS guide';
       toc.querySelectorAll('a').forEach((a, j) => a.setAttribute('aria-current', String(i === j)));
       document.getElementById('prev').disabled = i === 0;
