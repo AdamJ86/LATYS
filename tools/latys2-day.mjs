@@ -26,8 +26,8 @@ const line = (t) => esc(t)
 const table = ([head, , ...rows]) => `<table><thead><tr>${head.map((x) => `<th>${line(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td data-of="${esc(head[i])}">${line(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 /** (on a phone each row stands as a short block, with its headings) */
 const STYLE = `  <style>
-    .legal table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15.5px; }
-    .legal th, .legal td { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: #d9cfbf; overflow-wrap: anywhere; }
+    .legal table { width: 100%; border-collapse: collapse; margin: 1.125rem 0; font-size: max(.96875rem, var(--small)); }
+    .legal th, .legal td { text-align: left; vertical-align: top; padding: .75rem 1.125rem .75rem 0; border-bottom: 1px solid var(--rule); color: #d9cfbf; overflow-wrap: anywhere; }
     .legal th { color: var(--bark); font-weight: 600; } .legal code { overflow-wrap: anywhere; }
     @media (max-width: 700px) { .legal thead { display: none; } .legal tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); } .legal td { display: block; border: 0; padding: 3px 0; } .legal td::before { content: attr(data-of) ": "; color: var(--bark); } }
   </style>
