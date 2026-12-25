@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./house/room.css?v=8" />
   <script src="./release.js?v=2"></script>
   <link rel="stylesheet" href="./site.css?v=8" />
+  <style>.prose h3 { margin: 1.875rem 0 .5rem; } .prose h2 + h3 { margin-top: 1rem; }</style>
 </head>
 <body class="inner" data-place="keep">
   <div class="sill" aria-hidden="true"><img src="./house/rooms/still-keep.webp" srcset="./house/rooms/still-keep.webp 2560w, ./house/rooms/still-keep-l.webp 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
@@ -21,37 +22,77 @@
         <h1>Privacy Policy</h1>
         <p class="meta">Last updated: December 24, 2026 · Operated by Adam James ("we", "us"). Contact: ajamespt86@gmail.com</p>
 
-        <div class="summary">LATYS runs on your computer. Your projects, files, and keys are kept on your machine. Your AI agents send their own providers what they need to work, such as your prompts and parts of your code. You connect your own AI accounts and we never see your AI passwords or keys. We don't sell data. LATYS also looks for updates on latys.app, and Stripe handles your payment. If you opt in, your community profile and chat messages go to our community backend, and if you pair a phone, the progress of your workflows goes through our relay server.</div>
+        <div class="summary">LATYS runs on your computer. Your projects, files and keys are kept there, and we don't collect them. The AI agents you use send their own providers what they need to work. By itself, LATYS only asks latys.app if there is a newer version. Everything else on this page happens because you use it or switch it on. We don't sell data, and we don't track what you do in the app.</div>
 
-        <h2>1. What runs locally</h2>
-        <p>LATYS is a desktop app. Your source code, prompts, file names, folders, terminal output, and command history are kept on your computer. The AI tools you run in LATYS send their own providers what they need to work, under those providers' terms. None of it is sent to us, with one exception that you turn on yourself: if you pair a phone with the phone remote, the title of the running workflow, a short summary of each step, and any question that waits for your approval pass through our relay server so your phone can show them. API keys you enter are stored <strong>encrypted at rest</strong> using your operating system's secure storage (Windows DPAPI via Electron safeStorage). CLI logins are handled by those tools' own official sign-in — we never capture or store your passwords.</p>
-
-        <h2>2. Licensing</h2>
-        <p>Your license key is verified <strong>offline</strong> on your device. We do not phone home to use the app. Payments are processed by <strong>Stripe</strong>; we never receive or store your card details. Stripe shares only your email and payment status so we can issue your license. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</p>
-
-        <h2>3. Community ("Vibe Coding Universe") — opt-in only</h2>
-        <p>The community is <strong>off by default</strong>. You are invisible until you choose to join and go visible. If you opt in, the following are stored on our community backend (Supabase) and shown to other signed-in members:</p>
+        <h2>1. What stays on your computer</h2>
         <ul>
-          <li>The email + password you create for the community (the password is hashed; we never see it).</li>
-          <li>Only what you choose to share: display name, avatar, a status message, your AI provider <strong>name</strong> (e.g. "Claude") if enabled, an optional generic project label, and chat messages you send (including GIFs).</li>
-        </ul>
-        <p>We <strong>never</strong> receive your code, prompts, file paths, folder names, terminal contents, or command history through the community — there is no field for them. GIF search is provided by <strong>Giphy</strong> (your search terms go to Giphy when you use the picker).</p>
-
-        <h2>4. Your choices and rights</h2>
-        <ul>
-          <li>Turn community presence off, or hide yourself, at any time.</li>
-          <li>Edit or delete your community profile, which removes your profile and messages.</li>
-          <li>Disconnect any AI provider; delete locally stored keys.</li>
-          <li>Request deletion of community data by emailing ajamespt86@gmail.com.</li>
+          <li>Your code, files, folders, terminal output, command history and settings.</li>
+          <li>The API keys you enter. They are <strong>encrypted</strong> with your operating system's secure storage. A key only leaves your computer to sign in to the service it belongs to. We never get it.</li>
+          <li>Your sign-ins to AI tools. Each tool has its own official sign-in. LATYS doesn't capture or store those passwords.</li>
+          <li>Your license key. It is checked on your computer, without a server.</li>
+          <li>Your voice, with the voice engine LATYS starts with. It turns speech into text on your computer. Section 4 names the engines that don't.</li>
+          <li>The app's logs. Secrets such as keys are removed from them, and they aren't sent to us.</li>
         </ul>
 
-        <h2>5. Diagnostics</h2>
-        <p>The app keeps local logs for troubleshooting. Logs are scrubbed of secrets (API keys, tokens, license keys, credentials) and are not sent to us automatically.</p>
+        <h2>2. What always happens</h2>
+        <p><strong>Looking for updates.</strong> LATYS asks latys.app if there is a newer version: when it starts, every few hours while it's open, and sometimes when you come back to its window. The request doesn't say who you are or what you're working on.</p>
+        <p>Like any website or online service, latys.app and each service named below can see the internet address you connect from.</p>
 
-        <h2>6. Children</h2>
+        <h2>3. What happens when you use it</h2>
+        <p>These parts only send something when you use them. What each service does with it is set by its own terms.</p>
+        <ul>
+          <li><strong>AI agents.</strong> Claude Code, Codex, Gemini, Cursor, Grok, Kimi, OpenCode and the other tools you run in LATYS send their providers your prompts and what they need to work, such as parts of your code and files. They are separate programs and may also contact their makers for their own reasons.</li>
+          <li><strong>The council and the prompt helper.</strong> Your question, and what LATYS adds to explain it, goes to the AI you pick. That is through the tool you installed, or with your own key to Anthropic, xAI or Moonshot. Models that run on your computer keep it there.</li>
+          <li><strong>The Agent Forge.</strong> It reads your documents on your computer. When you train an agent or ask it something, passages from them go to the AI provider you chose for that agent. For background reading it sends topic words to Wikipedia and opens web pages about the topic, including any you link. You can switch web research off for each agent.</li>
+          <li><strong>The browser panel.</strong> It opens Google unless you give it an address, and it loads the pages you visit.</li>
+          <li><strong>Videos and social pages.</strong> Videos and their pictures come from YouTube. If you open YouTube, X, Facebook, TikTok or Instagram in LATYS, you're on their sites, with your own sign-in.</li>
+          <li><strong>Downloads you start.</strong> Extra voice models come from Hugging Face, the voice pack for NVIDIA cards and new versions of LATYS from GitHub, and AI tools from their makers.</li>
+          <li><strong>Feedback.</strong> When you send feedback in the app, your message, the LATYS version and your type of system go through our server to a private channel on Discord that we read. Your name and email aren't added.</li>
+        </ul>
+
+        <h2>4. What happens only if you opt in</h2>
+        <h3>Cloud voice and pictures from OpenAI</h3>
+        <p>You choose this in Settings, and it uses your own OpenAI key.</p>
+        <ul>
+          <li><strong>OpenAI Realtime voice.</strong> While you hold the button to talk, your speech goes to OpenAI. So do the names of your agents and projects, and what the voice needs to answer you, such as what an agent is working on. Dictation with this engine also goes to OpenAI.</li>
+          <li><strong>Web Speech.</strong> This engine sends your speech to the speech service of the browser technology inside LATYS, which is Google's.</li>
+          <li><strong>Pictures.</strong> When an agent makes a picture for you, the description goes to OpenAI, along with any picture you want it based on.</li>
+        </ul>
+        <h3>Web Query</h3>
+        <p>This is off until you switch it on. It sends your question to Tavily or Brave Search, with your own key. If you have also entered an OpenAI key, the question and the results go to OpenAI for a short summary.</p>
+        <h3>Phone remote</h3>
+        <p>Nothing is shared until you pair a phone and allow it on your computer. Then the title of the running workflow, a short summary of each step, and the title of any question that waits for your approval pass through our relay server so your phone can show them. The relay can read them. It treats them as out of date after three minutes. A pairing ends after 30 days, or when you end it.</p>
+        <h3>Community ("Vibe Coding Universe")</h3>
+        <p>You need an account for the community, and other members don't see you online until you go visible. Once you have signed in, LATYS connects to it each time it starts, until you sign out or switch the community off in Settings.</p>
+        <ul>
+          <li><strong>Your account.</strong> Your email and password are kept by our community backend, Supabase. The password is stored hashed, so we can't read it.</li>
+          <li><strong>Your profile.</strong> Display name, avatar, status message, and if you want, the name of your AI provider and a project label you type.</li>
+          <li><strong>Your messages.</strong> Chat messages, direct messages, group chats and reactions are stored at Supabase until you delete them or your account is deleted. Direct messages and groups are only shown to the people in them, but they aren't end-to-end encrypted. Reports and blocks you make are stored too.</li>
+          <li><strong>Your rough location.</strong> Each time LATYS connects you to the community, it asks GeoJS (get.geojs.io) for your approximate place, or ipwho.is if GeoJS doesn't answer. They work it out from your internet address. This happens even if you don't share your location. LATYS rounds the result to about 11 km (7 miles). While "Share my location on the globe" is off, which is how it starts, the result stays on your computer, and other members see your profile without a place. If you switch it on, they see a dot at the rounded place.</li>
+          <li><strong>Calls.</strong> Voice, camera and screen sharing run through 8x8. Our server gives 8x8 your display name and member ID so you can join. Others in a call can hear you, and could record you.</li>
+          <li><strong>GIFs.</strong> When you open the GIF picker, it loads GIFs from Giphy, and your search words go to Giphy.</li>
+        </ul>
+        <p>The community doesn't send your code, prompts, file names, terminal output or command history. Others only see those if you type them in a message or show them in a call.</p>
+
+        <h2>5. Buying LATYS</h2>
+        <p>Payments are handled by <strong>Stripe</strong>. We never receive or store your card details. Stripe shares your email and payment status with us so we can issue your license. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</p>
+
+        <h2>6. This website</h2>
+        <p>latys.app is hosted on GitHub Pages and delivered by Cloudflare. We don't set cookies or use visitor tracking. Pages that show how many licenses are left ask a small server of ours, and the What's new page loads its list from GitHub. If you pair a phone, that phone's browser remembers the pairing until you remove it.</p>
+
+        <h2>7. Your choices</h2>
+        <ul>
+          <li>Keep "Local Voice Only" on, and cloud voice engines stay blocked.</li>
+          <li>Hide yourself in the community, stop sharing your location, or switch the whole community off in Settings.</li>
+          <li>Edit your profile and delete your own messages in the app.</li>
+          <li>The app has no button to delete your community account. Write to ajamespt86@gmail.com and we delete it by hand, with your profile and messages. You can also ask what we have stored about you.</li>
+          <li>End a phone pairing, disconnect any AI provider, or delete the keys stored on your computer.</li>
+        </ul>
+
+        <h2>8. Children</h2>
         <p>LATYS is not directed to children under 13 (or the minimum age in your jurisdiction).</p>
 
-        <h2>7. Changes</h2>
+        <h2>9. Changes</h2>
         <p>We may update this policy; the "Last updated" date will change. Material changes will be communicated to founders.</p>
       </article>
     </div>
