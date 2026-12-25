@@ -23,6 +23,8 @@ const her = {
   },
   /** Her light goes from one place's to the next's. */
   light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true },
+  /** On a slow line her film can be here before the room is: nothing of her is drawn before she has a light to stand in. */
+  whenLit(fn) { if (this.lit) fn(); else setTimeout(() => this.whenLit(fn), 60) },
   mix() {
     const k = Math.min(1, (performance.now() - this.lt) / this.lm), a = this.la, b = this.lb; if (k >= 1 || a === b) return b
     const m = (x, y) => x + (y - x) * k, all = (n) => a[n].map((x, i) => m(x, b[n][i])); return { f: all('f'), tint: all('tint'), rim: all('rim'), side: all('side'), from: m(a.from, b.from), power: m(a.power, b.power) }
@@ -61,7 +63,7 @@ const her = {
   start() {
     this.c.style.width = '880px'; this.c.style.height = ROWS + BELOW + 'px'; this.c.style.transform = `translate3d(${this.x - (537.2 - BODY) * S}px, ${FEET - 894.5 * S}px, 0) scale(${S})`; this.open(); if (!this.g) this.stand()
     // (every film begins on this picture: she stands there while the first one is still on its way)
-    const one = new Image(); one.src = `${FILMS}first${this.size()}.webp`; one.decode().then(() => { if (this.live || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') }).catch(() => {})
+    const one = new Image(); one.src = `${FILMS}first${this.size()}.webp`; one.decode().then(() => this.whenLit(() => { if (this.live || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') })).catch(() => {})
     const each = (v, fn) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fn) : requestAnimationFrame((t) => fn(t, { mediaTime: v.currentTime })))
     // (and if a clip will not play or stops half way, whatever waited for it goes ahead and she takes the next one)
     // (a film still on its way over a slow line is no film that stopped, as long as more of it arrives)
@@ -77,7 +79,7 @@ const her = {
       v.onended = end; v.playbackRate = 1
       const tick = (_, m) => {
         if (this.cur !== v && (this.old !== v || this.live !== v)) return
-        if (v.readyState < 2) return each(v, tick)
+        if (v.readyState < 2 || !this.lit) return each(v, tick)
         const f = Math.round(m.mediaTime * 50), n = Math.round(v.duration * 50); this.live = v; this.paint(v)
         if (first) { first = false; if (!this.gone) document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.idle()) }
         while (job.cues.length && job.cues[0][0] <= f) job.cues.shift()[1]()
@@ -86,7 +88,7 @@ const her = {
       }
       each(v, tick)
       // (a phone saving its battery refuses to play until it is touched: she stands there, still, until then)
-      v.play().catch(() => { v.addEventListener('loadeddata', () => { this.paint(v); if (!this.gone) document.body.classList.add('here') }, { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
+      v.play().catch(() => { v.addEventListener('loadeddata', () => this.whenLit(() => { this.paint(v); if (!this.gone) document.body.classList.add('here') }), { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
     }
     for (let i = 0; i < 3; i++) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; this.vids.push(v) }
     go()
