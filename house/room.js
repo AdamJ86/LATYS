@@ -42,7 +42,7 @@ const room = {
   },
   async say(text) {
     const n = ++this.run, el = $('says'); if (!text) { el.textContent = ''; her.talking = false; return }
-    el.replaceChildren(...text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.opacity = 0; return s })); her.talking = true
+    el.replaceChildren(...text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.opacity = 0; return s })); her.talking = true; her.word()
     for (const s of el.children) { if (n !== this.run) return; s.style.transition = 'opacity .5s'; s.style.opacity = 1; await wait(calm ? 0 : 66) }
     await wait(700); if (n === this.run) her.talking = false
   },

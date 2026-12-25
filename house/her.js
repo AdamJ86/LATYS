@@ -6,23 +6,30 @@ const her = {
   c: document.getElementById('her'), vids: [], queue: [], turn: 0, talking: false, x: 1128, lit: null,
   play(name, cues = {}) {
     return new Promise((done) => {
-      this.queue.push({ name, cues: Object.entries(cues).map(([f, fn]) => [Number(f), fn]), done })
+      this.may = false; this.queue.push({ name, cues: Object.entries(cues).map(([f, fn]) => [Number(f), fn]), done })
       if (this.cur && (this.now?.quiet || this.now?.says)) this.cur.playbackRate = 1.6 /* (a real person in a hurry, not a film run fast) */
       if (this.next?.job !== this.queue[0]) this.load(this.queue[0])
+      if (this.still) { this.still = false; this.go() }
     })
   },
   idle() {
     const t = this.talking ? TALK : QUIET
     return { name: t[this.turn++ % t.length], cues: [], quiet: !this.talking, says: this.talking, done() {} }
   },
+  /** With reduced motion she stands still. What a visitor presses may start one film, and then she stands still again: her hand or a nod where there is one, otherwise a few words. */
+  stay() { this.still = true; if (!this.next) this.load(this.ahead()) },
+  ahead() { return calm ? { name: 'show_right', cues: [], done() {} } : this.idle() },
+  word() { if (calm) setTimeout(() => { if (this.may && this.still && !this.queue.length) this.play(TALK[this.turn++ % TALK.length]) }, 800) },
+  again() { if (this.still && this.last && !this.gone) this.paint(this.last) },
   /** The film this window needs: never drawn larger than it is, and the light one on a slow line. */
   size() { const l = navigator.connection ?? {}, w = 880 * S * (parseFloat(this.c.closest('.room').style.getPropertyValue('--s')) || 1) * Math.min(devicePixelRatio, 2); return w <= 920 || l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 2 ? '' : '-l' },
   load(job) {
+    if (calm && this.next?.job.name === job.name) { this.next.job = job; return }
     const v = this.next?.v ?? this.vids.find((x) => x !== this.cur && x !== this.old); if (!v) return
     v.src = `${FILMS}${job.name}${this.size()}.mp4`; v.load(); this.next = { v, job }
   },
   /** Her light goes from one place's to the next's. */
-  light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true },
+  light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true; if (calm) setTimeout(() => this.again(), 40) },
   /** On a slow line her film can be here before the room is: nothing of her is drawn before she has a light to stand in. */
   whenLit(fn) { if (this.lit) fn(); else setTimeout(() => this.whenLit(fn), 60) },
   mix() {
@@ -31,7 +38,7 @@ const her = {
   },
   open() {
     const g = (this.g = this.c.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true })); if (!g) return
-    this.make(); this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; this.c.style.visibility = 'hidden'; document.body.classList.remove('here'); clearTimeout(this.lost); this.lost = setTimeout(() => this.gone && this.stand(), 1200) }); this.c.addEventListener('webglcontextrestored', () => { clearTimeout(this.lost); this.c.style.visibility = ''; if (this.stood) { this.stood.remove(); this.stood = null } this.make(); this.gone = false; document.body.classList.add('here') })
+    this.make(); this.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gone = true; this.c.style.visibility = 'hidden'; document.body.classList.remove('here'); clearTimeout(this.lost); this.lost = setTimeout(() => this.gone && this.stand(), 1200) }); this.c.addEventListener('webglcontextrestored', () => { clearTimeout(this.lost); this.c.style.visibility = ''; if (this.stood) { this.stood.remove(); this.stood = null } this.make(); this.gone = false; this.again(); document.body.classList.add('here') })
   },
   make() {
     const g = this.g
@@ -54,7 +61,7 @@ const her = {
   paint(v) {
     const L = this.mix(), g = this.g, d = (x) => x / 255, w = v.videoWidth || v.naturalWidth; if (!g || this.gone || !w) return
     if (w !== this.wide) { this.wide = w; this.c.width = w; this.c.height = Math.round((ROWS + BELOW) * w / 880); g.viewport(0, 0, w, this.c.height) }
-    g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v)
+    this.last = v; g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v)
     g.uniform3fv(this.u.f, L.f); g.uniform3fv(this.u.tint, L.tint.map(d)); g.uniform3fv(this.u.rim, L.rim.map(d)); g.uniform4fv(this.u.side, [...L.side.slice(0, 3).map(d), L.side[3]]); g.uniform1f(this.u.power, L.power); g.uniform1f(this.u.from, L.from); g.drawArrays(g.TRIANGLES, 0, 3)
     if (!this.sure) { const a = new Uint8Array(4); g.readPixels(Math.round(462 * w / 880), Math.round(868 * w / 880), 1, 1, g.RGBA, g.UNSIGNED_BYTE, a); this.sure = true; if (!a[3]) this.stand() }
   },
@@ -63,13 +70,15 @@ const her = {
   start() {
     this.c.style.width = '880px'; this.c.style.height = ROWS + BELOW + 'px'; this.c.style.transform = `translate3d(${this.x - (537.2 - BODY) * S}px, ${FEET - 894.5 * S}px, 0) scale(${S})`; this.open(); if (!this.g) this.stand()
     // (every film begins on this picture: she stands there while the first one is still on its way)
-    const one = new Image(); one.src = `${FILMS}first${this.size()}.webp`; one.decode().then(() => this.whenLit(() => { if (this.live || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') })).catch(() => {})
+    const first = (size) => { const one = new Image(); one.src = `${FILMS}first${(this.worn = size)}.webp`; one.decode().then(() => this.whenLit(() => { if ((this.live && !this.still) || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') })).catch(() => calm && this.stand()) }
+    if (calm) { for (const e of ['click', 'submit']) document.addEventListener(e, () => { this.may = true }, true); addEventListener('resize', () => { clearTimeout(this.grown); this.grown = setTimeout(() => { if (this.still && this.size() !== this.worn) first(this.size()) }, 400) }) }
     const each = (v, fn) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fn) : requestAnimationFrame((t) => fn(t, { mediaTime: v.currentTime })))
     // (and if a clip will not play or stops half way, whatever waited for it goes ahead and she takes the next one)
     // (a film still on its way over a slow line is no film that stopped, as long as more of it arrives)
     let was = '', still = 0
     setInterval(() => { const v = this.cur; if (!v || this.resting || document.hidden || (v.paused && !v.error)) { still = 0; return } const now = v.currentTime + '/' + (v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0), wait = v.readyState < 3 && !v.error; still = now === was || v.error ? still + 1 : 0; was = now; if (still > (wait ? 16 : 2)) { still = 0; v.onended?.() } }, 700)
-    const go = () => {
+    const go = (this.go = () => {
+      if (calm && !this.queue.length) return this.stay()
       if (!this.next || (this.queue.length && this.next.job !== this.queue[0]) || (this.next.job.says && !this.talking)) this.load(this.queue[0] ?? this.idle())
       const { v, job } = this.next; this.next = null
       if (this.queue[0] === job) this.queue.shift()
@@ -81,7 +90,7 @@ const her = {
         if (this.cur !== v && (this.old !== v || this.live !== v)) return
         if (v.readyState < 2 || !this.lit) return each(v, tick)
         const f = Math.round(m.mediaTime * 50), n = Math.round(v.duration * 50); this.live = v; this.paint(v)
-        if (first) { first = false; if (!this.gone) document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.idle()) }
+        if (first) { first = false; if (!this.gone) document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.ahead()) }
         while (job.cues.length && job.cues[0][0] <= f) job.cues.shift()[1]()
         if (f >= n - 3) end()
         if (f < n - 1) each(v, tick)
@@ -89,10 +98,10 @@ const her = {
       each(v, tick)
       // (a phone saving its battery refuses to play until it is touched: she stands there, still, until then)
       v.play().catch(() => { v.addEventListener('loadeddata', () => this.whenLit(() => { this.paint(v); if (!this.gone) document.body.classList.add('here') }), { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
-    }
+    })
     for (let i = 0; i < 3; i++) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; this.vids.push(v) }
-    go()
+    first(this.size()); go()
   },
   /** Out of sight, she rests. */
-  rest(yes) { if (!this.cur || yes === this.resting) return; this.resting = yes; if (yes) this.cur.pause(); else this.cur.play().catch(() => {}) },
+  rest(yes) { if (!this.cur || yes === this.resting) return; this.resting = yes; if (this.still) return; if (yes) this.cur.pause(); else this.cur.play().catch(() => {}) },
 }
