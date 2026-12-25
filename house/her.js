@@ -20,7 +20,7 @@ const her = {
   },
   /** Her light goes from one place's to the next's. */
   light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true },
-  /** On a slow line her film can be here before the room is: nothing of her is drawn before she has a light to stand in. */
+  /** On a slow line the place can change before the first one is here: her film starts, from its first picture, when she has a light to stand in. */
   whenLit(fn) { if (this.lit) fn(); else setTimeout(() => this.whenLit(fn), 60) },
   mix() {
     const k = Math.min(1, (performance.now() - this.lt) / this.lm), a = this.la, b = this.lb; if (k >= 1 || a === b) return b
@@ -69,7 +69,7 @@ const her = {
       v.onended = end; v.playbackRate = 1
       const tick = (_, m) => {
         if (this.cur !== v && (this.old !== v || this.live !== v)) return
-        if (v.readyState < 2 || !this.lit) return each(v, tick)
+        if (v.readyState < 2) return each(v, tick)
         const f = Math.round(m.mediaTime * 50); this.live = v; this.paint(v)
         if (first) { first = false; if (!this.gone) document.body.classList.add('here'); this.old = null; this.load(this.queue[0] ?? this.idle()) }
         while (job.cues.length && job.cues[0][0] <= f) job.cues.shift()[1]()
@@ -78,10 +78,10 @@ const her = {
       }
       each(v, tick)
       // (a phone saving its battery refuses to play until it is touched: she stands there, still, until then)
-      v.play().catch(() => { v.addEventListener('loadeddata', () => this.whenLit(() => { this.paint(v); if (!this.gone) document.body.classList.add('here') }), { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
+      v.play().catch(() => { v.addEventListener('loadeddata', () => { this.paint(v); if (!this.gone) document.body.classList.add('here') }, { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
     }
     for (let i = 0; i < 3; i++) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; this.vids.push(v) }
-    go()
+    this.whenLit(go)
   },
   /** Out of sight, she rests. */
   rest(yes) { if (!this.cur || yes === this.resting) return; this.resting = yes; if (yes) this.cur.pause(); else this.cur.play().catch(() => {}) },
