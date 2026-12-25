@@ -13,7 +13,7 @@ html { scroll-behavior: smooth; background: var(--night); }
 /* (never taller than the window) */ .stand { position: relative; aspect-ratio: 770 / 512; max-width: calc(84vh * 770 / 512); box-shadow: 0 50px 100px rgb(0 0 0 / .6), 0 -30px 120px rgb(255 224 184 / .06); overflow: hidden; background: #171412; } .stand .in { position: absolute; left: 0; top: 0; width: 770px; height: 512px; transform-origin: 0 0; }
 .promise .lede { text-wrap: balance; }
 .home .room .bar a.wide { color: rgb(244 237 226 / .94); }
-.home .lens { background: radial-gradient(120% 105% at 56% 42%, transparent 52%, rgb(6 5 4 / .55)), linear-gradient(90deg, rgb(10 8 7 / .62), rgb(10 8 7 / .5) 40%, transparent 68%), linear-gradient(rgb(10 8 7 / .76), rgb(10 8 7 / .62) 6%, transparent 20%), linear-gradient(transparent 66%, rgb(10 8 7 / .42) 82%, rgb(10 8 7 / .56)); }
+@media (min-width: 861px) { .home .lens { background: radial-gradient(120% 105% at 56% 42%, transparent 52%, rgb(6 5 4 / .55)), linear-gradient(90deg, rgb(10 8 7 / .62), rgb(10 8 7 / .5) 40%, transparent 68%), linear-gradient(rgb(10 8 7 / .76), rgb(10 8 7 / .62) 6%, transparent 20%), linear-gradient(transparent 66%, rgb(10 8 7 / .42) 82%, rgb(10 8 7 / .56)); } } /* (a phone keeps its own shade, in room.css) */
 .note { margin: 0; font-size: max(.9375rem, var(--small)); color: var(--dim); }
 .promise { padding-block: clamp(5rem, 8vw, 8.75rem); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 7vw, 8.125rem); }
 .promise dl { margin: 0; } .promise dl > div { padding: 1.625rem 0 1.75rem; border-top: 1px solid var(--line); } .promise dt { font-family: 'Newsreader', serif; font-weight: 360; font-size: clamp(1.4375rem, 1.9vw, 2rem); letter-spacing: -.01em; } .promise dd { margin: .625rem 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--dim); max-width: 36em; }
@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; background: var(--night); }
   .kinds { order: 1; margin-top: 26px; } .show .note { order: 2; } .kinds button { padding: 13px 0; font-size: 26px; }
 }
 @media (min-width: 512px) and (max-width: 860px) { .room .under { top: -158px; } } /* (the headline has two lines there, not three) */
-@media (min-width: 861px) { .home .lens::after { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 24% at 52% 18%, rgb(10 8 7 / .15) 55%, transparent); transition: opacity .8s; } .home .busy .lens::after { opacity: 0; } } /* (a little shade behind the end of the headline: pale sky, bright leaves) */
+@media (min-width: 861px) { .home .lens::after { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 24% at 52% 18%, rgb(10 8 7 / .26) 55%, transparent); opacity: .58; transition: opacity .8s; } .home[data-place='winter'] .lens::after { opacity: 1; } .home .busy .lens::after { opacity: 0; } } /* (a little shade behind the end of the headline: bright leaves, and most of all Winter's pale sky) */
 .pro a { display: inline-block; margin-top: .5rem; color: var(--ink); font-size: 1.0625rem; text-underline-offset: .4375rem; text-decoration-thickness: 1px; text-decoration-color: var(--line); transition: text-decoration-color .3s; } .pro a:hover { text-decoration-color: var(--glow); }
 /* six panes of her glass wall, and each one a different day */
 .home section.places { padding: clamp(3.75rem, 7vw, 7.5rem) 0 clamp(5rem, 9vw, 10rem); background: linear-gradient(#12100e, #0d0b0a); }
