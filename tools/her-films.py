@@ -1,4 +1,4 @@
-"""Vicky's twelve films and three pictures for house/her/: looked over, and copied only when every one of them is right.
+"""Vicky's films and three pictures for house/her/: looked over, and copied only when every one of them is right.
 
   python tools/her-films.py check <folder> [name ...]   says what is wrong with each file (names: only these films, while the rest are still being made)
   python tools/her-films.py deliver <folder>            all of them into house/her, or nothing at all
@@ -66,7 +66,7 @@ def check(d, only=()):
     if not only:
         known = {f"{n}{s}.mp4" for n in all_ for s in SIZES} | {"first.webp", "first-l.webp", "still.webp", "ready"}
         for p in sorted(d.iterdir()):
-            if p.name not in known: say(p.name, ["the page does not know this file"])
+            if p.name not in known: print(f"{p.name:24} the page does not ask for it: not looked at, not copied")
     print(f"{wrong} wrong" if wrong else "all right"); return not wrong, all_
 
 if __name__ == "__main__":

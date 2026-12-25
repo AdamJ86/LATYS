@@ -17,9 +17,9 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
   - Sizes of the pictures: `-s`, none, `-l`, `-xl` by the window's width. A phone gets `-p` (up to 480 wide) or `-t` (up to 860): only the part
     of the room and of the view that it shows, two pixels for one of the stage's (`PHONE` in `house/place.js`).
   - Type and measures are in `rem`: above 2400 pixels the root size in `house/room.css` grows, and the whole site with it. Write new sizes in `rem`.
-  - `her/*.mp4`: her twelve films, colour above and outline below, so every browser can play them; `-l` is the larger size for
+  - `her/*.mp4`: her eleven films, colour above and outline below, so every browser can play them; `-l` is the larger size for
     large windows. Every film begins and ends on the same picture, `first.webp`, which stands there until the first film has come.
-    `still.webp` stands in where a film cannot be drawn. They are one library: replace all twelve or none.
+    `still.webp` stands in where a film cannot be drawn. They are one library: replace all or none.
     880x1856 and 1320x2784, nothing else: the page refuses any other size.
     `tools/her-films.py` looks every file over and copies all of them or none.
   - `vicky/`: her earlier films. No page asks for them any more, but saved copies of the old `her.js` do for four hours: take the
