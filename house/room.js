@@ -11,8 +11,8 @@ const room = {
     const feet = h / 2 + dy + 262 * s, k = Math.max(1, feet / (712 * s), phone ? 0 : (h - feet) / (188 * s), w / (3200 * s)) // (on a phone the floor runs out below, into the dark)
     document.querySelectorAll('.set').forEach((e) => { e.style.setProperty('--s', s * k); e.style.setProperty('--dy', feet - h / 2 - 262 * s * k + 'px') })
     air.fit(w, h)
-    const cut = !phone ? '' : w <= 480 ? '-p' : '-t', [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
-    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
+    const dense = DENSE && devicePixelRatio > 2.3, cut = !phone ? '' : (w <= 480 ? '-p' : '-t') + (dense ? '3' : ''), [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
+    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, cut && dense ? 2.5 : 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
     lake.see(w, h)
   },
   /** One place gives way to another, outside first and then over everything in the room. */
