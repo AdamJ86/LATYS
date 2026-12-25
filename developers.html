@@ -15,62 +15,62 @@
   <meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
   <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="./house/room.css?v=6" />
+  <link rel="stylesheet" href="./house/room.css?v=8" />
   <script src="./release.js?v=2"></script>
-  <link rel="stylesheet" href="./site.css?v=7" />
+  <link rel="stylesheet" href="./site.css?v=8" />
   <style>
     /* The film */
-    .reel { padding-top: clamp(80px, 11vw, 140px); }
-    .reel .frame { width: min(100%, 1080px); margin: 0 auto; }
-    .reel-note { text-align: center; color: var(--bark); font-size: 15px; margin: 16px auto 0; }
+    .reel { padding-top: clamp(5rem, 11vw, 8.75rem); }
+    .reel .frame { width: min(100%, 67.5rem); margin: 0 auto; }
+    .reel-note { text-align: center; color: var(--bark); font-size: max(.9375rem, var(--small)); margin: 1rem auto 0; }
     .film video { object-fit: contain; background: #000; }
     .film .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; background: rgba(0, 0, 0, 0.3); }
-    .film .play span { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--parchment); color: #000; font-weight: 600; font-size: 15px; transition: transform 160ms var(--ease), background 100ms; }
+    .film .play span { display: inline-flex; align-items: center; gap: .75rem; min-height: 3rem; padding: 0 1.25rem 0 1rem; border-radius: 999px; background: var(--parchment); color: #000; font-weight: 600; font-size: max(.9375rem, var(--small)); transition: transform 160ms var(--ease), background 100ms; }
     .film .play:hover span { background: #fff; transform: scale(1.04); }
     .film.on .play { display: none; }
 
-    section.band { padding-top: clamp(80px, 11vw, 140px); }
-    .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 56px; align-items: start; }
-    .split > header p { margin-top: 14px; color: var(--bark); }
+    section.band { padding-top: clamp(5rem, 11vw, 8.75rem); }
+    .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 3.5rem; align-items: start; }
+    .split > header p { margin-top: .875rem; color: var(--bark); }
 
     /* What you do in it: the screen holds still while each feature scrolls past */
-    .story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 56px; align-items: start; }
+    .story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 3.5rem; align-items: start; }
     .beats { padding: 12vh 0 26vh; }
     .beat { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.26; transition: opacity 500ms var(--ease); }
     .beat.on { opacity: 1; }
-    .beat h3 { font-size: clamp(28px, 2.7vw, 38px); }
-    .beat p { color: var(--bark); margin-top: 10px; font-size: 18px; max-width: 32ch; }
+    .beat h3 { font-size: clamp(1.75rem, 2.7vw, 2.375rem); }
+    .beat p { color: var(--bark); margin-top: .625rem; font-size: 1.125rem; max-width: 32ch; }
     .screen { position: sticky; top: calc(var(--bar) + 16vh); }
     .screen .frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms ease; }
     .screen .frame video.on { opacity: 1; }
-    .screen .note { position: absolute; left: 12px; bottom: 12px; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; color: var(--parchment); background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 300ms; }
+    .screen .note { position: absolute; left: .75rem; bottom: .75rem; padding: .1875rem .5625rem; border-radius: 6px; font-size: max(.78125rem, var(--small)); color: var(--parchment); background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 300ms; }
     .screen .note.on { opacity: 1; }
-    .ticks { display: flex; gap: 6px; margin-top: 14px; }
+    .ticks { display: flex; gap: .375rem; margin-top: .875rem; }
     .ticks i { flex: 1; height: 2px; border-radius: 1px; background: var(--rule-strong); transition: background 400ms; }
     .ticks i.on { background: var(--gold); }
 
-    .say { font: 300 clamp(32px, 4.6vw, 68px)/1.12 var(--serif); letter-spacing: -0.02em; color: var(--parchment); max-width: 24ch; }
+    .say { font: 300 clamp(2rem, 4.6vw, 4.25rem)/1.12 var(--serif); letter-spacing: -0.02em; color: var(--parchment); max-width: 24ch; }
 
     /* Roster */
-    .roster { width: 100%; border-collapse: collapse; font-size: 16px; }
-    .roster th { text-align: left; font-weight: 500; font-size: 14px; color: var(--bark); padding: 0 0 10px; border-bottom: 1px solid var(--rule-strong); }
-    .roster td { padding: 13px 0; border-bottom: 1px solid var(--rule); color: var(--bark); }
+    .roster { width: 100%; border-collapse: collapse; font-size: 1rem; }
+    .roster th { text-align: left; font-weight: 500; font-size: max(.875rem, var(--small)); color: var(--bark); padding: 0 0 .625rem; border-bottom: 1px solid var(--rule-strong); }
+    .roster td { padding: .8125rem 0; border-bottom: 1px solid var(--rule); color: var(--bark); }
     .roster td:first-child { color: var(--parchment); font-weight: 600; }
-    .roster i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 12px; background: var(--c); }
+    .roster i { display: inline-block; width: .5625rem; height: .5625rem; border-radius: 50%; margin-right: .75rem; background: var(--c); }
     .roster td:last-child { text-align: right; }
-    .facts { display: grid; gap: 18px; margin-top: 20px; }
-    .facts p { color: var(--bark); font-size: 16px; }
+    .facts { display: grid; gap: 1.125rem; margin-top: 1.25rem; }
+    .facts p { color: var(--bark); font-size: 1rem; }
     .facts strong { color: var(--parchment); font-weight: 600; }
 
     /* Close */
     .close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--rule); }
-    .close > div { padding: clamp(24px, 4vw, 44px); }
+    .close > div { padding: clamp(1.5rem, 4vw, 2.75rem); }
     .close > div + div { border-left: 1px solid var(--rule); }
-    .close h2 { font-size: clamp(26px, 2.6vw, 34px); }
-    .close p { color: var(--bark); margin: 12px 0 24px; }
-    .price { font: 500 64px/1 var(--sans); letter-spacing: -0.02em; color: var(--parchment); }
-    .price small { font: 500 16px var(--sans); color: var(--bark); margin-left: 8px; }
-    .seatline { font-size: 14.5px; color: var(--parchment); }
+    .close h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
+    .close p { color: var(--bark); margin: .75rem 0 1.5rem; }
+    .price { font: 500 4rem/1 var(--sans); letter-spacing: -0.02em; color: var(--parchment); }
+    .price small { font: 500 1rem var(--sans); color: var(--bark); margin-left: .5rem; }
+    .seatline { font-size: max(.90625rem, var(--small)); color: var(--parchment); }
 
     @media (max-width: 900px) {
       .split, .story, .close { grid-template-columns: minmax(0, 1fr); }
@@ -89,7 +89,7 @@
   </style>
 </head>
 <body class="inner" data-place="city">
-  <div class="sill" aria-hidden="true"><img src="./house/rooms/still-city.webp" alt="" /></div>
+  <div class="sill" aria-hidden="true"><img src="./house/rooms/still-city.webp?v=2" srcset="./house/rooms/still-city.webp?v=2 2560w, ./house/rooms/still-city-l.webp?v=2 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
   <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a aria-current="page" href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
 
   <main>

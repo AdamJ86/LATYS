@@ -11,7 +11,8 @@ const room = {
     const feet = h / 2 + dy + 262 * s, k = Math.max(1, feet / (712 * s), phone ? 0 : (h - feet) / (188 * s), w / (3200 * s)) // (on a phone the floor runs out below, into the dark)
     document.querySelectorAll('.set').forEach((e) => { e.style.setProperty('--s', s * k); e.style.setProperty('--dy', feet - h / 2 - 262 * s * k + 'px') })
     air.fit(w, h)
-    const c = $('lake'), W = Math.round(Math.min(phone ? 3072 : 5760, 2664 * s * k * Math.min(devicePixelRatio, 2)) * this.ease); if (c.width !== W) { c.width = W; c.height = Math.round(W * 1135 / 2664); lake.g?.viewport(0, 0, c.width, c.height) }
+    const cut = !phone ? '' : w <= 480 ? '-p' : '-t', [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
+    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
     lake.see(w, h)
   },
   /** One place gives way to another, outside first and then over everything in the room. */
@@ -19,7 +20,7 @@ const room = {
     if (place === this.wanted) return
     if (calm) ms = 1
     this.wanted = place; document.querySelectorAll('.year button').forEach((b) => { const on = b.dataset.place === place; b.setAttribute('aria-pressed', on); if (on) b.parentElement.scrollTo({ left: b.offsetLeft - 60, behavior: calm || !this.place ? 'auto' : 'smooth' }) })
-    const first = !this.place, pic = document.querySelector(`.house[data-place='${place}']`); if (!pic.getAttribute('src')) this.wear(pic, first ? '-s' : this.size())
+    const first = !this.place, pic = document.querySelector(`.house[data-place='${place}']`); if (!pic.getAttribute('src') || (pic.dataset.size in PHONE ? pic.dataset.size : '') !== lake.cut) this.wear(pic, first ? lake.cut || '-s' : this.size())
     await Promise.all([lake.need(place, first ? '-s' : undefined), pic.decode()]).catch(() => {}); if (place !== this.wanted) return
     if (first) { pic.style.transitionDuration = '.9s'; setTimeout(() => (pic.style.transitionDuration = ''), 1500) }
     this.place = place; document.body.dataset.place = place
@@ -27,15 +28,15 @@ const room = {
     clearTimeout(this.after); this.after = setTimeout(() => document.querySelectorAll('.house').forEach((h) => h.classList.toggle('on', h.dataset.place === place)), first ? 0 : 3300)
     lake.turn(place, ms); air.turn(place); her.light(place, first ? 1 : ms * .8); this.sharpen()
   },
-  size() { const w = 3200 * parseFloat(document.querySelector('.set').style.getPropertyValue('--s')) * Math.min(devicePixelRatio, 2); return w <= 2560 ? '-s' : w <= 4096 || this.el.clientWidth <= 860 ? '' : '-l' },
+  size() { const w = 3200 * parseFloat(document.querySelector('.set').style.getPropertyValue('--s')) * Math.min(devicePixelRatio, 2); return lake.cut || (w <= 2560 ? '-s' : w <= 4096 ? '' : w <= 5760 ? '-l' : '-xl') },
   wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', size + '.webp') },
   /** The pictures this window needs, fetched behind the light ones and put in their place when they are ready. */
   async sharpen() {
-    const place = this.place, pic = document.querySelector(`.house[data-place='${place}']`), size = this.size(), rank = { '-s': 0, m: 1, '-l': 2 }; if (!pic) return
-    if (rank[size || 'm'] > rank[pic.dataset.size]) {
+    const place = this.place, pic = document.querySelector(`.house[data-place='${place}']`), size = this.size(), rank = { '-s': 0, m: 1, '-l': 2, '-xl': 3 }, better = (a, b) => (a in PHONE || b in PHONE ? a !== b : rank[a] > rank[b]); if (!pic) return
+    if (better(size || 'm', pic.dataset.size)) {
       // (it takes the light one's place only when it is drawn: never an empty room between them)
       const i = pic.cloneNode(); this.wear(i, size)
-      i.decode().then(() => { if (!pic.isConnected || rank[i.dataset.size] <= rank[pic.dataset.size]) return; i.className = pic.className; i.style.cssText = pic.style.cssText; pic.after(i); setTimeout(() => pic.remove(), 120) }).catch(() => {})
+      i.decode().then(() => { if (!pic.isConnected || !better(i.dataset.size, pic.dataset.size) || (this.size() || 'm') !== i.dataset.size) return; i.className = pic.className; i.style.cssText = pic.style.cssText; pic.after(i); setTimeout(() => pic.remove(), 120) }).catch(() => {})
     }
     lake.need(place).catch(() => {})
   },

@@ -10,36 +10,36 @@
   <meta property="og:image" content="https://latys.app/media/og-house.jpg" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
   <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="./house/room.css?v=6" />
+  <link rel="stylesheet" href="./house/room.css?v=8" />
   <script src="./release.js?v=2"></script>
-  <link rel="stylesheet" href="./site.css?v=7" />
+  <link rel="stylesheet" href="./site.css?v=8" />
   <style>
-    .offer { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 72px; padding: clamp(56px, 9vw, 112px) 0 clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--rule); align-items: start; }
+    .offer { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2.5rem 4.5rem; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--rule); align-items: start; }
     .offer h1 { max-width: 12ch; }
-    .offer .lede { margin-top: 20px; }
-    .ticket { border: 1px solid var(--rule-strong); padding: clamp(24px, 3vw, 36px); }
-    .ticket h2 { font: 600 16px var(--sans); color: var(--bark); }
-    .amount { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; }
-    .amount b { font: 500 88px/1 var(--sans); letter-spacing: -0.03em; color: var(--parchment); }
-    .amount span { color: var(--bark); font-size: 16px; }
-    .seatline { font-size: 15px; color: var(--parchment); font-weight: 500; }
-    .next { font-size: 15px; color: var(--bark); margin-top: 4px; }
-    .ticket ul { list-style: none; margin: 24px 0; display: grid; gap: 10px; border-top: 1px solid var(--rule); padding-top: 20px; }
-    .ticket li { display: grid; grid-template-columns: 22px 1fr; font-size: 16px; }
-    .ticket li::before { content: ""; width: 10px; height: 6px; margin-top: 8px; border-left: 2px solid var(--lichen); border-bottom: 2px solid var(--lichen); transform: rotate(-45deg); }
+    .offer .lede { margin-top: 1.25rem; }
+    .ticket { border: 1px solid var(--rule-strong); padding: clamp(1.5rem, 3vw, 2.25rem); }
+    .ticket h2 { font: 600 1rem var(--sans); color: var(--bark); }
+    .amount { display: flex; align-items: baseline; gap: .875rem; margin-top: .625rem; }
+    .amount b { font: 500 5.5rem/1 var(--sans); letter-spacing: -0.03em; color: var(--parchment); }
+    .amount span { color: var(--bark); font-size: 1rem; }
+    .seatline { font-size: max(.9375rem, var(--small)); color: var(--parchment); font-weight: 500; }
+    .next { font-size: max(.9375rem, var(--small)); color: var(--bark); margin-top: .25rem; }
+    .ticket ul { list-style: none; margin: 1.5rem 0; display: grid; gap: .625rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+    .ticket li { display: grid; grid-template-columns: 1.375rem 1fr; font-size: 1rem; }
+    .ticket li::before { content: ""; width: .625rem; height: .375rem; margin-top: .5rem; border-left: 2px solid var(--lichen); border-bottom: 2px solid var(--lichen); transform: rotate(-45deg); }
     .ticket .btn { width: 100%; justify-content: center; }
-    .ticket .small { font-size: 14px; color: var(--bark); margin-top: 12px; text-align: center; max-width: none; }
+    .ticket .small { font-size: max(.875rem, var(--small)); color: var(--bark); margin-top: .75rem; text-align: center; max-width: none; }
 
-    .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 72px; padding-top: clamp(56px, 8vw, 96px); }
+    .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 4.5rem; padding-top: clamp(3.5rem, 8vw, 6rem); }
     .faq dl { border-top: 1px solid var(--rule); }
-    .faq dt { font: 400 21px/1.3 var(--serif); color: var(--parchment); padding-top: 22px; }
-    .faq dd { color: var(--bark); padding: 8px 0 22px; border-bottom: 1px solid var(--rule); max-width: 64ch; }
+    .faq dt { font: 400 1.3125rem/1.3 var(--serif); color: var(--parchment); padding-top: 1.375rem; }
+    .faq dd { color: var(--bark); padding: .5rem 0 1.375rem; border-bottom: 1px solid var(--rule); max-width: 64ch; }
 
     @media (max-width: 900px) { .offer, .faq { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="inner" data-place="autumn">
-  <div class="sill" aria-hidden="true"><img src="./house/rooms/still-autumn.webp" alt="" /></div>
+  <div class="sill" aria-hidden="true"><img src="./house/rooms/still-autumn.webp" srcset="./house/rooms/still-autumn.webp 2560w, ./house/rooms/still-autumn-l.webp 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
   <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a aria-current="page" href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
 
   <main>
