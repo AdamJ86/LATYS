@@ -1,6 +1,6 @@
 // The water outside: it moves, the mist drifts, and one place gives way to the next through the mist.
 const lake = {
-  c: document.getElementById('lake'), cut: '', tex: {}, from: '', to: '', at: 0, dur: 1, every: 1, turnOf: 0,
+  c: document.getElementById('lake'), cut: '', box: [0, 0, 0], tex: {}, from: '', to: '', at: 0, dur: 1, every: 1, turnOf: 0,
   open() {
     this.g = this.c.getContext('webgl', { alpha: false, antialias: false }); if (!this.g) return
     this.make(); this.see(this.c.closest('.room').clientWidth, this.c.closest('.room').clientHeight)
@@ -64,9 +64,9 @@ const lake = {
   },
   /** Only what the window shows is drawn (the view reaches well past it). */
   see(w, h) {
-    const g = this.g, r = this.c.getBoundingClientRect(), o = this.c.closest('.room').getBoundingClientRect(), k = this.c.width / r.width; if (!g || !r.width) return
+    const g = this.g, [left, bottom, width] = this.box, k = this.c.width / width; if (!g || !width) return
     g.uniform4fv(this.u.C, this.cut ? [(PHONE[this.cut][0] + 612) / 2664, 125 / 1135, PHONE[this.cut][1] / 2664, 610 / 1135] : [0, 0, 1, 1])
-    const x = Math.max(0, o.left - r.left - 40) * k, y = Math.max(0, r.bottom - o.top - h - 24) * k; g.enable(g.SCISSOR_TEST); g.scissor(x, y, Math.min(this.c.width - x, (w + 80) * k), Math.min(this.c.height - y, (h + 48) * k))
+    const x = Math.max(0, -left - 40) * k, y = Math.max(0, bottom - h - 24) * k; g.enable(g.SCISSOR_TEST); g.scissor(x, y, Math.min(this.c.width - x, (w + 80) * k), Math.min(this.c.height - y, (h + 48) * k))
   },
   frame(now) {
     if (!this.g || this.gone || !this.to || (++this.turnOf % this.every && !this.at)) return
