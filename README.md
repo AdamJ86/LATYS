@@ -11,9 +11,12 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
   businesses she makes things for. `try.html` is the same house with the whole question-and-answer flow.
 - `house/`: everything the house is made of.
   - `place.js`: one record for each place (light, mist, air, her words). Add a place here, plus `house-`, `view-`,
-    `water-`, `still-` and `pane-` pictures in `house/places/`.
+    `water-`, `still-` and `pane-` pictures in `house/rooms/`.
   - `lake.js` (the water), `air.js` (petals, dust, leaves, snow), `her.js` (Vicky), `made.js` and `made.css` (what she
     makes), `room.js` and `room.css` (the room, the bar, the end of every page), `home.js`, `home.css`, `try.js`.
+  - Sizes of the pictures: `-s`, none, `-l`, `-xl` by the window's width. A phone gets `-p` (up to 480 wide) or `-t` (up to 860): only the part
+    of the room and of the view that it shows, two pixels for one of the stage's (`PHONE` in `house/place.js`).
+  - Type and measures are in `rem`: above 2400 pixels the root size in `house/room.css` grows, and the whole site with it. Write new sizes in `rem`.
   - `her/*.mp4`: her twelve films, colour above and outline below, so every browser can play them; `-l` is the larger size for
     large windows. Every film begins and ends on the same picture, `first.webp`, which stands there until the first film has come.
     `still.webp` stands in where a film cannot be drawn. They are one library: replace all twelve or none.

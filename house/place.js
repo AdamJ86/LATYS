@@ -8,4 +8,7 @@ const PLACE = {
   keep: { name: 'The keep', says: 'Mind the tide. It comes in quickly.', mist: [.36, .45, .60, .10, .53], f: [0.91, 1.05, 0.94], tint: [224, 235, 255], rim: [190, 212, 255], power: .85, side: [255, 156, 80, .10], from: 1, air: { art: 'dust', soft: true, far: 0, near: 22, fall: -9, drift: 12, size: [1, 2.4] } },
   city: { name: 'The city', says: 'The whole city, still at work.', mist: [.42, .40, .42, .05, .53], f: [0.93, 1.05, 0.96], tint: [246, 246, 252], rim: [196, 212, 240], power: .66, side: [255, 182, 112, .12], from: 1, air: { art: 'dust', soft: true, far: 0, near: 14, fall: -4, drift: 7, size: [1, 2.2] } },
 }
+/** A room or a view, at a size: -s, none, -l, -xl; a phone takes -p or -t, only the part it shows (from where, how wide, in the stage's pixels), sharp. */
+const PHONE = { '-p': [688, 552], '-t': [486, 956] }, FRESH = { city: 2 }
+const picture = (kind, place, size = '') => `house/rooms/${kind}-${place}${size}.webp${FRESH[place] ? '?v=' + FRESH[place] : ''}`
 const placeIn = (t) => /spring|blossom/i.test(t) ? 'spring' : /summer/i.test(t) ? 'summer' : /autumn|\bfall\b/i.test(t) ? 'autumn' : /winter|snow/i.test(t) ? 'winter' : /castle|\bkeep\b|moon/i.test(t) && !/keep it/i.test(t) ? 'keep' : /\bcity\b|skyline/i.test(t) ? 'city' : null

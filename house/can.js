@@ -65,7 +65,7 @@ const shore = {
     // the far shore stands at the same height in every window, and the view always covers it
     const edge = phone ? 330 : h * .43, iw = Math.max(w, 2.3467 * edge / this.EDGE, 2.3467 * (h - edge) / (1 - this.EDGE)), ih = iw / 2.3467; this.wide = iw
     Object.assign(this.pic.style, { width: iw + 'px', height: ih + 'px', left: (w - iw) * .46 + 'px', top: edge - ih * this.EDGE + 'px' }); this.edge = edge
-    const tall = Math.min(h * .148, 230); this.at = LAMPS.map((l) => [w * (phone ? .03 + l[1] * .0094 : .02 + l[1] * .0096), edge - 10 - (phone ? 62 : tall) * (1 - l[2])])
+    const tall = Math.min(h * .148, 230 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16); this.at = LAMPS.map((l) => [w * (phone ? .03 + l[1] * .0094 : .02 + l[1] * .0096), edge - 10 - (phone ? 62 : tall) * (1 - l[2])])
     this.tags.forEach((b, i) => { b.style.left = this.at[i][0] + 'px'; b.style.top = this.at[i][1] + 'px' }); this.draw(performance.now())
   },
   choose(i, own) {

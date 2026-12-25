@@ -16,7 +16,7 @@ const her = {
     return { name: t[this.turn++ % t.length], cues: [], quiet: !this.talking, says: this.talking, done() {} }
   },
   /** The film this window needs: never drawn larger than it is, and the light one on a slow line. */
-  size() { const l = navigator.connection ?? {}, w = 880 * S * (parseFloat(this.c.closest('.room').style.getPropertyValue('--s')) || 1) * Math.min(devicePixelRatio, 2); return w <= 920 || l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 5 ? '' : '-l' },
+  size() { const l = navigator.connection ?? {}, w = 880 * S * (parseFloat(this.c.closest('.room').style.getPropertyValue('--s')) || 1) * Math.min(devicePixelRatio, 2); return w <= 920 || l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 2 ? '' : '-l' },
   load(job) {
     const v = this.next?.v ?? this.vids.find((x) => x !== this.cur && x !== this.old); if (!v) return
     v.src = `${FILMS}${job.name}${this.size()}.mp4`; v.load(); this.next = { v, job }
