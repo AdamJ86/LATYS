@@ -51,8 +51,8 @@
         </ul>
 
         <h2>4. What happens only if you opt in</h2>
-        <h3>Cloud voice and pictures from OpenAI</h3>
-        <p>You choose this in Settings, and it uses your own OpenAI key.</p>
+        <h3>Cloud voice and pictures</h3>
+        <p>You choose a voice engine in Settings. Everything that goes to OpenAI uses your own OpenAI key.</p>
         <ul>
           <li><strong>OpenAI Realtime voice.</strong> While you hold the button to talk, your speech goes to OpenAI. So do the names of your agents and projects, and what the voice needs to answer you, such as what an agent is working on. Dictation with this engine also goes to OpenAI.</li>
           <li><strong>Web Speech.</strong> This engine sends your speech to the speech service of the browser technology inside LATYS, which is Google's.</li>
@@ -61,12 +61,12 @@
         <h3>Web Query</h3>
         <p>This is off until you switch it on. It sends your question to Tavily or Brave Search, with your own key. If you have also entered an OpenAI key, the question and the results go to OpenAI for a short summary.</p>
         <h3>Phone remote</h3>
-        <p>Nothing is shared until you pair a phone and allow it on your computer. Then the title of the running workflow, a short summary of each step, and the title of any question that waits for your approval pass through our relay server so your phone can show them. The relay can read them. It treats them as out of date after three minutes. A pairing ends after 30 days, or when you end it.</p>
+        <p>Nothing is shared until you pair a phone and allow it on your computer. Then the title of the running workflow, the agents in it, a short summary of each step, and the title of any question that waits for your approval pass through our relay server so your phone can show them. The relay can read them. It treats them as out of date after three minutes. A pairing ends after 30 days, or when you end it.</p>
         <h3>Community ("Vibe Coding Universe")</h3>
         <p>You need an account for the community, and other members don't see you online until you go visible. Messages you send always show your display name and avatar. Once you have signed in, LATYS connects to it each time it starts, until you sign out or switch the community off in Settings.</p>
         <ul>
           <li><strong>Your account.</strong> Your email and password are kept by our community backend, Supabase. The password is stored hashed, so we can't read it.</li>
-          <li><strong>Your profile.</strong> Display name, avatar, status message, and if you want, the name of your AI provider and a project label you type.</li>
+          <li><strong>Your profile.</strong> Display name, avatar, status message, the name of your AI provider, and a project label you type. You can hide the last two.</li>
           <li><strong>Your messages.</strong> Chat messages, direct messages, group chats and reactions are stored at Supabase until you delete them or your account is deleted. Direct messages and groups are only shown to the people in them, but they aren't end-to-end encrypted. Reports and blocks you make are stored too.</li>
           <li><strong>Your rough location.</strong> When you sign in, and each time LATYS starts while you're signed in, it asks GeoJS (get.geojs.io) for your approximate place, or ipwho.is if GeoJS doesn't answer. They work it out from your internet address. This happens even if you don't share your location. LATYS rounds the result to about 11 km (7 miles). While "Share my location on the globe" is off, which is how it starts, the result stays on your computer, and other members see your profile without a place. If you switch it on, they see a dot at the rounded place.</li>
           <li><strong>Calls.</strong> Voice, camera and screen sharing run through 8x8. Our server gives 8x8 your display name and member ID so you can join. Others in a call can hear you, and could record you.</li>
