@@ -20,7 +20,8 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
   - `her/*.mp4`: her twelve films, colour above and outline below, so every browser can play them; `-l` is the larger size for
     large windows. Every film begins and ends on the same picture, `first.webp`, which stands there until the first film has come.
     `still.webp` stands in where a film cannot be drawn. They are one library: replace all twelve or none.
-    `tools/her-films.py` makes and delivers them.
+    880x1856 and 1320x2784, nothing else: the page refuses any other size.
+    `tools/her-films.py` looks every file over and copies all of them or none.
   - `vicky/`: her earlier films. No page asks for them any more, but saved copies of the old `her.js` do for four hours: take the
     folder out in a later push.
   - The pictures are rendered from the app repository: `v2/planning/design/seasons/` (`house.py`, `world.py`, `still.py`).

@@ -59,11 +59,13 @@ const her = {
     this.u = Object.fromEntries(['f', 'tint', 'rim', 'side', 'power', 'from'].map((n) => [n, g.getUniformLocation(p, n)])); this.wide = 0
   },
   paint(v) {
-    const L = this.mix(), g = this.g, d = (x) => x / 255, w = v.videoWidth || v.naturalWidth; if (!g || this.gone || !w) return
+    const L = this.mix(), g = this.g, d = (x) => x / 255, w = v.videoWidth || v.naturalWidth, h = v.videoHeight || v.naturalHeight; if (!g || this.gone || !w) return
+    // (only the two sizes she is made in: any other would be cut in the wrong place. The picture before stays, and where there is none, the still one)
+    if ((w !== 880 && w !== 1320) || h !== 2 * ROWS * w / 880) { if (this.odd !== v.src) console.error(`${(this.odd = v.src)}: ${w}x${h} is not a size of hers`); if (!this.sure) this.stand(); return }
     if (w !== this.wide) { this.wide = w; this.c.width = w; this.c.height = Math.round((ROWS + BELOW) * w / 880); g.viewport(0, 0, w, this.c.height) }
     this.last = v; g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v)
     g.uniform3fv(this.u.f, L.f); g.uniform3fv(this.u.tint, L.tint.map(d)); g.uniform3fv(this.u.rim, L.rim.map(d)); g.uniform4fv(this.u.side, [...L.side.slice(0, 3).map(d), L.side[3]]); g.uniform1f(this.u.power, L.power); g.uniform1f(this.u.from, L.from); g.drawArrays(g.TRIANGLES, 0, 3)
-    if (!this.sure) { const a = new Uint8Array(4); g.readPixels(Math.round(462 * w / 880), Math.round(868 * w / 880), 1, 1, g.RGBA, g.UNSIGNED_BYTE, a); this.sure = true; if (!a[3]) this.stand() }
+    if (!this.sure) { const a = new Uint8Array(4); g.readPixels(Math.round(462 * w / 880), Math.round(868 * w / 880), 1, 1, g.RGBA, g.UNSIGNED_BYTE, a); this.sure = true; if (!a[3]) this.stand(); else if (this.stood) { this.stood.remove(); this.stood = null } }
   },
   /** Where her film cannot be drawn, a picture of her stands in the same spot. */
   stand() { if (this.stood) return; const i = (this.stood = new Image()); i.src = FILMS + 'still.webp'; i.alt = 'Vicky'; i.className = 'still'; i.style.width = '880px'; i.style.transform = this.c.style.transform; this.c.after(i); document.body.classList.add('here') },
