@@ -22,6 +22,8 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
     `still.webp` stands in where a film cannot be drawn. They are one library: replace all or none.
     880x1856 and 1320x2784, nothing else: the page refuses any other size.
     `tools/her-films.py` looks every file over and copies all of them or none.
+  - Before every push: `node tools/files-there.mjs`. It tries every address the pages, style sheets and scripts can ask for, also the
+    names a script puts together, and says what is not there.
   - `vicky/`: her earlier films. No page asks for them any more, but saved copies of the old `her.js` do for four hours: take the
     folder out in a later push.
   - The pictures are rendered from the app repository: `v2/planning/design/seasons/` (`house.py`, `world.py`, `still.py`).
