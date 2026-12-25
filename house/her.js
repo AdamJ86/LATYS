@@ -20,6 +20,8 @@ const her = {
   },
   /** Her light goes from one place's to the next's. */
   light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true },
+  /** On a slow line the place can change before the first one is here: her film starts, from its first picture, when she has a light to stand in. */
+  whenLit(fn) { if (this.lit) fn(); else setTimeout(() => this.whenLit(fn), 60) },
   mix() {
     const k = Math.min(1, (performance.now() - this.lt) / this.lm), a = this.la, b = this.lb; if (k >= 1 || a === b) return b
     const m = (x, y) => x + (y - x) * k, all = (n) => a[n].map((x, i) => m(x, b[n][i])); return { f: all('f'), tint: all('tint'), rim: all('rim'), side: all('side'), power: m(a.power, b.power) }
@@ -79,7 +81,7 @@ const her = {
       v.play().catch(() => { v.addEventListener('loadeddata', () => { this.paint(v); if (!this.gone) document.body.classList.add('here') }, { once: true }); addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }) })
     }
     for (let i = 0; i < 3; i++) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; this.vids.push(v) }
-    go()
+    this.whenLit(go)
   },
   /** Out of sight, she rests. */
   rest(yes) { if (!this.cur || yes === this.resting) return; this.resting = yes; if (yes) this.cur.pause(); else this.cur.play().catch(() => {}) },

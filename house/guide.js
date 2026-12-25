@@ -21,11 +21,12 @@
 
   const secs = (t) => t.split(':').reduce((a, b) => a * 60 + parseFloat(b), 0)
   const read = (vtt) => vtt.replace(/\r/g, '').split('\n\n').map((b) => { const m = /([\d:.]+) --> ([\d:.]+).*\n([\s\S]+)/.exec(b); return m && { from: secs(m[1]), to: secs(m[2]), text: m[3].replace(/<[^>]+>/g, '').replace(/\n/g, ' ').trim() } }).filter(Boolean)
-  const url = (place) => `house/rooms/still-${place}.webp`
+  const url = (place, l = '') => `house/rooms/still-${place}${l}.webp${place === 'city' ? '?v=2' : ''}` // (the city's pictures are newer: ?v= as on the other pages)
 
   function hang(place) {
     if (sky?.dataset.place === place) return
-    const i = new Image(); i.className = 'sky'; i.alt = ''; i.dataset.place = place; i.src = url(place)
+    const i = new Image(); i.className = 'sky'; i.alt = ''; i.dataset.place = place
+    i.sizes = '(max-width: 860px) 640px, max(100vw, 235vh)'; i.srcset = `${url(place)} 2560w, ${url(place, '-l')} 4640w`; i.src = url(place)
     i.decode().catch(() => {}).then(() => { if (FILMS[now][2] !== place) return; const old = sky; show.prepend(i); i.getBoundingClientRect(); i.classList.add('on'); sky = i; document.body.dataset.place = place; if (old) setTimeout(() => old.remove(), 1500) })
   }
 
