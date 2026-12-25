@@ -67,9 +67,9 @@ kbd { padding: 1px .375rem; border: 1px solid var(--rule-strong); border-bottom-
 .btn-sm { min-height: 2.125rem; padding: 0 .875rem; font-size: max(.875rem, var(--small)); }
 
 /* The room at the top of the page, seen as you come in, with the page rising over its floor */
-.sill { position: absolute; inset: 0 0 auto; height: clamp(26.25rem, 46vw, 53.75rem); overflow: hidden; z-index: 0; } .sill img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.sill { position: absolute; inset: 0 0 auto; height: clamp(26.25rem, 46vw, 53.75rem); overflow: hidden; z-index: 0; } .sill img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; } [data-place='keep'] .sill img { object-position: 50% 10%; /* (the whole moon) */ }
 .sill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(18 16 14 / .60), rgb(18 16 14 / .30) 22%, rgb(18 16 14 / .62) 58%, var(--ground)), linear-gradient(90deg, rgb(18 16 14 / .55), transparent 70%); }
-.inner { position: relative; } .inner .bar { position: relative; } .inner main, .inner .end { position: relative; z-index: 1; } .inner .end { margin-top: 6.875rem; } .bar a[aria-current] { color: var(--ink); }
+.inner { position: relative; } .inner .bar { position: relative; } .inner main, .inner .end { position: relative; z-index: 1; } .inner .end { margin-top: 6.875rem; padding-inline: max(var(--gutter), calc(50% - var(--page) / 2 + var(--gutter))); /* (the column of .page) */ } .bar a[aria-current] { color: var(--ink); }
 
 /* Page header used by inner pages */
 .masthead { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2.25rem, 5vw, 3.5rem); }
