@@ -40,7 +40,7 @@ html { scroll-behavior: smooth; background: var(--night); }
   .show { min-height: 100vh; padding-block: 6vh; grid-template-columns: minmax(0, 1fr) calc(88vh * 770 / 512); grid-template-rows: auto 1fr auto; } .show h2 { grid-column: 1; margin: 0; } .show .stand { grid-column: 2; grid-row: 1 / 4; align-self: start; } .show .kinds { grid-column: 1; grid-row: 2; } .show .note { grid-column: 1; grid-row: 3; margin: 0; }
 }
 @media (min-width: 3000px) and (min-aspect-ratio: 2/1) {
-  .kinds button { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: baseline; padding-block: 1.25rem; font-size: 2.5rem; } .kinds small { display: block; opacity: 1; text-align: right; font-size: 1.125rem; } .kinds small span::before { display: none; }
+  .kinds button { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: baseline; padding-block: 1.25rem; font-size: 2.5rem; } .kinds small { display: block; opacity: 1; text-wrap: balance; text-align: right; font-size: 1.125rem; } .kinds small span::before { display: none; }
 }
 @media (min-width: 3000px) { .panes:hover .pane:hover, .pane:focus-visible { flex-grow: 1.24; } }
 @media (max-width: 860px) { .places .head { grid-template-columns: 1fr; } .panes { overflow-x: auto; scroll-snap-type: x mandatory; height: 440px; scrollbar-width: none; } .pane { flex: 0 0 62vw; scroll-snap-align: center; } .panes:hover .pane:hover { flex-grow: 0; } }
