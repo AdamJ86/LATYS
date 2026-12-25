@@ -10,7 +10,7 @@ const PLACE = {
 }
 /** A room or a view, at a size: -s, none, -l, -xl; a phone takes -p or -t, only the part it shows (from where, how wide, in the stage's pixels), sharp; -p3 and -t3 hold every pixel the originals have, for screens of three times the density. */
 const PHONE = { '-p': [688, 552], '-t': [486, 956], '-p3': [690, 550], '-t3': [485, 960] }, FRESH = { city: 2 }
-// (not on data saver or a slow line; asked once, so that nothing is fetched twice)
-const DENSE = ((l) => !(l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 2))(navigator.connection ?? {})
+// (not on data saver or a slow line; asked once, so that nothing is fetched twice. 1.2: a browser that has loaded nothing yet guesses 1.45 or more for any line)
+const DENSE = ((l) => !(l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 1.2))(navigator.connection ?? {})
 const picture = (kind, place, size = '') => `house/rooms/${kind}-${place}${size}.webp${FRESH[place] ? '?v=' + FRESH[place] : ''}`
 const placeIn = (t) => /spring|blossom/i.test(t) ? 'spring' : /summer/i.test(t) ? 'summer' : /autumn|\bfall\b/i.test(t) ? 'autumn' : /winter|snow/i.test(t) ? 'winter' : /castle|\bkeep\b|moon/i.test(t) && !/keep it/i.test(t) ? 'keep' : /\bcity\b|skyline/i.test(t) ? 'city' : null
