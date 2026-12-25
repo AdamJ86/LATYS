@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; background: var(--night); }
   .kinds { order: 1; margin-top: 26px; } .show .note { order: 2; } .kinds button { padding: 13px 0; font-size: 26px; }
 }
 @media (min-width: 512px) and (max-width: 860px) { .room .under { top: -158px; } } /* (the headline has two lines there, not three) */
-@media (min-width: 861px) { .home .lens::after { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 24% at 52% 18%, rgb(10 8 7 / .15) 55%, transparent); transition: opacity .8s; } .home .busy .lens::after { opacity: 0; } } /* (a little shade behind the end of the headline: pale sky, bright leaves) */
+@media (min-width: 861px) { .home .lens::after { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 24% at 52% 18%, rgb(10 8 7 / .26) 55%, transparent); opacity: .58; transition: opacity .8s; } .home[data-place='winter'] .lens::after { opacity: 1; } .home .busy .lens::after { opacity: 0; } } /* (a little shade behind the end of the headline: bright leaves, and most of all Winter's pale sky) */
 .pro a { display: inline-block; margin-top: .5rem; color: var(--ink); font-size: 1.0625rem; text-underline-offset: .4375rem; text-decoration-thickness: 1px; text-decoration-color: var(--line); transition: text-decoration-color .3s; } .pro a:hover { text-decoration-color: var(--glow); }
 /* six panes of her glass wall, and each one a different day */
 .home section.places { padding: clamp(3.75rem, 7vw, 7.5rem) 0 clamp(5rem, 9vw, 10rem); background: linear-gradient(#12100e, #0d0b0a); }
