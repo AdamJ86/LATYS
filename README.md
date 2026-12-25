@@ -17,8 +17,15 @@ Static site for **latys.app**. No build step — plain HTML/CSS/JS.
   - Sizes of the pictures: `-s`, none, `-l`, `-xl` by the window's width. A phone gets `-p` (up to 480 wide) or `-t` (up to 860): only the part
     of the room and of the view that it shows, two pixels for one of the stage's (`PHONE` in `house/place.js`).
   - Type and measures are in `rem`: above 2400 pixels the root size in `house/room.css` grows, and the whole site with it. Write new sizes in `rem`.
-  - `vicky/*.mp4`: her clips, colour above and outline below, so every browser can play them. `still.webp` stands in
-    where a film cannot be drawn.
+  - `her/*.mp4`: her eleven films, colour above and outline below, so every browser can play them; `-l` is the larger size for
+    large windows. Every film begins and ends on the same picture, `first.webp`, which stands there until the first film has come.
+    `still.webp` stands in where a film cannot be drawn. They are one library: replace all or none.
+    880x1856 and 1320x2784, nothing else: the page refuses any other size.
+    `tools/her-films.py` looks every file over and copies all of them or none.
+  - Before every push: `node tools/files-there.mjs`. It tries every address the pages, style sheets and scripts can ask for, also the
+    names a script puts together, and says what is not there.
+  - `vicky/`: her earlier films. No page asks for them any more, but saved copies of the old `her.js` do for four hours: take the
+    folder out in a later push.
   - The pictures are rendered from the app repository: `v2/planning/design/seasons/` (`house.py`, `world.py`, `still.py`).
 - `developers.html`: LATYS as it is today: the film, the features, the nine agents. Old `#film`, `#features`,
   `#agents`, `#pricing`, `#download` and `#tour` addresses on the front page lead to the right page.
