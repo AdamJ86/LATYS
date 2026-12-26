@@ -12,7 +12,7 @@ const room = {
     document.querySelectorAll('.set').forEach((e) => { e.style.setProperty('--s', s * k); e.style.setProperty('--dy', feet - h / 2 - 262 * s * k + 'px') })
     air.fit(w, h)
     const cut = !phone ? '' : w <= 480 ? '-p' : '-t', [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
-    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
+    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, cut && dense() ? 2.5 : 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
     // (where the view lies in the room, from the same numbers: measured on the screen it could still be the size before)
     const S = s * k, [cl, ct] = cut ? [PHONE[cut][0], -10] : [-612, -135]; lake.box = [w / 2 + dx + (cl - 720) * S, feet - 262 * S + (ct + ch - 450) * S, cw * S]
     this.at = [w, h]; lake.see(w, h)
@@ -31,7 +31,7 @@ const room = {
     lake.turn(place, ms); air.turn(place); her.light(place, first ? 1 : ms * .8); this.sharpen()
   },
   size() { const w = 3200 * parseFloat(document.querySelector('.set').style.getPropertyValue('--s')) * Math.min(devicePixelRatio, 2); return lake.cut || (w <= 2560 ? '-s' : w <= 4096 ? '' : w <= 5760 ? '-l' : '-xl') },
-  wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', size + '.webp') },
+  wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', fine('house', pic.dataset.place, size) + '.webp') },
   /** The pictures this window needs, fetched behind the light ones and put in their place when they are ready. */
   async sharpen() {
     const place = this.place, pic = document.querySelector(`.house[data-place='${place}']`), size = this.size(), rank = { '-s': 0, m: 1, '-l': 2, '-xl': 3 }, better = (a, b) => (a in PHONE || b in PHONE ? a !== b : rank[a] > rank[b]); if (!pic) return
@@ -44,7 +44,7 @@ const room = {
   },
   async say(text) {
     const n = ++this.run, el = $('says'); if (!text) { el.textContent = ''; her.talking = false; return }
-    el.replaceChildren(...text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.opacity = 0; return s })); her.talking = true
+    el.replaceChildren(...text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.opacity = 0; return s })); her.talking = true; her.word()
     for (const s of el.children) { if (n !== this.run) return; s.style.transition = 'opacity .5s'; s.style.opacity = 1; await wait(calm ? 0 : 66) }
     await wait(700); if (n === this.run) her.talking = false
   },
@@ -69,7 +69,7 @@ const room = {
     if (calm || !old) return sheet.replaceChildren(fresh)
     sheet.append(fresh); this.reveal(fresh, 1500).then(() => old.remove())
   },
-  gesture(fn) { her.talking = false; return new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; fn(); r() } }; her.play('present_left_high', { 25: go }); setTimeout(go, 5000) }) },
+  gesture(fn) { her.talking = false; return new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; fn(); r() } }; her.play('show_right', { 45: go }); setTimeout(go, 7000) /* (her hand is there at picture 45) */ }) },
   back() { const p = this.past.pop(); if (p) { for (const k of Object.keys(this.model)) if (!(k in p)) delete this.model[k]; this.change(p, false) } return !!p },
   async hang() {
     const [w, h] = SIZE[this.what], tall = this.what === 'print', b = document.createElement('button'), m = { ...this.model }, what = this.what
