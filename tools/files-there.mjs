@@ -17,7 +17,7 @@ const asked = new Map(), wrong = [], ask = (f, by) => asked.set(f, [...(asked.ge
 const all = (...lists) => lists.reduce((a, l) => a.flatMap((x) => l.map((y) => x + y)), [''])
 
 // what the scripts themselves know
-const { PLACE, PHONE, KIND } = vm.runInNewContext(text('house/place.js') + '\n' + text('house/made.js') + '\n;({ PLACE, PHONE, KIND })', { navigator: {}, document: { getElementById: () => null, querySelector: () => null }, matchMedia: () => ({}) })
+const { PLACE, PHONE, KIND, FINE } = vm.runInNewContext(text('house/place.js') + '\n' + text('house/made.js') + '\n;({ PLACE, PHONE, KIND, FINE })', { navigator: {}, document: { getElementById: () => null, querySelector: () => null }, matchMedia: () => ({}) })
 const places = Object.keys(PLACE), wide = ['', '-s', '-l', '-xl'], every = [...wide, ...Object.keys(PHONE)], words = (s) => [...s.matchAll(/'(\w+)'/g)].map((m) => m[1])
 const HER = (() => {
   const t = ['her', 'room', 'try', 'home'].map((f) => text(`house/${f}.js`)).join('\n'), lists = [...t.matchAll(/(?:\b(?:QUIET|TALK) = |\bt = this\.talking \? |(?<=\]) : )\[((?:'\w+'(?:, )?)+)\]/g)]
@@ -28,17 +28,19 @@ const HER = (() => {
 const NEW = /FILMS = 'house\/her\/'/.test(text('house/her.js')) // (her earlier films: one size, in vicky/)
 const guide = () => [...text('house/guide.js').matchAll(/^\s+\['(\w+)', /gm)].map((m) => m[1])
 
+const finer = (kind) => all([`house/rooms/${kind}-`], FINE[kind], Object.keys(PHONE), ['3.webp']) // (for phones of three times the density)
+
 // [what stands in the script, every file it can come to]
 const BUILT = [
   ['v.src = `${FILMS}${job.name}${this.size()}.mp4`', () => all(['house/her/'], HER, ['', '-l'], ['.mp4'])],
   ['one.src = `${FILMS}first${(this.worn = size)}.webp`', () => ['house/her/first.webp', 'house/her/first-l.webp']],
   ["i.src = FILMS + 'still.webp'", () => ['house/her/still.webp']],
-  ['`house/rooms/${kind}-${place}${size}.webp${FRESH[place] ? \'?v=\' + FRESH[place] : \'\'}`', () => [...all(['house/rooms/view-'], places, every, ['.webp']), ...all(['house/rooms/water-'], places, ['.webp'])]],
+  ['`house/rooms/${kind}-${place}${fine(kind, place, size)}.webp${FRESH[place] ? \'?v=\' + FRESH[place] : \'\'}`', () => [...all(['house/rooms/view-'], places, every, ['.webp']), ...finer('view'), ...all(['house/rooms/water-'], places, ['.webp'])]],
   ['fetch(src)', () => []], // (lake.js: what `picture` made)
-  ["pic.src = pic.dataset.src.replace('.webp', size + '.webp')", () => [...text('index.html').matchAll(/data-src="([^"?]+)\.webp/g)].flatMap((m) => every.map((s) => `${m[1]}${s}.webp`))],
+  ["pic.src = pic.dataset.src.replace('.webp', fine('house', pic.dataset.place, size) + '.webp')", () => [...finer('house'), ...text('index.html').matchAll(/data-src="([^"?]+)\.webp/g)].flatMap((m) => every.map((s) => `${m[1]}${s}.webp`))],
   ['p.out.src = `house/rooms/view-${p.place}${this.size()}.webp`', () => all(['house/rooms/view-'], [...new Set([...text('house/can.js').matchAll(/\bplace: '(\w+)'/g)].map((m) => m[1]))], wide, ['.webp'])],
   ['this.pic.src = `house/rooms/view-night${idea.size(this.wide, 1600)}.webp`', () => all(['house/rooms/view-night'], wide, ['.webp'])],
-  ['src="house/rooms/pane-${k}.webp?v=3"', () => all(['house/rooms/pane-'], places, ['.webp'])],
+  ['src="house/rooms/pane-${k}.webp?v=4"', () => all(['house/rooms/pane-'], places, ['.webp'])],
   ["url(house/photos/photo-${KIND[m.kind].pic ?? m.kind}${b ? 2 : ''}.webp)", () => all(['house/photos/photo-'], Object.entries(KIND).map(([k, v]) => v.pic ?? k), ['', '2'], ['.webp'])],
   ["fetch('./latys-latest.json', { cache: 'no-store' })", () => ['latys-latest.json']],
   ['fetch(SEATS_ENDPOINT, { cache: \'no-store\' })', () => []], // (another host)

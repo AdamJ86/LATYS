@@ -11,8 +11,8 @@ const room = {
     const feet = h / 2 + dy + 262 * s, k = Math.max(1, feet / (712 * s), phone ? 0 : (h - feet) / (188 * s), w / (3200 * s)) // (on a phone the floor runs out below, into the dark)
     document.querySelectorAll('.set').forEach((e) => { e.style.setProperty('--s', s * k); e.style.setProperty('--dy', feet - h / 2 - 262 * s * k + 'px') })
     air.fit(w, h)
-    const dense = DENSE && devicePixelRatio > 2.3, cut = !phone ? '' : (w <= 480 ? '-p' : '-t') + (dense ? '3' : ''), [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
-    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, cut && dense ? 2.5 : 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
+    const cut = !phone ? '' : w <= 480 ? '-p' : '-t', [cw, ch] = cut ? [PHONE[cut][1], 610] : [2664, 1135]; lake.part(cut)
+    const c = $('lake'), W = Math.round(Math.min(5760, cw * s * k * Math.min(devicePixelRatio, cut && dense() ? 2.5 : 2)) * this.ease), H = Math.round(W * ch / cw); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; lake.g?.viewport(0, 0, W, H) }
     // (where the view lies in the room, from the same numbers: measured on the screen it could still be the size before)
     const S = s * k, [cl, ct] = cut ? [PHONE[cut][0], -10] : [-612, -135]; lake.box = [w / 2 + dx + (cl - 720) * S, feet - 262 * S + (ct + ch - 450) * S, cw * S]
     this.at = [w, h]; lake.see(w, h)
@@ -31,7 +31,7 @@ const room = {
     lake.turn(place, ms); air.turn(place); her.light(place, first ? 1 : ms * .8); this.sharpen()
   },
   size() { const w = 3200 * parseFloat(document.querySelector('.set').style.getPropertyValue('--s')) * Math.min(devicePixelRatio, 2); return lake.cut || (w <= 2560 ? '-s' : w <= 4096 ? '' : w <= 5760 ? '-l' : '-xl') },
-  wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', size + '.webp') },
+  wear(pic, size) { pic.dataset.size = size || 'm'; pic.src = pic.dataset.src.replace('.webp', fine('house', pic.dataset.place, size) + '.webp') },
   /** The pictures this window needs, fetched behind the light ones and put in their place when they are ready. */
   async sharpen() {
     const place = this.place, pic = document.querySelector(`.house[data-place='${place}']`), size = this.size(), rank = { '-s': 0, m: 1, '-l': 2, '-xl': 3 }, better = (a, b) => (a in PHONE || b in PHONE ? a !== b : rank[a] > rank[b]); if (!pic) return
