@@ -12,7 +12,7 @@ const PLACE = {
 const PHONE = { '-p': [688, 552], '-t': [486, 956] }, FRESH = { city: 3 }
 // A phone of three times the density gets the same part finer (-p3, -t3), where the original has more to show and one can see it there: FINE.
 // (not on data saver or a slow line; asked once, so that nothing is fetched twice. 1.2: a browser that has loaded nothing yet guesses 1.45 or more for any line)
-const FINE = { view: ['spring', 'summer', 'autumn', 'winter', 'keep', 'city'], house: [] }
+const FINE = { view: ['spring', 'summer', 'autumn', 'city'], house: [] }
 const DENSE = ((l) => !(l.saveData || /[23]g/.test(l.effectiveType ?? '') || l.downlink < 1.2))(navigator.connection ?? {}), dense = () => DENSE && devicePixelRatio > 2.3
 const fine = (kind, place, size) => (size in PHONE && FINE[kind]?.includes(place) && dense() ? size + '3' : size)
 const picture = (kind, place, size = '') => `house/rooms/${kind}-${place}${fine(kind, place, size)}.webp${FRESH[place] ? '?v=' + FRESH[place] : ''}`
