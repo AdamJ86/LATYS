@@ -47,3 +47,6 @@ html { scroll-behavior: smooth; background: var(--night); }
 }
 @media (min-width: 3000px) { .panes:hover .pane:hover, .pane:focus-visible { flex-grow: 1.24; } }
 @media (max-width: 860px) { .places .head { grid-template-columns: 1fr; } .panes { overflow-x: auto; scroll-snap-type: x mandatory; height: 440px; scrollbar-width: none; } .pane { flex: 0 0 62vw; scroll-snap-align: center; } .panes:hover .pane:hover { flex-grow: 0; } }
+/* (narrow phones: the first line of the page keeps to three lines, clear of the one under it) */
+@media (max-width: 374px) { .home .room .lettering { font-size: 72px; } }
+@media (max-width: 339px) { .home .room .lettering { font-size: 62px; } }

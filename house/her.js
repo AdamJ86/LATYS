@@ -1,7 +1,7 @@
 // Vicky, in the light of the place she stands in, with a soft lamp of her own on her face and shoulders. Her clips carry colour above and outline below, so any browser and any phone can play them; the graphics card puts the two together.
 // Two sizes of every film: 880 wide, and `-l`, 1320 wide, where she stands larger than that. All of one library, in a folder of its own: never beside films of another.
 const S = 0.76, FEET = 712, BODY = 75, ROWS = 928, BELOW = 340, FILMS = 'house/her/'
-const QUIET = ['ibreath_1', 'ibreath_2', 'istill_1', 'ibreath_1', 'iglance'], TALK = ['talk_left_a', 'talk_right_a', 'mouth_test', 'talk_left_b', 'talk_right_b']
+const QUIET = innerWidth <= 860 ? ['istill_1', 'ibreath_1'] : ['ibreath_1', 'ibreath_2', 'istill_1', 'ibreath_1', 'iglance'], TALK = ['talk_left_a', 'talk_right_a', 'mouth_test', 'talk_left_b', 'talk_right_b']
 const her = {
   c: document.getElementById('her'), vids: [], queue: [], turn: 0, talking: false, x: 1128, lit: null,
   play(name, cues = {}) {

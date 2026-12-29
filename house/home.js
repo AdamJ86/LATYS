@@ -41,4 +41,4 @@ new ResizeObserver(sizeStand).observe($('stand')); stand('app')
 // Six panes of the same glass: open one and that is where she lives.
 $('panes').replaceChildren(...Object.entries(PLACE).map(([k, p]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pane'; b.innerHTML = `<img src="house/rooms/pane-${k}.webp?v=4" alt="" loading="lazy" /><span>${p.name}</span>`; b.onclick = () => { touched = true; document.getElementById('top').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); room.turn(k); room.say(p.says) }; return b }))
 open_(new URLSearchParams(location.search).get('place')); chips(SHOWN.map((k) => [KIND[k].a, () => show(k)]))
-;(async () => { if (calm) return; await wait(4200); if (!touched && (await type('An app for runners'))) show('app') })()
+;(async () => { if (calm || innerWidth <= 860) return; await wait(10000); if (!touched && (await type('An app for runners'))) show('app') })()
