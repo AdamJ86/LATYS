@@ -1,6 +1,6 @@
 // Vicky, in the light of the place she stands in, with a soft lamp of her own on her face and shoulders. Her clips carry colour above and outline below, so any browser and any phone can play them; the graphics card puts the two together.
 // Two sizes of every film: 880 wide, and `-l`, 1320 wide, where she stands larger than that. All of one library, in a folder of its own: never beside films of another.
-const S = 0.76, FEET = 712, BODY = 75, ROWS = 928, BELOW = 340, FILMS = 'house/her/'
+const S = 0.76, FEET = 712, BODY = 75, ROWS = 928, BELOW = 340, FILMS = 'house/her/', SET = '?v=2'
 const QUIET = innerWidth <= 860 ? ['istill_1', 'ibreath_1'] : ['ibreath_1', 'ibreath_2', 'istill_1', 'ibreath_1', 'iglance'], TALK = ['talk_left_a', 'talk_right_a', 'mouth_test', 'talk_left_b', 'talk_right_b']
 const her = {
   c: document.getElementById('her'), vids: [], queue: [], turn: 0, talking: false, x: 1128, lit: null,
@@ -32,7 +32,7 @@ const her = {
   load(job) {
     if (calm && this.next?.job.name === job.name) { this.next.job = job; return }
     const v = this.next?.v ?? this.vids.find((x) => x !== this.cur && x !== this.old); if (!v) return
-    v.src = `${FILMS}${job.name}${this.size()}.mp4`; v.load(); this.next = { v, job }
+    v.src = `${FILMS}${job.name}${this.size()}.mp4${SET}`; v.load(); this.next = { v, job }
   },
   /** Her light goes from one place's to the next's. */
   light(place, ms) { this.la = this.lit ? this.mix() : PLACE[place]; this.lb = PLACE[place]; this.lt = performance.now(); this.lm = ms; this.lit = true; if (calm) setTimeout(() => this.again(), 40) },
@@ -74,11 +74,11 @@ const her = {
     if (!this.sure) { const a = new Uint8Array(4); g.readPixels(Math.round(462 * w / 880), Math.round(868 * w / 880), 1, 1, g.RGBA, g.UNSIGNED_BYTE, a); this.sure = true; if (!a[3]) this.stand(); else if (this.stood) { this.stood.remove(); this.stood = null } }
   },
   /** Where her film cannot be drawn, a picture of her stands in the same spot. */
-  stand() { if (this.stood) return; const i = (this.stood = new Image()); i.src = FILMS + 'still.webp'; i.alt = 'Vicky'; i.className = 'still'; i.style.width = '880px'; i.style.transform = this.c.style.transform; this.c.after(i); document.body.classList.add('here') },
+  stand() { if (this.stood) return; const i = (this.stood = new Image()); i.src = FILMS + 'still.webp' + SET; i.alt = 'Vicky'; i.className = 'still'; i.style.width = '880px'; i.style.transform = this.c.style.transform; this.c.after(i); document.body.classList.add('here') },
   start() {
     this.c.style.width = '880px'; this.c.style.height = ROWS + BELOW + 'px'; this.c.style.transform = `translate3d(${this.x - (537.2 - BODY) * S}px, ${FEET - 894.5 * S}px, 0) scale(${S})`; this.open(); if (!this.g) this.stand()
     // (every film begins on this picture: she stands there while the first one is still on its way)
-    const first = (size) => { const one = new Image(); one.src = `${FILMS}first${(this.worn = size)}.webp`; one.decode().then(() => this.whenLit(() => { if ((this.live && !this.still) || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') })).catch(() => calm && this.stand()) }
+    const first = (size) => { const one = new Image(); one.src = `${FILMS}first${(this.worn = size)}.webp${SET}`; one.decode().then(() => this.whenLit(() => { if ((this.live && !this.still) || !this.g || this.gone) return; this.paint(one); document.body.classList.add('here') })).catch(() => calm && this.stand()) }
     if (calm) { for (const e of ['click', 'submit']) document.addEventListener(e, () => { this.may = true }, true); addEventListener('resize', () => { clearTimeout(this.grown); this.grown = setTimeout(() => { if (this.still && this.size() !== this.worn) first(this.size()) }, 400) }) }
     const each = (v, fn) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fn) : requestAnimationFrame((t) => fn(t, { mediaTime: v.currentTime })))
     // (and if a clip will not play or stops half way, whatever waited for it goes ahead and she takes the next one)

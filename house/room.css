@@ -7,7 +7,7 @@ html { font-size: clamp(16px, min(100vw / 150, 100vh / 58), 24px); } @media (min
 body[data-place='spring'] { --glow: #ffe6da; } body[data-place='winter'] { --glow: #ffcf9b; } body[data-place='autumn'] { --glow: #ffc48a; } body[data-place='keep'] { --glow: #ffcb93; } body[data-place='city'] { --glow: #ffd3a0; }
 * { box-sizing: border-box; } body { margin: 0; background: var(--night); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-weight: 420; -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; } button { cursor: pointer; } :focus-visible { outline: 1px solid var(--glow); outline-offset: 6px; }
-.room { position: relative; height: 100vh; min-height: 560px; overflow: hidden; isolation: isolate; background: #0d0b0a; }
+.room { position: relative; height: 100vh; min-height: 560px; overflow: hidden; overflow: clip; isolation: isolate; background: #0d0b0a; }
 .fit, .set { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(var(--s, 1)); }
 .set { will-change: transform; } .set.back { transform: translate(calc(-50% + var(--dx, 0px) + var(--px, 0px)), calc(-50% + var(--dy, 0px) + var(--py, 0px))) scale(var(--s, 1)); }
 .set.back { background: calc(720px - 1332px) -135px / 2664px 1135px no-repeat; } #lake { position: absolute; left: calc(720px - 1332px); top: -135px; width: 2664px; height: 1135px; opacity: 0; transition: opacity 1.2s; } #lake.on { opacity: 1; }

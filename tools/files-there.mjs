@@ -32,9 +32,9 @@ const finer = (kind) => all([`house/rooms/${kind}-`], FINE[kind], Object.keys(PH
 
 // [what stands in the script, every file it can come to]
 const BUILT = [
-  ['v.src = `${FILMS}${job.name}${this.size()}.mp4`', () => all(['house/her/'], HER, ['', '-l'], ['.mp4'])],
-  ['one.src = `${FILMS}first${(this.worn = size)}.webp`', () => ['house/her/first.webp', 'house/her/first-l.webp']],
-  ["i.src = FILMS + 'still.webp'", () => ['house/her/still.webp']],
+  ['v.src = `${FILMS}${job.name}${this.size()}.mp4${SET}`', () => all(['house/her/'], HER, ['', '-l'], ['.mp4'])],
+  ['one.src = `${FILMS}first${(this.worn = size)}.webp${SET}`', () => ['house/her/first.webp', 'house/her/first-l.webp']],
+  ["i.src = FILMS + 'still.webp' + SET", () => ['house/her/still.webp']],
   ['`house/rooms/${kind}-${place}${fine(kind, place, size)}.webp${FRESH[place] ? \'?v=\' + FRESH[place] : \'\'}`', () => [...all(['house/rooms/view-'], places, every, ['.webp']), ...finer('view'), ...all(['house/rooms/water-'], places, ['.webp'])]],
   ['fetch(src)', () => []], // (lake.js: what `picture` made)
   ["pic.src = pic.dataset.src.replace('.webp', fine('house', pic.dataset.place, size) + '.webp')", () => [...finer('house'), ...text('index.html').matchAll(/data-src="([^"?]+)\.webp/g)].flatMap((m) => every.map((s) => `${m[1]}${s}.webp`))],
