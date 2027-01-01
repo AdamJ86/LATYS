@@ -7,12 +7,12 @@
   <meta name="description" content="The first 20 LATYS licenses are $79, paid once, with every future update. Then the price goes up to $109." />
   <meta name="theme-color" content="#12100e" />
   <meta property="og:title" content="LATYS pricing" />
-  <meta property="og:image" content="https://latys.app/media/og-house.jpg" />
+  <meta property="og:image" content="https://latys.app/media/og-house.jpg?v=3" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
   <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="./house/room.css?v=10" />
-  <script src="./release.js?v=2"></script>
-  <link rel="stylesheet" href="./site.css?v=8" />
+  <link rel="stylesheet" href="./house/room.css?v=15" />
+  <script src="./release.js?v=4"></script>
+  <link rel="stylesheet" href="./site.css?v=11" />
   <style>
     .offer { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2.5rem 4.5rem; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--rule); align-items: start; }
     .offer h1 { max-width: 12ch; }
@@ -28,7 +28,7 @@
     .ticket li { display: grid; grid-template-columns: 1.375rem 1fr; font-size: 1rem; }
     .ticket li::before { content: ""; width: .625rem; height: .375rem; margin-top: .5rem; border-left: 2px solid var(--lichen); border-bottom: 2px solid var(--lichen); transform: rotate(-45deg); }
     .ticket .btn { width: 100%; justify-content: center; }
-    .ticket .small { font-size: max(.875rem, var(--small)); color: var(--bark); margin-top: .75rem; text-align: center; max-width: none; }
+    .ticket .small { font-size: max(.875rem, var(--small)); color: var(--bark); margin-top: .75rem; text-align: center; text-wrap: balance; max-width: none; }
 
     .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem 4.5rem; padding-top: clamp(3.5rem, 8vw, 6rem); }
     .faq dl { border-top: 1px solid var(--rule); }
@@ -40,7 +40,7 @@
 </head>
 <body class="inner" data-place="autumn">
   <div class="sill" aria-hidden="true"><img src="./house/rooms/still-autumn.webp" srcset="./house/rooms/still-autumn.webp 2560w, ./house/rooms/still-autumn-l.webp 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
-  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a aria-current="page" href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
+  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a aria-current="page" href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a><a class="menu" href="#menu">Menu</a></header>
 
   <main>
     <div class="page">
@@ -48,7 +48,10 @@
         <div>
           <h1>Pay once. Keep every update.</h1>
           <p class="lede" data-sold-text="LATYS is $109, paid once. There's no subscription, and every future update is included.">The first 20 licenses are $79. After that, LATYS goes up to $109. Either way you pay once, with no subscription, and every future update is included.</p>
-          <p class="quiet" style="margin-top:18px">LATYS doesn't include AI usage. You connect your own Claude, ChatGPT, Gemini or other accounts, and each provider bills you directly.</p>
+          <p class="out desk-off" style="margin-top:1.125rem; color:var(--parchment)">One key opens LATYS 2, with Vicky, and LATYS for developers. Neither includes AI usage: Vicky thinks with Claude or Codex on a plan of your own, or with a model on your PC.</p>
+          <template data-desk="on"><p class="out" style="margin-top:1.125rem; color:var(--parchment)">You get LATYS 2, with Vicky. It doesn’t include AI usage: Vicky thinks with Claude or Codex on a plan of your own, or with a model on your PC. Need LATYS 1 as well? <a href="mailto:ajamespt86@gmail.com?subject=A%20key%20for%20LATYS%201">Write to me</a> and you’ll get a key for it.</p></template>
+          <p class="soon quiet" style="margin-top:18px">LATYS doesn't include AI usage. You connect your own Claude, ChatGPT, Gemini or other accounts, and each provider bills you directly.</p>
+          <p class="soon" style="margin-top:1.125rem; color:var(--parchment)">This is LATYS as it is today, for people who already work with AI coding tools. Vicky isn’t in it yet.</p>
         </div>
         <div class="ticket">
           <h2>LATYS license</h2>
@@ -61,13 +64,16 @@
           <div class="leaves" data-leaves></div>
           <div class="seatline" data-seats-text>20 licenses at $79</div>
           <ul>
-            <li>The full LATYS app for Windows</li>
+            <li class="soon">The full LATYS app for Windows</li>
+            <li class="out">LATYS 2, with Vicky, for Windows</li>
+            <li class="out desk-off">LATYS for developers</li>
             <li>Every future update</li>
             <li>The Vibe Coding Universe community</li>
-            <li>Works offline, no account needed</li>
+            <li>No LATYS account needed</li>
           </ul>
           <a class="btn btn-gold" data-buy href="https://buy.stripe.com/9B65kDfrt9LD9s892saIM02">Buy LATYS, $79</a>
-          <p class="small">Checkout by Stripe. Your license key arrives by email.</p>
+          <p class="small desk-off">Checkout by Stripe. Your license key arrives by email after you pay.</p>
+          <template data-desk="on"><p class="small">Checkout by Stripe. Your code is on the next page.</p></template>
         </div>
       </section>
 
@@ -77,15 +83,24 @@
           <dt>Is this a subscription?</dt>
           <dd>No. You pay once and the license is yours, updates included.</dd>
           <dt>Do I need my own AI plan?</dt>
-          <dd>Yes. LATYS runs the official tools, like Claude Code or Codex, signed in with your accounts. Some agents can also use an API key. Your usage and costs stay between you and each provider.</dd>
-          <dt>How do I get my license key?</dt>
-          <dd>Stripe emails it after you pay. Paste it into LATYS and you're done. The key is checked on your computer, so LATYS doesn't need to contact a server to run.</dd>
+          <dd class="out">Vicky needs something to think with, and you choose. Claude, by Anthropic, uses your own Claude plan, Pro or higher. Codex, by OpenAI, uses your own ChatGPT plan, Plus or higher. A model on your PC is free, and it answers on your PC. It’s good for talk, less for building, and it needs a strong graphics card. You pay Anthropic or OpenAI directly. LATYS 2 isn’t made or approved by either.</dd>
+          <dd class="soon">Yes. LATYS runs the official tools, like Claude Code or Codex, signed in with your accounts. Some agents can also use an API key. Your usage and costs stay between you and each provider.</dd>
+          <dt class="out">Will LATYS 2 open on my PC?</dt>
+          <dd class="out">On Windows 10 (version 1809 or later) and Windows 11, 64-bit. If Smart App Control is on, it won’t open today, so check that before you buy: Windows Security, App &amp; browser control, Smart App Control. Please leave the protection on. The <a href="download.html#latys2">download page</a> says more.</dd>
+          <dt class="desk-off">How do I get my license key?</dt>
+          <dd class="desk-off">It arrives by email after you pay. Paste it into LATYS and you're done. The key is checked on your computer, so LATYS doesn't need to contact a server to run.</dd>
+          <template data-desk="on"><dt>How do I get my code?</dt></template>
+          <template data-desk="on"><dd>You see it as soon as you’ve paid. Paste it into LATYS 2 once, with the internet on, and you’re done. From then on your license is checked on your own PC. Lost the code? <a href="code.html">Get it once more</a>.</dd></template>
+          <template data-desk="on"><dt>I already have a license key. Does it still work?</dt></template>
+          <template data-desk="on"><dd>Yes. A key that begins with BS1 opens LATYS 2 and LATYS for developers, and it stays yours.</dd></template>
+          <template data-desk="on"><dt>Can I use it on more than one PC?</dt></template>
+          <template data-desk="on"><dd>Yes, on your own PCs, up to ten within 90 days. A new PC is no trouble: enter the same code there.</dd></template>
           <dt>Will the price go up?</dt>
           <dd>Yes. Only 20 licenses sell at $79. After the 20th, LATYS is $109. Whatever you pay, you keep your license and every update.</dd>
           <dt>Is the $10 founder price still available?</dt>
           <dd>No. The founder run closed with 8 founders, who keep their license and every update.</dd>
           <dt>Can I get a refund?</dt>
-          <dd>If something isn't working, email <a href="mailto:ajamespt86@gmail.com">ajamespt86@gmail.com</a> within 14 days and we'll try to make it right. Refunds are at our discretion; see the <a href="./terms.html">terms</a>.</dd>
+          <dd>If something isn't working, email <a href="mailto:ajamespt86@gmail.com">ajamespt86@gmail.com</a> within 14 days and I'll try to make it right. Refunds are at my discretion; see the <a class="soon" href="./terms.html">terms</a><a class="out" href="./latys2-terms.html">terms</a>.<span class="out"> When a payment is refunded in full, its license ends. Your projects stay on your PC and stay yours.</span></dd>
           <dt>Is there a Mac version?</dt>
           <dd>Not yet. LATYS is Windows only for now.</dd>
         </dl>
@@ -95,7 +110,7 @@
 
   <footer class="end">
     <a class="mark" href="index.html">LATYS</a>
-    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="remote.html">Phone remote</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <nav id="menu" aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
     <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
     <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
   </footer>

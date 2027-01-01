@@ -17,12 +17,13 @@ const air = {
     for (const near of [false, true]) for (let i = 0; i < (near ? k.near : k.far) * many; i++) { const z = near ? 1 : .35 + Math.random() * .65; this.list.push({ s: season, near, z, x: Math.random() * this.w, y: Math.random() * this.h, r: (k.size[0] + Math.random() * (k.size[1] - k.size[0])) * z * (near && !k.soft ? 5 : 1), a: 0, max: near ? (k.soft ? .5 : .20) : .35 + .55 * z, p: Math.random() * 6.28, v: .6 + Math.random() * .8, go: false }) }
   },
   frame(now) {
-    const dt = Math.min(.05, (now - (this.l ?? now)) / 1000); this.l = now
+    // (with reduced motion it hangs in the air, as in a photograph)
+    const dt = calm ? 0 : Math.min(.05, (now - (this.l ?? now)) / 1000); this.l = now
     const F = this.far.getContext('2d'), N = this.near.getContext('2d'), sc = this.h / 900
     F.clearRect(0, 0, this.w, this.h); N.clearRect(0, 0, this.w, this.h)
     this.list = this.list.filter((p) => !(p.go && p.a <= .004))
     for (const p of this.list) {
-      const k = PLACE[p.s].air, t = now / 1000; p.a += ((p.go ? 0 : p.max) - p.a) * Math.min(1, dt * (p.go ? 2 : .9))
+      const k = PLACE[p.s].air, t = calm ? 0 : now / 1000; p.a += ((p.go ? 0 : p.max) - p.a) * (calm ? 1 : Math.min(1, dt * (p.go ? 2 : .9)))
       p.y += k.fall * p.v * p.z * sc * dt * (p.near && !k.soft ? 3.4 : 1); p.x += (Math.sin(t * .7 * p.v + p.p) * .6 + .55) * k.drift * p.z * sc * dt * (p.near && !k.soft ? 2.4 : 1)
       const m = p.r * sc + 20; if (p.y > this.h + m) { p.y = -m; p.x = Math.random() * this.w } if (p.y < -m) p.y = this.h + m; if (p.x > this.w + m) p.x = -m
       const c = p.near ? N : F, r = p.r * sc, twinkle = k.soft ? .55 + .45 * Math.sin(t * p.v + p.p) : 1

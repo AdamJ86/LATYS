@@ -7,12 +7,12 @@
   <meta name="description" content="Download LATYS for Windows 10 and 11, then install Claude Code, Codex, OpenCode or Grok with one PowerShell command each." />
   <meta name="theme-color" content="#12100e" />
   <meta property="og:title" content="Download LATYS" />
-  <meta property="og:image" content="https://latys.app/media/og-house.jpg" />
+  <meta property="og:image" content="https://latys.app/media/og-house.jpg?v=3" />
   <link rel="icon" type="image/png" href="./icon.png?v=5" />
   <link rel="apple-touch-icon" href="./media/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="./house/room.css?v=10" />
-  <script src="./release.js?v=2"></script>
-  <link rel="stylesheet" href="./site.css?v=8" />
+  <link rel="stylesheet" href="./house/room.css?v=15" />
+  <script src="./release.js?v=4"></script>
+  <link rel="stylesheet" href="./site.css?v=11" />
   <style>
     .get { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem 4rem; align-items: end; }
     .get .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.875rem; }
@@ -42,6 +42,14 @@
     .walk p { font-size: max(.90625rem, var(--small)); color: var(--bark); margin-top: .625rem; }
     .others { margin-top: 1.375rem; font-size: max(.9375rem, var(--small)); color: var(--bark); }
 
+    .two { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+    .minds { list-style: none; margin: .875rem 0; padding: 0; display: grid; gap: .625rem; color: var(--bark); }
+    .minds b { color: var(--parchment); font-weight: 600; }
+    .print { display: block; margin-top: .5rem; font: max(.875rem, var(--small))/1.5 var(--mono); color: var(--parchment); overflow-wrap: anywhere; }
+    .two .step:last-child { border-bottom: 0; }
+    .older { padding: clamp(3rem, 7vw, 5rem) 0 1.75rem; border-top: 1px solid var(--rule); }
+    .older .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+
     @media (max-width: 900px) {
       .get, .agents-grid { grid-template-columns: minmax(0, 1fr); }
       .walk { position: static; }
@@ -51,23 +59,82 @@
 </head>
 <body class="inner" data-place="winter">
   <div class="sill" aria-hidden="true"><img src="./house/rooms/still-winter.webp" srcset="./house/rooms/still-winter.webp 2560w, ./house/rooms/still-winter-l.webp 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
-  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
+  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a><a class="menu" href="#menu">Menu</a></header>
 
   <main>
     <div class="page">
-      <header class="masthead get">
+      <div class="out two" id="latys2">
+        <header class="masthead get">
+          <div>
+            <h1>Get LATYS 2</h1>
+            <p class="lede">Vicky and her house, for Windows 10 and 11.</p>
+            <div class="actions">
+              <a class="btn btn-gold" data-v2-get href="#latys2">Download LATYS 2</a>
+              <a class="link desk-off" href="pricing.html">You need a key. See the price</a>
+              <template data-desk="on"><a class="link" href="pricing.html">You need a code. See the price</a></template>
+            </div>
+          </div>
+          <div class="file">
+            <dl>
+              <dt>Version</dt><dd class="mono" data-v2-version></dd>
+              <dt>Size</dt><dd data-v2-size></dd>
+              <dt>File</dt><dd class="mono">LATYS2-setup.exe</dd>
+            </dl>
+            <p class="notes"><span data-v2-notes></span> <a class="link" href="./changelog.html">All changes</a></p>
+          </div>
+        </header>
+        <div class="steps">
+          <section class="step"><div>
+            <h2>Windows will ask you first</h2>
+            <p>LATYS 2 is new, and I make it alone. I don’t yet pay for the certificate that tells Windows who I am, so Windows says “Windows protected your PC” and “Unknown publisher”. That is Windows doing its job.</p>
+            <ol>
+              <li>Download LATYS 2 with the button on this page, and only from here. Your browser may say the file isn’t often downloaded. If you got it from this button, choose to keep it.</li>
+              <li>Open it. In the blue window, press <b>More info</b>. It should name <b>LATYS2-setup.exe</b>.</li>
+              <li>Press <b>Run anyway</b>. LATYS 2 opens by itself when it’s ready.</li>
+            </ol>
+            <p>Want to be sure it’s mine? Right-click the file, then Properties. The size should be <span data-v2-bytes></span> bytes. To check every last bit, compare its fingerprint (SHA-256) with this one. If either is different, don’t open it. <a href="mailto:ajamespt86@gmail.com">Write to me</a>.<code class="print" data-v2-sha></code></p>
+          </div></section>
+          <section class="step"><div>
+            <h2>If there is no “Run anyway”</h2>
+            <p>Some Windows 11 PCs have Smart App Control on. It stops every app Windows doesn’t know, and it doesn’t make exceptions. On those PCs LATYS 2 won’t open today. Please leave the protection on, and check this before you buy: Windows Security, App &amp; browser control, Smart App Control. If you have already bought LATYS 2, <a href="mailto:ajamespt86@gmail.com">write to me</a>. PCs managed by a school or workplace may stop it too.</p>
+          </div></section>
+          <section class="step"><div>
+            <h2>What you need</h2>
+            <p>Windows 10 (version 1809 or later) or Windows 11, 64-bit, and something for Vicky to think with. You choose, and she helps you set it up:</p>
+            <ul class="minds">
+              <li><b>Claude, by Anthropic.</b> Uses your own Claude plan, Pro or higher.</li>
+              <li><b>Codex, by OpenAI.</b> Uses your own ChatGPT plan, Plus or higher.</li>
+              <li><b>A model on your PC.</b> Free, and it answers on your PC. Good for talk, less for building, and it needs a strong graphics card.</li>
+            </ul>
+            <p>Plans are billed by Anthropic or OpenAI, not by me, and aren’t part of the price. LATYS 2 isn’t made or approved by either.</p>
+            <ul class="minds"><li data-space hidden></li></ul>
+            <p>Before you install: <a href="latys2-terms.html">the terms</a> and <a href="latys2-privacy.html">what stays on your PC</a>.</p>
+          </div></section>
+        </div>
+      </div>
+
+      <div id="latys1">
+      <header class="out older">
+        <h2>LATYS for developers</h2>
+        <p class="lede desk-off">The first LATYS: your AI agents side by side in one window. The same key opens it.</p>
+        <template data-desk="on"><p class="lede">The first LATYS: your AI agents side by side in one window. A key that begins with BS1 opens it. If you have a code for LATYS 2, <a href="mailto:ajamespt86@gmail.com?subject=A%20key%20for%20LATYS%201">write to me</a> and you’ll get a key for it.</p></template>
+        <div class="actions"><a class="btn btn-line" data-latys1 href="https://github.com/adamj86/LATYS/releases/download/v0.1.80/LATYS-setup.exe">Download LATYS-setup.exe <span class="v" data-version></span></a></div>
+      </header>
+      <header class="masthead get soon">
         <div>
           <h1>Download LATYS</h1>
-          <p class="lede">One installer for Windows 10 and 11. It sets itself up in a few seconds and tells you when an update is ready.</p>
+          <p class="lede">One installer for Windows 10 and 11. It installs in one go and tells you when an update is ready. To work in LATYS you need a license key: <a href="pricing.html"><span data-price>$79</span>, paid once</a>.</p>
+          <p class="soon" style="margin-top:1.125rem; color:var(--parchment)">This is LATYS as it is today, for people who already work with AI coding tools. Vicky isn’t in it yet.</p>
           <div class="actions">
-            <a class="btn btn-gold" href="https://github.com/adamj86/LATYS/releases/latest/download/LATYS-setup.exe">Download LATYS-setup.exe <span class="v" data-version></span></a>
-            <a class="link" href="https://github.com/adamj86/LATYS/releases/latest">View on GitHub</a>
+            <a class="btn btn-gold" data-latys1 href="https://github.com/adamj86/LATYS/releases/download/v0.1.80/LATYS-setup.exe">Download LATYS-setup.exe <span class="v" data-version></span></a>
+            <a class="link" data-latys1-page href="https://github.com/adamj86/LATYS/releases/tag/v0.1.80">View on GitHub</a>
           </div>
         </div>
         <div class="file">
           <dl>
             <dt>Version</dt><dd class="mono" data-version>Latest</dd>
             <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
+            <dt>Size</dt><dd>1.55 GB</dd>
             <dt>Installs to</dt><dd class="mono" style="overflow-wrap:anywhere">%LOCALAPPDATA%\Programs\LATYS</dd>
           </dl>
           <p class="notes"><span data-notes>Release notes load from the update feed.</span> <a class="link" href="./changelog.html">All changes</a></p>
@@ -83,7 +150,7 @@
               <li>Click <b>More info</b>.</li>
               <li>Check the app name says LATYS-setup.exe, then click <b>Run anyway</b>.</li>
             </ol>
-            <p>Only download LATYS from latys.app or the <a href="https://github.com/adamj86/LATYS/releases/latest">official GitHub release</a>. The installer adds Start menu and desktop shortcuts and appears in Add or remove programs, so you can uninstall it like any other app.</p>
+            <p>Only download LATYS from latys.app or the <a data-latys1-page href="https://github.com/adamj86/LATYS/releases/tag/v0.1.80">official GitHub release</a>. The installer adds Start menu and desktop shortcuts and appears in Add or remove programs, so you can uninstall it like any other app.</p>
           </div>
         </section>
 
@@ -130,20 +197,32 @@
         <section class="step">
           <div>
             <h2>Open a project and start an agent</h2>
-            <p>Open a project folder and launch an agent from the toolbar. <kbd>Ctrl</kbd> <kbd>K</kbd> opens the command bar for everything else. The <a href="./guide.html">guide</a> covers the rest, from voice commands to workflows, in eleven short videos.</p>
+            <p>Open a project folder and launch an agent from the toolbar. <kbd>Ctrl</kbd> <kbd>K</kbd> opens the command bar for everything else. The <a href="./guide.html">guide</a> covers the rest in short films.</p>
           </div>
         </section>
+      </div>
       </div>
     </div>
   </main>
 
   <footer class="end">
     <a class="mark" href="index.html">LATYS</a>
-    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="remote.html">Phone remote</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <nav id="menu" aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
     <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
     <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
   </footer>
 
+  <script src="./house/latys2.js?v=1"></script>
   <script src="./site.js?v=6"></script>
+  <script>
+    // Each LATYS by its own tag, never "the latest": that word belongs to LATYS 1's updater.
+    window.latysFeed.then((f) => {
+      if (!/^\d+\.\d+\.\d+$/.test(f?.version ?? '')) return
+      const at = 'https://github.com/adamj86/LATYS/releases/'
+      document.querySelectorAll('[data-latys1]').forEach((a) => { a.href = `${at}download/v${f.version}/LATYS-setup.exe` })
+      document.querySelectorAll('[data-latys1-page]').forEach((a) => { a.href = `${at}tag/v${f.version}` })
+    })
+    window.latys2.then(() => { if (location.hash) document.querySelector(location.hash)?.scrollIntoView() })
+  </script>
 </body>
 </html>

@@ -5,18 +5,18 @@
   <title>LATYS: tell Vicky what you want, and she makes it with you</title>
   <meta name="description" content="Vicky makes apps, software, games, websites and launches with you. You talk or type; she does the making. No experience with AI needed." />
   <meta name="theme-color" content="#12100e" />
-  <meta property="og:title" content="LATYS: tell Vicky what you want, and she makes it with you" /><meta property="og:description" content="Vicky makes apps, software, games, websites and launches with you. You talk or type; she does the making. No experience with AI needed." /><meta property="og:type" content="website" /><meta property="og:url" content="https://latys.app" /><meta property="og:image" content="https://latys.app/media/og-house.jpg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://latys.app/media/og-house.jpg" />
+  <meta property="og:title" content="LATYS: tell Vicky what you want, and she makes it with you" /><meta property="og:description" content="Vicky makes apps, software, games, websites and launches with you. You talk or type; she does the making. No experience with AI needed." /><meta property="og:type" content="website" /><meta property="og:url" content="https://latys.app" /><meta property="og:image" content="https://latys.app/media/og-house.jpg?v=3" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://latys.app/media/og-house.jpg?v=3" />
   <link rel="icon" type="image/png" href="icon.png?v=5" /><link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=2" />
-  <script src="release.js?v=2"></script>
+  <script src="release.js?v=4"></script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-latin-standard-normal.woff2" crossorigin />
-  <link rel="stylesheet" href="house/room.css?v=10" />
+  <link rel="stylesheet" href="house/room.css?v=15" />
   <link rel="stylesheet" href="house/made.css?v=4" />
-  <link rel="stylesheet" href="house/home.css?v=8" />
-  <link rel="stylesheet" href="house/can.css?v=4" />
+  <link rel="stylesheet" href="house/home.css?v=10" />
+  <link rel="stylesheet" href="house/can.css?v=6" />
   <script>
     // Old single-page anchors (shared links, the app) land on their new pages.
     (function () {
-      var map = { '#pricing': './pricing.html', '#download': './download.html', '#start': './download.html#agents', '#tour': './guide.html', '#community': './developers.html#features', '#byo': './developers.html#agents', '#film': './developers.html#film', '#features': './developers.html#features', '#agents': './developers.html#agents' };
+      var map = { '#pricing': './pricing.html', '#download': './download.html', '#start': './download.html#agents', '#tour': './guide.html', '#community': './developers.html#features', '#byo': './developers.html#agents', '#film': './guide.html', '#features': './developers.html#features', '#agents': './developers.html#agents' };
       var to = map[location.hash];
       if (to && to.charAt(0) === '.') location.replace(to);
     })();
@@ -31,10 +31,10 @@
       <i class="glow fire" style="left:-290px;top:270px;width:520px;height:420px;z-index:2"></i><i class="glow fire" style="left:1390px;top:330px;width:560px;height:460px;z-index:2;animation-delay:-2.1s"></i>
     </div>
     <i class="haze spring"></i><i class="haze summer"></i><i class="haze autumn"></i><canvas id="air-near"></canvas><i class="lens"></i>
-    <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="index.html#can" class="wide">What she can do</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
+    <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="index.html#can" class="wide">What she can do</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a><a class="menu" href="#menu">Menu</a></header>
     <div class="fit">
       <h1 class="lettering"><span>Tell Vicky what you want. </span><span>She makes it with you.</span></h1>
-      <p class="under">Apps, software, games, websites, and the marketing that launches them.</p>
+      <p class="under">Apps, software, games, websites, and the marketing that launches them.<span class="soon" style="color:var(--glow)"><br />Coming soon for Windows.</span></p>
       <div class="work" id="work"><div class="turned"><div class="sheet" id="sheet"></div><i class="ray" id="ray"></i></div></div>
       <div class="hang" id="hang"></div>
       <i class="foot-shade"></i><i class="foot-shade two"></i><canvas id="her" role="img" aria-label="Vicky, standing in her house above the water"></canvas>
@@ -77,18 +77,18 @@
 
   <section class="price" id="price">
     <div class="soon"><h2>Vicky is nearly ready.</h2><p class="lede">She’s being tested now. Send a note and you’ll hear the day she opens the door.</p><a class="buy" href="mailto:ajamespt86@gmail.com?subject=Tell%20me%20when%20Vicky%20is%20ready">Tell me when she’s ready</a><small>Opens your email. For Windows 10 and 11.</small></div>
-    <div class="out"><h2><span data-price>$79</span>, once</h2><p class="lede">Yours to keep, with no subscription to LATYS. Vicky thinks with Claude, so you’ll need a Claude plan of your own. You pay Anthropic for that directly.</p><a class="buy" href="pricing.html">Get LATYS for Windows</a><small>Windows 10 or 11</small></div>
+    <div class="out"><h2><span data-price>$79</span>, once</h2><p class="lede">Yours to keep, with no subscription to LATYS. Vicky thinks with Claude, by Anthropic, or Codex, by OpenAI, on your own Claude or ChatGPT plan. You pay them directly. She can think with a model on your PC too.</p><a class="buy" href="pricing.html">Get LATYS for Windows</a><small>Windows 10 or 11</small></div>
     <div class="pro"><h3>Already work with AI every day?</h3><p>LATYS runs Claude Code, Codex, Gemini and six more side by side in one window, signed in as you.</p><p class="soon">That part is ready today: <span data-price>$79</span>, paid once.</p><a href="developers.html">See LATYS for developers</a></div>
   </section>
 
   <footer class="end">
     <a class="mark" href="index.html">LATYS</a>
-    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="remote.html">Phone remote</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <nav id="menu" aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
     <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
     <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
   </footer>
   <script src="site.js?v=6"></script>
   <script>const calm = matchMedia('(prefers-reduced-motion: reduce)').matches</script>
-<script src="house/place.js?v=8"></script><script src="house/lake.js?v=8"></script><script src="house/air.js?v=3"></script><script src="house/her.js?v=7"></script><script src="house/made.js?v=7"></script><script src="house/room.js?v=9"></script><script src="house/home.js?v=8"></script><script src="house/can.js?v=4"></script>
+<script src="house/place.js?v=10"></script><script src="house/lake.js?v=9"></script><script src="house/air.js?v=4"></script><script src="house/her.js?v=12"></script><script src="house/made.js?v=8"></script><script src="house/room.js?v=12"></script><script src="house/home.js?v=10"></script><script src="house/can.js?v=7"></script>
 </body>
 </html>

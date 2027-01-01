@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATYS 2 and your privacy</title>
+  <meta name="description" content="What stays on your PC with LATYS 2, and what leaves it." />
+  <meta name="theme-color" content="#12100e" />
+  <link rel="icon" type="image/png" href="./icon.png?v=5" />
+  <link rel="stylesheet" href="./house/room.css?v=15" />
+  <script src="./release.js?v=4"></script>
+  <link rel="stylesheet" href="./site.css?v=11" />
+  <style>
+    .legal h1 + p { margin-top: 1.125rem; }
+    .legal table { width: 100%; border-collapse: collapse; margin: 1.125rem 0; font-size: max(.96875rem, var(--small)); }
+    .legal th, .legal td { text-align: left; vertical-align: top; padding: .75rem 1.125rem .75rem 0; border-bottom: 1px solid var(--rule); color: #d9cfbf; overflow-wrap: anywhere; }
+    .legal th { color: var(--bark); font-weight: 600; } .legal code { overflow-wrap: anywhere; }
+    @media (max-width: 700px) { .legal thead { display: none; } .legal tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); } .legal td { display: block; border: 0; padding: 3px 0; } .legal td::before { content: attr(data-of) ": "; color: var(--bark); } }
+  </style>
+</head>
+<body class="inner" data-place="keep">
+  <div class="sill" aria-hidden="true"><img src="./house/rooms/still-keep.webp" srcset="./house/rooms/still-keep.webp 2560w, ./house/rooms/still-keep-l.webp 4640w" sizes="(max-width: 860px) 640px, max(100vw, 985px)" alt="" /></div>
+  <header class="bar"><a class="mark" href="index.html">LATYS</a><a href="index.html#made" class="wide">What she makes</a><a href="guide.html" class="wide">Guide</a><a href="pricing.html" class="wide">Price</a><a href="developers.html" class="wide">For developers</a><a class="get-it" href="download.html">Get LATYS</a></header>
+
+  <main>
+    <div class="page">
+      <article class="prose legal">
+        <h1>What stays with you, and what leaves</h1>
+        <p>LATYS 2 runs on your PC. I'm Adam James, and I make it alone. Write to me at <a href="mailto:ajamespt86@gmail.com">ajamespt86@gmail.com</a>. I keep no account for you, and your work doesn't pass through me. Some things do leave your PC, because of who Vicky thinks with and because you ask her to send things. This page lists them.</p>
+        <h2>What stays on your PC</h2>
+        <ul><li><strong>Your conversations, notes, settings and plans.</strong> They are in the folder <code>%APPDATA%\LATYS 2</code>.</li><li><strong>Your projects.</strong> They are ordinary folders, where you chose.</li><li><strong>Your key for LATYS.</strong> It is checked on your PC and sent to nobody. The email address you bought it with is written inside it.</li><li><strong>Keys and sign-ins you give LATYS.</strong> Windows locks them for your account. If it can't, they are forgotten when LATYS closes.</li><li><strong>Your voice, when Vicky listens and speaks with her own voice set.</strong> The sound is turned into words on your PC. The words then go to whoever she thinks with, like words you type.</li><li><strong>A log of what LATYS did,</strong> with anything that looks like a key taken out, and notes Windows makes when LATYS stops by accident. The notes are never sent.</li><li><strong>What is already on your PC to think with.</strong> When LATYS asks how she shall think, it looks for programs such as Ollama and LM Studio, and for the names and sizes of the models they keep. It never opens those files, and none of this leaves your PC.</li></ul>
+        <h2>What goes to others</h2>
+        <p><strong>Whoever Vicky thinks with. You choose that: Claude, Codex or a model on your PC.</strong> They get what you say to Vicky, what she and her helpers read in your project to do the work, and the name you told her. With Claude it goes from your PC to Anthropic, with Codex to OpenAI, each under your own plan and their own terms. You sign in on their page; LATYS never sees your password and doesn't open the files they keep your sign-in in. What a model on your PC gets stays there. She can also look things up on the web. The first time you open a project's map, they get the names of its folders and files, not what is in them and not the ones that look like passwords or keys or that <code>.gitignore</code> leaves out, to say what each part is for.</p>
+        <p><strong>Other helpers.</strong> If you have other tools on your PC, such as Gemini, or both Claude and Codex, the work given to them goes to their makers. You can switch each one off in Settings.</p>
+        <p><strong>What helpers do on your PC.</strong> LATYS checks every command before Claude, Codex or a model on your PC runs it. What a script does after that, LATYS can't see: it could change files outside your project too. So only let helpers work with projects you trust, or have them ask before programs (Settings).</p>
+        <p><strong>OpenAI's voice, only if you choose it and put in an OpenAI key of your own.</strong> Then calls go through OpenAI: the sound of your voice, what is said, the name you told her, and pictures of your screen while you share it. So do the descriptions of pictures you ask her to make. When you add a key, she asks before talking goes there. Until you say yes, your voice stays on your PC. You can change it later by saying so.</p>
+        <p><strong>Whatever Vicky sends for you, you see first.</strong> Before a post goes out, or your project goes to GitHub, a card shows the words, the pictures, where it goes and under which name. It goes when you say yes to that card, and once. LATYS keeps what the card showed in its own folder.</p>
+        <p><strong>GitHub, when you say yes.</strong> Your project, its history, and the name on each saved version. If git on your PC already knows your name and e-mail address, it writes those. If not, and you are signed in to GitHub in LATYS, it is your GitHub name with the private address GitHub gives you. Otherwise it is the name you told Vicky, with an address made from it that ends in <code>users.noreply.latys.app</code>. Before anything goes, she shows you which name and address go with it. She makes the place private unless you ask for a public one. In a public one, anyone can read all of it, the name too.</p>
+        <p><strong>Buffer and other services you connect.</strong> You sign in on their own page. They get what Vicky asks them for or gives them for you, such as a post with its pictures. Before she changes or posts something there, she asks you. What they answer, she reads, so it goes to whoever she thinks with. Your sign-in there never does.</p>
+        <p>Without Buffer, LATYS opens the page of X, YouTube or whichever it is, and lays your words ready to paste. That page gets nothing until you paste it there yourself.</p>
+        <p>If your project needs something private, a package or another repository, LATYS asks you, then fetches it with the sign-in that is on your PC. The helper who needs it never sees the sign-in.</p>
+        <p><strong>Tools you add for Vicky.</strong> They come from their makers, most of them through npm, and do what their makers built them to do. LATYS starts one only after you add it.</p>
+        <p><strong>Your own server or second computer.</strong> If you add one, your project goes there when you say yes.</p>
+        <p>If you give her the key of a hosting company, she talks to that company in the same way as to the services above.</p>
+        <p><strong>Pages you open inside LATYS,</strong> such as YouTube or X. They see you as they would in any browser. When she gathers reading for a helper, she searches Wikipedia with a few topic words, never with your papers, and opens the pages you name.</p>
+        <p><strong>Where downloads come from.</strong> When you say yes, files come from Anthropic (Claude Code), OpenAI (Codex; from GitHub when OpenAI's own page can't be reached), GitHub (git, Vicky's voice), nodejs.org (Node.js) and Hugging Face (her hearing, when my own copy can't be reached). Like any website, they see your internet address.</p>
+        <p>Wrong words are underlined as you type, on your PC. If Windows has no spelling list for your language, LATYS asks Google for one the first time. Only the language is in that question, nothing you type.</p>
+        <h2>What I receive</h2>
+        <p>These are the addresses of mine that LATYS 2 calls. Like any website, each sees the internet address you come from.</p>
+        <table><thead><tr><th>When</th><th>Where</th><th>What is sent</th></tr></thead><tbody><tr><td data-of="When">LATYS starts, then every four hours, and when you come back to it. You can switch this off in Settings: &quot;Look for new versions&quot;</td><td data-of="Where"><code>latys.app/latys2-latest.json</code></td><td data-of="What is sent">A question: is there a newer version? Only the time goes with it. It doesn't download the new version.</td></tr><tr><td data-of="When">You press Send under Feedback</td><td data-of="Where"><code>latys-feedback.latys.workers.dev</code></td><td data-of="What is sent">Your words, your version of LATYS, and that it runs on Windows. It goes to a private channel of mine and is kept there until you ask me to delete it.</td></tr><tr><td data-of="When">LATYS stopped by accident, and you press Send</td><td data-of="Where">the same</td><td data-of="What is sent">The words you were shown first: the version, Windows' version, what stopped. Your name, folders and addresses are taken out before you see it.</td></tr><tr><td data-of="When">You say yes to her voice</td><td data-of="Where"><code>github.com/adamj86/LATYS</code></td><td data-of="What is sent">A request for the files. They are mine; GitHub keeps them.</td></tr><tr><td data-of="When">You press &quot;Get it&quot; for a new version</td><td data-of="Where"><code>latys.app</code> or <code>github.com/adamj86/LATYS</code></td><td data-of="What is sent">Your browser opens the page.</td></tr></tbody></table>
+        <p>When you connect a service, it may read <code>latys.app/oauth/client.json</code>, a small public file that says what LATYS 2 is. Your PC sends nothing there. If you want to buy a key from inside LATYS, your browser opens <code>latys.app/pricing.html</code>. Stripe takes the payment. From Stripe I get your email address and whether you paid, so that your key can reach you. I never see your card.</p>
+        <h2>Take it with you, or delete it</h2>
+        <ul><li><strong>Take a copy:</strong> Settings, Your data, &quot;Export your data&quot;. You get one file with your conversations, notes, settings, saved ways of working and the list of your projects. The keys and sign-ins LATYS keeps for you are not in it. Your projects are already yours, in their folders. On another PC, LATYS brings all of that back beside what is there. Pictures and files you attached are not in the copy, only their names.</li><li><strong>Delete a note:</strong> it is taken out of LATYS's file of notes.</li><li><strong>Delete a conversation:</strong> LATYS takes its words off your PC: what you both said, the plans and reports, the files and pictures you gave her there, and the posts she showed you in it. If work still runs for it, that happens when the work is done. A post that is planned for later stays until it is out. What was made stays in your projects, and LATYS keeps the count of how much was used.</li><li><strong>Start empty:</strong> Settings, Your data, &quot;Clear everything&quot;. The old data is put aside in the same folder. After that you find it in the same place in Settings, with its date and size, and can delete it for good.</li><li><strong>Delete all of it:</strong> close LATYS and delete the folder <code>LATYS 2</code> in <code>%APPDATA%</code>, and the one in <code>%LOCALAPPDATA%</code>, where her voice and the free tools are. Your projects stay. Uninstalling LATYS does not delete these folders.</li><li><strong>Their own record:</strong> Claude Code and Codex, the programs Vicky thinks with, each keep their own record of conversations on your PC, outside LATYS's folder. LATYS doesn't touch it, so deleting something in LATYS does not delete it there.</li><li><strong>What others have</strong> (Claude, OpenAI, GitHub and the services you connected) you delete with them.</li></ul>
+        <h2>Ask me</h2>
+        <p>You can ask what I have about you, and ask me to correct it or delete it. It can only be two things: what you sent me with Send, and what Stripe told me when you bought. Write to <a href="mailto:ajamespt86@gmail.com">ajamespt86@gmail.com</a>. For words you sent, tell me about when it was and what they said: they come to me without your name, so I can't find them any other way. If the law where you live gives you more, you have it, and you may also go to your country's data protection office.</p>
+        <p>LATYS isn't meant for children under 13, or younger than the law where you live asks. If this page changes, the newest one is on latys.app.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="end">
+    <a class="mark" href="index.html">LATYS</a>
+    <nav aria-label="More"><a href="guide.html">Guide</a><a href="pricing.html">Price</a><a href="download.html">Download</a><a href="developers.html">For developers</a><a href="changelog.html">What’s new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:ajamespt86@gmail.com">Contact</a></nav>
+    <div class="member"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener"><img src="media/nvidia-inception-badge.svg" width="170" height="73" alt="NVIDIA Inception Program" loading="lazy" /></a><span>LATYS is a member of the NVIDIA Inception program for startups.</span></div>
+    <p>&copy; <span data-year>2026</span> LATYS. You pay your AI providers directly, under their terms. Product names belong to their owners.</p>
+  </footer>
+
+  <script src="./site.js?v=6"></script>
+</body>
+</html>
