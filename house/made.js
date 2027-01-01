@@ -5,7 +5,7 @@ function drawApp(m, name, k) {
   const map = `<svg viewBox="0 0 180 124" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".16">${rows([1.34, 1.2, 1.07], (s) => `<path transform="translate(90 64) scale(${s}) translate(-90 -64)" d="${LAKE}" vector-effect="non-scaling-stroke"/>`)}</g><path d="${LAKE}" fill="currentColor" opacity=".07"/><path class="way" d="${LAKE}" fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" pathLength="100"/><circle cx="22" cy="66" r="4.4" fill="var(--on)"/></svg>`
   return `${photo(m)}<div class="p say"><strong>${name}</strong><h3>${k.head}</h3><p>${k.sub}</p></div>
   <div class="phone two p"><small>This week</small><h4>31.4 km</h4><div class="bars">${rows([['M', 0], ['T', 54], ['W', 38], ['T', 0], ['F', 66], ['S', 30], ['S', 96]], ([d, h]) => `<i><b style="height:${h}%"></b>${d}</i>`)}</div><ul><li><span>Pace</span><span>5:24</span></li><li><span>Longest</span><span>12.1 km</span></li><li><span>Rest</span><span>Thursday</span></li></ul></div>
-  <div class="phone one p"><small>Today, 4 pm</small><h4>Easy, round the lake</h4>${map}<ul><li><span>Distance</span><span>8.2 km</span></li><li><span>Weather</span><span>Dry until five</span></li></ul><em>Start</em></div>`
+  <div class="phone one p"><small>Today, 4 pm</small><h4>Easy, around the lake</h4>${map}<ul><li><span>Distance</span><span>8.2 km</span></li><li><span>Weather</span><span>Dry until five</span></li></ul><em>Start</em></div>`
 }
 function drawSaas(m, name) {
   const past = 'M0 92 C40 86 60 60 96 66 S150 96 188 74 240 40 284 48', next = 'M284 48 C320 54 344 84 380 88 S436 108 470 118'
