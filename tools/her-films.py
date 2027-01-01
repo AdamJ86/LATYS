@@ -14,7 +14,7 @@ SITE = Path(__file__).resolve().parent.parent; ROWS = 928; SIZES = {"": 880, "-l
 
 def names():
     t = "".join((SITE / "house" / f).read_text(encoding="utf-8") for f in ("her.js", "room.js", "try.js"))
-    lists = re.findall(r"\b(?:QUIET|TALK) = \[([^\]]*)\]", t); assert len(lists) == 2
+    lists = re.findall(r"\b(?:QUIET|TALK) = ((?:[^\[\],;]*\[[^\]]*\](?: : )?)+)", t); assert len(lists) == 2, lists
     return sorted({n for l in lists for n in re.findall(r"'(\w+)'", l)} | set(re.findall(r"her\.play\('(\w+)'", t)) | set(re.findall(r"\bname: '(\w+)'", t)))
 
 def feet(a, w):
