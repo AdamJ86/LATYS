@@ -2,6 +2,7 @@
 (() => {
   // id, title, place, one line. The files: media/films/<id>.mp4, .vtt, .jpg
   const FILMS = [
+    ['install', 'Come in', 'winter', 'Getting LATYS, and what to press when Windows asks.'],
     ['setup', 'Set up once', 'spring', 'Who she thinks with, your microphone, one folder.'],
     ['hello', 'Meet Vicky', 'winter', 'Say hello. She’ll take it from there.'],
     ['first', 'Make your first thing', 'summer', 'From one sentence to three looks to choose from.'],
