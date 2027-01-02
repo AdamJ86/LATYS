@@ -16,7 +16,7 @@
     ['closer', 'When you want to look closer', 'city', 'The files, the changes, the plan. Only if you’re curious.']
   ]
   const $ = (id) => document.getElementById(id), film = $('film'), says = $('says'), show = $('showing'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const at = (id, ext) => `media/films/${id}.${ext}`, clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+  const at = (id, ext) => `media/films/${id}.${ext}?v=2`, clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
   let now = -1, cues = [], sky = null, drawing = 0
 
   const secs = (t) => t.split(':').reduce((a, b) => a * 60 + parseFloat(b), 0)
